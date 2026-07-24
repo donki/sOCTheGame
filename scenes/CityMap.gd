@@ -44,6 +44,7 @@ func _ready() -> void:
 	_build_coach()
 	Music.play_mood(_map_mood())
 	Ambience.play_map(Story.chapter_map())   # cama de ambiente de la región
+	Global.set_context("Mapa · Cap %d" % Global.chapter)
 	get_viewport().size_changed.connect(_relayout)
 	call_deferred("_relayout")
 	call_deferred("_refresh")
@@ -548,7 +549,7 @@ func _open_dialogue_view(id: String) -> void:
 	var dv := DialogueView.new()
 	add_child(dv)
 	dv.finished.connect(_on_dialogue_finished.bind(id))
-	dv.start(Story.get_dialogue(id))
+	dv.start(Story.get_dialogue(id), id)
 
 
 ## Fin de una mini-escena. Si encadena diálogo (búsquedas de casos reales), lo abre
@@ -576,6 +577,7 @@ func _on_dialogue_finished(result: Dictionary, _id: String) -> void:
 	_set_pins_enabled(true)
 	Music.play_mood(_map_mood())        # de vuelta al ambiente del mapa
 	Ambience.play_map(Story.chapter_map())
+	Global.set_context("Mapa · Cap %d" % Global.chapter)
 	# ¿Se ha cerrado el capítulo? Al terminarlo mostramos el panel de apoyo (Ko-fi)
 	# y, al continuar, avanzamos al siguiente capítulo (o cerramos si era el último).
 	if Global.has_flag(Story.end_flag()):
@@ -980,8 +982,12 @@ func _toggle_notebook() -> void:
 	_board.case_closed.connect(_on_board_case_closed)
 	add_child(_board)
 	Ambience.play_place("tablero")   # cama del tablero de pruebas
-	# al cerrarse el tablero (cualquier vía), vuelve el ambiente del mapa
-	_board.tree_exited.connect(func(): if is_inside_tree(): Ambience.play_map(Story.chapter_map()))
+	Global.set_context("Tablero · Cap %d" % Global.chapter)
+	# al cerrarse el tablero (cualquier vía), vuelve el ambiente y el contexto del mapa
+	_board.tree_exited.connect(func():
+		if is_inside_tree():
+			Ambience.play_map(Story.chapter_map())
+			Global.set_context("Mapa · Cap %d" % Global.chapter))
 
 
 ## El jugador ha atado todas las pistas en el tablero: el caso está cerrado. El

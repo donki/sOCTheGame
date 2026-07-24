@@ -24,6 +24,7 @@ var _thunder := []
 
 func _ready() -> void:
 	randomize()
+	Global.set_context("Menú principal")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_build_background()
 	_build_rain()
@@ -237,7 +238,7 @@ func _build_center() -> void:
 	var title := Label.new()
 	title.text = "sOC"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	Global.style_main_title(title, 96)
+	Global.style_soc_logo(title, 96)
 	center.add_child(title)
 
 	var tagline := Label.new()

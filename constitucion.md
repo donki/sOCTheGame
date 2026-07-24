@@ -194,6 +194,9 @@ sOCTheGame/
 | ADR-049 | **App renombrada a `sOC`** (icono: lupa sobre skyline nocturno con ojo de cerradura, clave noir); **panel de apoyo Ko-fi** al cerrar cada capítulo; **Acerca de** con Privacidad, Licencia (MIT) y Aviso legal. | Aceptada |
 | ADR-050 | **Tablero de pruebas a 3 bandas** (triángulo pista–persona–zona con mapa del barrio y pines de zona; fotos izquierda / mapa centro / notas derecha); **tipografías Google Fonts** (Audiowide, Orbitron, Play; OFL) sustituyen a las de Kenney. | Aceptada |
 | ADR-051 | **Audio local por ficheros** (generado, no en tiempo real): camas de ambiente por localización con **stable-audio-open-1.0** (`tools/gen_ambience.py`, 46 ambientes). Se **empaquetan a `assets/ambient/*.wav`** (mono 22 kHz 16-bit, `tools/pack_ambientes.py`; ~39 MB — OGG descartado porque `libsndfile` crashea al codificar Vorbis en este equipo) y se reproducen con el autoload **`Ambience`** (crossfade, en bucle, **por debajo** del motor generativo `Music.gd` de ADR-043, que se mantiene). Mapeo bg→arquetipo en `Ambience.PLACE` (los 67 fondos cubiertos). Voces de Nora (XTTS/Kokoro, `tools/gen_nora_*.py`): pipeline listo pero **solo se generó una muestra**; sin integrar (**decisión 2026-07-24: voces fuera por ahora**). | Aceptada (ambiente integrado) |
+| ADR-052 | **Tipografía MSDF selectiva**: el **cuerpo** (Play) se importa con MSDF (nítido al escalar en mapa/tablero); los **títulos** (Audiowide, Orbitron) en rasterizado (MSDF+contorno se veía "lavado"). Logo **`sOC` unificado** con `Global.style_soc_logo` (misma letra, color, contorno y sombra en portada y menú). | Aceptada |
+| ADR-053 | **Herramientas de autor dentro del juego**: (a) **editor de líneas** ✎ en `DialogueScene` (reescribe la línea y la guarda en `user://dialogue_edits.json`, aplicándola en vivo); (b) **bloc de notas** 📝 global (autoload `Notes`) que auto-guarda en `user://notes.json` etiquetando la pantalla (contexto en `Global.screen_context`); (c) **Exportar todo** → `user://sOC_export.json` (notas + ediciones) con opción de **enviar por email** (`mailto:` a jsoladelarosa@gmail.com). Overrides de diálogo en `Global.dialogue_edit`. | Aceptada |
+| ADR-054 | **Ambiente en TODAS las vistas** (mini-escenas de búsqueda/examinar/puzzle/presentar/deducir y tablero, además de mapa y diálogo); **hilo del tablero como cuerda real** (comba, sombra, grosor cónico, brillo de fibra); nuevo mood generativo **`intriga`** en el mapa de los caps. 1–6. | Aceptada |
 | — | *Supersede:* ADR-006, ADR-011, ADR-014 (procedural/pixel-art/tiles) quedan obsoletos al pasar a novela visual con arte IA. | — |
 
 ---
@@ -1990,6 +1993,38 @@ retiraron el 16-jul por calidad. El juego se queda con máquina de escribir + am
 voz queda como decisión futura (regenerar XTTS/Kokoro o reactivar los edge-tts de `assets/voices`).
 
 **Pendiente**: el **bug preexistente del tablero** (test_cap1, 158 FAIL). *Sin commitear.*
+
+### 2026-07-24 (cont.) — Herramientas de autor, pulido visual/sonoro y APKs a dispositivos
+
+Sesión larga probando en PC + **tablet** (Galaxy Tab A9, `R8YL11Y2GHB`) y **MuMu**. Cambios:
+
+- **Ambiente en todas las vistas (ADR-054)**: las mini-escenas (búsqueda/examinar/puzzle/presentar/
+  deducir) y el **tablero** ya suenan con la cama de su lugar (un gancho en `CityMap._open_dialogue`
+  cubre las 5; el tablero usa `tablero_pistas` y restaura el mapa al cerrarse).
+- **Hilo del tablero como cuerda real**: `EvidenceBoard` tiende los hilos con **comba** (parábola),
+  **sombra** sobre el corcho, **grosor cónico** (`width_curve`) y **brillo de fibra**; aplica a
+  triángulos, arrastre y el hilo que "no cuaja". Ya no es una recta roja.
+- **Música `intriga`** (ADR-054): nuevo mood generativo (drone grave, armonía sin resolver, notas
+  altas dispersas) en el mapa de los caps. 1–6 (antes `noir`).
+- **Fuentes (ADR-052)**: se probó MSDF en todas y los **títulos con contorno salían borrosos**; se deja
+  **MSDF solo en el cuerpo** (Play) y **rasterizado** en Audiowide/Orbitron. Logo `sOC` unificado
+  portada/menú con `style_soc_logo` (antes el menú no llevaba contorno/sombra).
+- **Editor de líneas ✎ (ADR-053)**: en cualquier diálogo, reescribe la línea y "Guardar" la persiste
+  (`user://dialogue_edits.json`) y la aplica en vivo; se re-aplica en visitas siguientes.
+- **Bloc de notas 📝 (ADR-053)**: autoload `Notes`, botón en todas las pantallas; **auto-guarda**
+  (`user://notes.json`) etiquetando la pantalla (`Global.screen_context`). **Exportar todo** junta
+  notas + ediciones en `user://sOC_export.json`, con botón **✉ Email** (`mailto:` a
+  jsoladelarosa@gmail.com). *Bug cazado y corregido*: un `Control` bajo un `CanvasLayer` no hereda el
+  tamaño del viewport con `FULL_RECT` (salía 1152×1152) y el panel caía fuera de pantalla → se fija al
+  tamaño base del proyecto.
+- **Test del tablero arreglado**: `test_cap1` (`_validate_links` y `_play_board`) hablaba el formato
+  **parejas** `{a,b}` de antes de ADR-050; se adaptó a **tripletas** `{clue,who,zone}` y a resolver
+  los triángulos por la API del tablero (`_try_triangle_edge`). Pasa **1959/1959 OK** (antes 158 FAIL).
+- **Android**: builds 1080p firmados a mano (zipalign + apksigner con el debug keystore; el export
+  headless de Godot no aplica el keystore configurado) e **instalados en la tablet** (v2026.07.24.5) y
+  en **MuMu** vía adb. Se copió el debug keystore a la ruta de Godot para el futuro.
+
+*Todo esto SÍ queda commiteado en esta sesión (a diferencia de las entradas previas).*
 
 ---
 *Fin del documento. Recordatorio: actualizar secciones 5–7 y añadir entrada en la

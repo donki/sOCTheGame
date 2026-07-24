@@ -152,18 +152,24 @@ func _validate_links() -> void:
 		if links.is_empty():
 			continue
 		var reales := _real_clue_titles(ch)
+		Global.chapter = ch
+		var zonas: Dictionary = {}
+		for loc in Story.locations():
+			zonas[String(loc.get("id", ""))] = true
 		var usadas: Dictionary = {}
+		# Formato TRIPLETA (tablero a 3 bandas, ADR-050): {clue, who, zone, text}.
+		# La pista debe ser un título EXACTO y real (o el hilo sería imposible de unir);
+		# who/zone se validan como presentes (su repaso narrativo es aparte).
 		for l in links:
-			var a := String(l.get("a", ""))
-			var b := String(l.get("b", ""))
-			_check(a in reales, "Cap %d · '%s' es pista real del capítulo" % [ch, a])
-			_check(b in reales, "Cap %d · '%s' es pista real del capítulo" % [ch, b])
-			_check(a != b, "Cap %d · pareja de dos pistas distintas" % ch)
-			_check(not usadas.has(a) and not usadas.has(b),
-				"Cap %d · '%s'+'%s' no reutilizan pista de otra pareja" % [ch, a, b])
-			usadas[a] = true
-			usadas[b] = true
-			_check(String(l.get("text", "")) != "", "Cap %d · la pareja canta su deducción" % ch)
+			var clue := String(l.get("clue", ""))
+			var who := String(l.get("who", ""))
+			var zone := String(l.get("zone", ""))
+			_check(clue in reales, "Cap %d · pista '%s' es real del capítulo" % [ch, clue])
+			_check(not usadas.has(clue), "Cap %d · pista '%s' no se reutiliza en otro triángulo" % [ch, clue])
+			usadas[clue] = true
+			_check(who != "", "Cap %d · el triángulo de '%s' implica a una persona" % [ch, clue])
+			_check(zone != "", "Cap %d · el triángulo de '%s' apunta a una zona" % [ch, clue])
+			_check(String(l.get("text", "")) != "", "Cap %d · el triángulo de '%s' canta su deducción" % [ch, clue])
 		# El cierre del capítulo debe exigir el tablero, o la mecánica sería opcional.
 		var epi := Story.epilogue_id()
 		_check(epi != "", "Cap %d · tiene epílogo declarado" % ch)
@@ -238,8 +244,16 @@ func _play_board() -> void:
 		_check(false, "Tablero: jugable con las 6 pistas")
 		b.free()
 		return
+	# Tablero a 3 bandas: cada tripleta cierra su TRIÁNGULO tendiendo los 3 hilos
+	# (pista-persona, persona-zona, pista-zona). Lo hacemos por la API del tablero
+	# (_try_triangle_edge con las claves de nodo) en vez de simular arrastres frágiles.
 	for l in Story.links():
-		_drag_thread(b, String(l["a"]), String(l["b"]))
+		var ck := "clue:" + String(l["clue"])
+		var pk := "person:" + String(l["who"])
+		var zk := "zone:" + String(l["zone"])
+		b._try_triangle_edge(ck, pk)
+		b._try_triangle_edge(pk, zk)
+		b._try_triangle_edge(ck, zk)
 	await get_tree().create_timer(2.0).timeout   # el cierre se canta antes de emitir
 	if is_instance_valid(b):
 		b.free()

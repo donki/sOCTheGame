@@ -51,6 +51,14 @@ var _hint: Label
 var _choices: VBoxContainer
 var _skip_btn: Button        # "Saltar ⏭": solo en revisitas (escena ya vista)
 
+# --- Editor de diálogo del autor (dentro del juego) ---
+var _edit_btn: Button        # "✎": abre el editor de la línea actual
+var _editing := false        # true mientras el editor de texto está abierto
+var _id := ""                # id del diálogo (para mapear las ediciones a Story.gd)
+var _cur_original := ""       # texto ORIGINAL de la línea en pantalla (clave de edición)
+var _cur_who := "narrador"    # hablante de la línea en pantalla
+var _editor: Control = null   # overlay del editor
+
 var _is_repeat := false      # true si esta escena ya se había completado antes
 
 var _placeholder_cache: Dictionary = {}
@@ -63,10 +71,13 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_ui()
+	_build_edit_button()
 
 
-func start(dialogue: Dictionary) -> void:
+func start(dialogue: Dictionary, id: String = "") -> void:
 	_dialogue = dialogue
+	_id = id
+	Global.set_context("Diálogo «%s» · Cap %d" % [id, Global.chapter])
 	_queue = (dialogue.get("beats", []) as Array).duplicate()
 	# Revisita: si el done_<id> de esta escena YA estaba puesto al empezar, no es la
 	# primera vez -> ofrecemos "Saltar ⏭" para pasar la narración hasta las acciones.
@@ -109,6 +120,167 @@ func _build_skip_button() -> void:
 	_skip_btn.add_theme_stylebox_override("hover", hb)
 	_skip_btn.pressed.connect(_skip_to_actions)
 	add_child(_skip_btn)
+
+
+# ---------------------------------------------------------------------------
+#  EDITOR DE DIÁLOGO DEL AUTOR (dentro del juego)
+#  El botón ✎ abre un editor de la línea en pantalla; "Guardar" persiste el cambio
+#  en user://dialogue_edits.json (para volcarlo luego a Story.gd) y lo aplica en vivo.
+# ---------------------------------------------------------------------------
+func _build_edit_button() -> void:
+	_edit_btn = Button.new()
+	_edit_btn.text = "✎"
+	_edit_btn.tooltip_text = "Editar esta línea"
+	_edit_btn.focus_mode = Control.FOCUS_NONE
+	_edit_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_edit_btn.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_edit_btn.offset_left = -198
+	_edit_btn.offset_right = -162
+	_edit_btn.offset_top = 16
+	_edit_btn.offset_bottom = 52
+	_edit_btn.add_theme_font_size_override("font_size", 18)
+	_edit_btn.add_theme_color_override("font_color", Global.COL_WARM)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.08, 0.09, 0.12, 0.86)
+	sb.set_corner_radius_all(6)
+	sb.set_border_width_all(1)
+	sb.border_color = Global.COL_ACCENT_DIM
+	sb.set_content_margin_all(6)
+	_edit_btn.add_theme_stylebox_override("normal", sb)
+	var hb := sb.duplicate() as StyleBoxFlat
+	hb.border_color = Global.COL_WARM
+	_edit_btn.add_theme_stylebox_override("hover", hb)
+	_edit_btn.pressed.connect(_open_line_editor)
+	add_child(_edit_btn)
+
+
+func _open_line_editor() -> void:
+	if _editing or _choosing:
+		return
+	_editing = true
+	Global.play_sfx(Global.SFX_CLICK, -6.0)
+	_editor = Control.new()
+	_editor.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_editor.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_editor)
+	var dim := ColorRect.new()
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.color = Color(0, 0, 0, 0.74)
+	_editor.add_child(dim)
+
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_editor.add_child(center)
+	var panel := PanelContainer.new()
+	var psb := StyleBoxFlat.new()
+	psb.bg_color = Color(0.09, 0.10, 0.13, 0.98)
+	psb.set_corner_radius_all(10)
+	psb.set_border_width_all(2)
+	psb.border_color = Global.COL_ACCENT_DIM
+	psb.set_content_margin_all(18)
+	panel.add_theme_stylebox_override("panel", psb)
+	center.add_child(panel)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 12)
+	vb.custom_minimum_size = Vector2(780, 0)
+	panel.add_child(vb)
+
+	var info: Dictionary = Story.CHARS.get(_cur_who, Story.CHARS["narrador"])
+	var who_name: String = String(info.get("name", ""))
+	if who_name == "":
+		who_name = "Narrador"
+	var head := Label.new()
+	head.text = "Editar línea — %s" % who_name
+	head.add_theme_font_override("font", Global.font_body)
+	head.add_theme_font_size_override("font_size", 20)
+	head.add_theme_color_override("font_color", Global.COL_WARM)
+	vb.add_child(head)
+
+	var te := TextEdit.new()
+	te.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	te.custom_minimum_size = Vector2(780, 240)
+	te.add_theme_font_override("font", Global.font_body)
+	te.add_theme_font_size_override("font_size", 18)
+	var current := Global.dialogue_edit(_id, _cur_original)
+	te.text = current if current != "" else _cur_original
+	vb.add_child(te)
+	te.grab_focus()
+	te.set_caret_line(te.get_line_count() - 1)
+
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	vb.add_child(row)
+	var restore := _editor_button("Restaurar original", Global.COL_TEXT_MUTED)
+	restore.pressed.connect(func() -> void: te.text = _cur_original; te.grab_focus())
+	row.add_child(restore)
+	var cancel := _editor_button("Cancelar", Global.COL_TEXT)
+	cancel.pressed.connect(_close_line_editor)
+	row.add_child(cancel)
+	var save := _editor_button("Guardar", Global.COL_WARM)
+	save.pressed.connect(func() -> void: _save_line_edit(te.text))
+	row.add_child(save)
+
+
+func _editor_button(txt: String, col: Color) -> Button:
+	var b := Button.new()
+	b.text = txt
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 44)
+	b.add_theme_font_size_override("font_size", 16)
+	b.add_theme_color_override("font_color", col)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.13, 0.14, 0.18, 0.96)
+	sb.set_corner_radius_all(6)
+	sb.set_border_width_all(1)
+	sb.border_color = Global.COL_ACCENT_DIM
+	sb.set_content_margin_all(10)
+	b.add_theme_stylebox_override("normal", sb)
+	var hb := sb.duplicate() as StyleBoxFlat
+	hb.border_color = col
+	b.add_theme_stylebox_override("hover", hb)
+	return b
+
+
+func _save_line_edit(new_text: String) -> void:
+	Global.set_dialogue_edit(_id, Global.chapter, _cur_who, _cur_original, new_text)
+	# Refleja el cambio en vivo en la línea actual (sin re-teclear).
+	var shown := new_text if new_text.strip_edges() != "" else _cur_original
+	_full = Global.loc(shown)
+	_text.text = _full
+	_text.visible_characters = -1
+	_typing = false
+	Global.play_sfx(Global.SFX_NOTE, -4.0)
+	_close_line_editor()
+	_flash_saved()
+
+
+func _close_line_editor() -> void:
+	if _editor != null:
+		_editor.queue_free()
+		_editor = null
+	_editing = false
+
+
+## Aviso breve "Guardado" que se desvanece.
+func _flash_saved() -> void:
+	var t := Label.new()
+	t.text = "✓ Guardado"
+	t.add_theme_font_override("font", Global.font_body)
+	t.add_theme_font_size_override("font_size", 20)
+	t.add_theme_color_override("font_color", Global.COL_WARM)
+	t.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	t.anchor_left = 0.5
+	t.anchor_right = 0.5
+	t.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	t.offset_top = 70
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(t)
+	var tw := create_tween()
+	tw.tween_interval(0.9)
+	tw.tween_property(t, "modulate:a", 0.0, 0.6)
+	tw.tween_callback(t.queue_free)
 
 
 func _skip_to_actions() -> void:
@@ -414,7 +586,14 @@ func _show_line(beat: Dictionary) -> void:
 		_active_frame = _portrait_l if side == "left" else _portrait_r
 		_text.add_theme_color_override("font_color", Global.COL_TEXT)
 
-	_start_typing(String(beat.get("text", "")))
+	# Editor de autor: recuerda la línea ORIGINAL y muestra su edición si existe.
+	var original := String(beat.get("text", ""))
+	_cur_original = original
+	_cur_who = who
+	var shown := Global.dialogue_edit(_id, original)
+	if shown == "":
+		shown = original
+	_start_typing(shown)
 
 
 func _show_choices(choices: Array) -> void:
@@ -504,14 +683,16 @@ func _finish_typing() -> void:
 ## AUNQUE caiga sobre la caja de diálogo u otro hijo con mouse_filter=STOP. Durante
 ## las elecciones NO se consume, para que los botones de opción sigan funcionando.
 func _input(event: InputEvent) -> void:
-	if _choosing:
+	if _choosing or _editing or Global.input_locked:
 		return
-	# No robar el clic/toque que cae sobre el botón "Saltar ⏭" (debe llegar al botón).
-	if _skip_btn != null and _skip_btn.visible \
-			and (event is InputEventMouseButton or event is InputEventScreenTouch):
+	# No robar el clic/toque que cae sobre los botones flotantes (Saltar ⏭ / Editar ✎):
+	# debe llegar al botón, no avanzar el diálogo.
+	if event is InputEventMouseButton or event is InputEventScreenTouch:
 		var p: Vector2 = (event as InputEventMouseButton).position if event is InputEventMouseButton \
 			else (event as InputEventScreenTouch).position
-		if _skip_btn.get_global_rect().has_point(p):
+		if _skip_btn != null and _skip_btn.visible and _skip_btn.get_global_rect().has_point(p):
+			return
+		if _edit_btn != null and _edit_btn.visible and _edit_btn.get_global_rect().has_point(p):
 			return
 	if (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) \
 			or (event is InputEventScreenTouch and event.pressed):
@@ -521,7 +702,7 @@ func _input(event: InputEvent) -> void:
 
 ## Teclado: llega por _unhandled_input (ESC lo gestiona el mapa).
 func _unhandled_input(event: InputEvent) -> void:
-	if _choosing:
+	if _choosing or _editing or Global.input_locked:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE:

@@ -5,6 +5,7 @@ extends Node
 
 const SETTINGS_PATH := "user://settings.cfg"
 const SAVE_PATH := "user://savegame.json"
+const DIALOG_EDITS_PATH := "user://dialogue_edits.json"   # ediciones de diálogo del autor
 
 # --- Paleta compartida (estetica noche urbana / misterio) ---
 const COL_BG_TOP := Color(0.055, 0.070, 0.105)
@@ -34,6 +35,24 @@ var settings := {
 	"language": "es",   # es | en
 	"dialogue_size": 1.0,   # multiplicador del tamaño de letra de los diálogos (0.8–1.6)
 }
+
+# --- Ediciones de diálogo del autor (editor dentro del juego) -----------------
+# El autor puede reescribir cualquier línea desde el propio diálogo y GUARDAR. Las
+# ediciones se persisten en user://dialogue_edits.json (que luego se pasa para volcarlas
+# a Story.gd). Clave de busqueda = id_del_dialogo + SEP + texto_original.
+var dialogue_edits := {}   # clave -> {"id","chapter","who","original","edited"}
+
+# --- Contexto de pantalla (para el bloc de notas del autor) -------------------
+# Cada pantalla actualiza esto ("Menú principal", "Mapa · Cap 1", "Diálogo «plaza»"…);
+# el bloc de notas lo captura automáticamente al guardar. input_locked evita que un
+# clic/tecla sobre el bloc de notas o el editor avance el diálogo por debajo.
+var screen_context := ""
+var input_locked := false
+
+func set_context(c: String) -> void:
+	screen_context = c
+
+const _DE_SEP := "\u0001"
 
 # --- Localización (i18n) -------------------------------------------------------
 # El TEXTO original está en español; la traducción se busca por el propio texto es
@@ -209,6 +228,62 @@ func delete_save() -> void:
 		DirAccess.remove_absolute(SAVE_PATH)
 
 
+# --- Ediciones de diálogo (editor dentro del juego) ---------------------------
+func _de_key(id: String, original: String) -> String:
+	return id + _DE_SEP + original
+
+## Devuelve el texto EDITADO para una línea (id + texto original), o "" si no hay edición.
+func dialogue_edit(id: String, original: String) -> String:
+	var rec: Variant = dialogue_edits.get(_de_key(id, original), null)
+	if rec == null:
+		return ""
+	return String((rec as Dictionary).get("edited", ""))
+
+## Guarda (o borra, si edited == original) la edición de una línea y persiste a disco.
+func set_dialogue_edit(id: String, chap: int, who: String, original: String, edited: String) -> void:
+	var key := _de_key(id, original)
+	if edited.strip_edges() == "" or edited == original:
+		dialogue_edits.erase(key)
+	else:
+		dialogue_edits[key] = {"id": id, "chapter": chap, "who": who, "original": original, "edited": edited}
+	save_dialogue_edits()
+
+## Vuelca TODAS las ediciones a user://dialogue_edits.json (lista con metadatos).
+func save_dialogue_edits() -> void:
+	var arr: Array = []
+	for k in dialogue_edits:
+		arr.append(dialogue_edits[k])
+	var f := FileAccess.open(DIALOG_EDITS_PATH, FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_string(JSON.stringify({"edits": arr}, "\t"))
+	f.close()
+
+func _load_dialogue_edits() -> void:
+	dialogue_edits = {}
+	if not FileAccess.file_exists(DIALOG_EDITS_PATH):
+		return
+	var f := FileAccess.open(DIALOG_EDITS_PATH, FileAccess.READ)
+	if f == null:
+		return
+	var data: Variant = JSON.parse_string(f.get_as_text())
+	f.close()
+	if typeof(data) != TYPE_DICTIONARY:
+		return
+	for rec in (data.get("edits", []) as Array):
+		if typeof(rec) != TYPE_DICTIONARY:
+			continue
+		var id := String(rec.get("id", ""))
+		var original := String(rec.get("original", ""))
+		if id == "" or original == "":
+			continue
+		dialogue_edits[_de_key(id, original)] = rec
+
+## Ruta absoluta del fichero de ediciones (para enseñarla en el editor).
+func dialogue_edits_abs_path() -> String:
+	return ProjectSettings.globalize_path(DIALOG_EDITS_PATH)
+
+
 func _ready() -> void:
 	_register_input_actions()
 	_build_fade_layer()
@@ -224,6 +299,7 @@ func _ready() -> void:
 	_load_settings()
 	_load_translations()
 	_apply_settings()
+	_load_dialogue_edits()
 
 
 ## Idioma inicial según el dispositivo: es si coincide (cualquier variante),
@@ -240,6 +316,15 @@ func style_main_title(l: Label, size: int) -> void:
 	l.add_theme_font_override("font", font_title)
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", COL_TEXT)
+
+## Logo "sOC" con MISMO aspecto en portada y menú: misma letra, color, contorno negro
+## y sombra (proporcionales al tamaño). Úsalo en todos los sitios donde se muestre "sOC".
+func style_soc_logo(l: Label, size: int) -> void:
+	style_main_title(l, size)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	l.add_theme_constant_override("outline_size", int(round(size * 0.106)))
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
+	l.add_theme_constant_override("shadow_offset_y", int(round(size * 0.045)))
 
 func style_subtitle(l: Label, size: int) -> void:
 	l.add_theme_font_override("font", font_subtitle)

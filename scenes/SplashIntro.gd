@@ -50,6 +50,7 @@ var _thunder := []
 
 func _ready() -> void:
 	randomize()
+	Global.set_context("Portada (splash)")
 	_build_church()
 	_build_door_light()
 	_build_rain()
@@ -209,11 +210,7 @@ func _build_fx() -> void:
 	_title.anchor_right = 1.0
 	_title.offset_top = 244
 	_title.offset_bottom = 320
-	Global.style_main_title(_title, 66)
-	_title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
-	_title.add_theme_constant_override("outline_size", 7)
-	_title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
-	_title.add_theme_constant_override("shadow_offset_y", 3)
+	Global.style_soc_logo(_title, 66)
 	_title.modulate.a = 0.0
 	fx.add_child(_title)
 
