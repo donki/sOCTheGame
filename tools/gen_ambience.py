@@ -16,7 +16,8 @@ MODEL = "stabilityai/stable-audio-open-1.0"
 STEPS   = int(os.environ.get("STEPS", "60"))
 SECONDS = float(os.environ.get("SECONDS", "20"))
 OFFLOAD = os.environ.get("OFFLOAD", "0") == "1"
-OUT = r"c:\ID\OneDrive\sOCProjects\sOCTheGame\build\ambientes"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.environ.get("OUT", os.path.join(REPO, "build", "ambientes"))
 os.makedirs(OUT, exist_ok=True)
 
 AMB = [

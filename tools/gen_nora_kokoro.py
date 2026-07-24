@@ -9,7 +9,8 @@ import soundfile as sf
 
 MD   = r"C:\Users\Josep\AppData\Local\kokoro_models"
 JSON = r"C:\Users\Josep\AppData\Roaming\Godot\app_userdata\sOC\voice_lines.json"
-OUT  = r"c:\ID\OneDrive\sOCProjects\sOCTheGame\build\nora_voz_kokoro"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT  = os.environ.get("OUT", os.path.join(REPO, "build", "nora_voz_kokoro"))
 VOICE = "ef_dora"   # femenina espanola
 LANG  = "es"
 os.makedirs(OUT, exist_ok=True)

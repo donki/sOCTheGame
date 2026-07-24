@@ -8,10 +8,11 @@ Uso: python tools/gen_nora_xtts_all.py [limite]
 import os, sys, json, hashlib, time
 os.environ["COQUI_TOS_AGREED"] = "1"
 
-SP  = r"C:\Users\Josep\AppData\Local\Temp\claude\c--ID-OneDrive-sOCProjects\567bd72e-791e-410c-a46d-fc36668288f6\scratchpad"
-REF = os.path.join(SP, "nora_ref_esES.wav")
-JSON = r"C:\Users\Josep\AppData\Roaming\Godot\app_userdata\sOC\voice_lines.json"
-OUT  = r"c:\ID\OneDrive\sOCProjects\sOCTheGame\build\nora_voz_xtts"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Referencia de voz para clonar (env REF; por defecto tools/nora_ref_esES.wav)
+REF = os.environ.get("REF", os.path.join(REPO, "tools", "nora_ref_esES.wav"))
+JSON = os.environ.get("VOICE_JSON", r"C:\Users\Josep\AppData\Roaming\Godot\app_userdata\sOC\voice_lines.json")
+OUT  = os.environ.get("OUT", os.path.join(REPO, "build", "nora_voz_xtts"))
 os.makedirs(OUT, exist_ok=True)
 limit = int(sys.argv[1]) if len(sys.argv) > 1 else None
 

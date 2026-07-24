@@ -19,6 +19,7 @@ boot_splash/bg_color=Color(0.02, 0.03, 0.05, 1)
 
 Global="*res://scripts/Global.gd"
 Music="*res://scripts/Music.gd"
+Ambience="*res://scripts/Ambience.gd"
 
 [gui]
 

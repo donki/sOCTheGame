@@ -6,9 +6,10 @@ Ejecutar con el venv: scratchpad\\xtts311\\Scripts\\python.exe tools\\gen_nora_x
 import os
 os.environ["COQUI_TOS_AGREED"] = "1"  # aceptar licencia no comercial de XTTS sin prompt
 
-SP  = r"C:\Users\Josep\AppData\Local\Temp\claude\c--ID-OneDrive-sOCProjects\567bd72e-791e-410c-a46d-fc36668288f6\scratchpad"
-REF = os.path.join(SP, "nora_ref_esES.wav")
-OUT = r"c:\ID\OneDrive\sOCProjects\sOCTheGame\build\nora_voz_xtts"
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Referencia de voz para clonar (env REF; por defecto tools/nora_ref_esES.wav)
+REF = os.environ.get("REF", os.path.join(REPO, "tools", "nora_ref_esES.wav"))
+OUT = os.environ.get("OUT", os.path.join(REPO, "build", "nora_voz_xtts"))
 os.makedirs(OUT, exist_ok=True)
 TEXT = "Y yo soy Nora Vega. Detective. La que se va a patear cada caso hasta el fondo, caiga quien caiga."
 

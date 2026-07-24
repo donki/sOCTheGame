@@ -87,6 +87,16 @@ const MOODS := {
 		"motif": [A3, C4, D4, E4, G4, A4], "motif_gain": 0.085,
 		"motif_rate": 3.6, "motif_decay": 1.4, "motif_random": false, "air_gain": 0.020,
 	},
+	# Intriga — mapa de los primeros capítulos. Drone grave con armonía sin resolver
+	# (segundas menores y tritono), sub-bajo presente y notas altas dispersas y frías:
+	# sensación de pregunta abierta, de que algo se oculta.
+	"intriga": {
+		"chords": [[A2, E3, F3], [G2, D3, E3], [F2, C3, DS3], [E2, B2, F3]],
+		"chord_dur": 8.0, "pad_gain": 0.072, "bass_gain": 0.14, "detune": 0.006,
+		"trem_rate": 0.12, "trem_depth": 0.30,
+		"motif": [E4, G4, AS4, C5, DS5], "motif_gain": 0.062,
+		"motif_rate": 5.2, "motif_decay": 2.5, "motif_random": true, "air_gain": 0.034,
+	},
 	# Ambiente de investigación — mapa de la ciudad. Suspendido, en evolución.
 	"investigacion": {
 		"chords": [[A2, E3, B3], [G2, D3, A3], [F2, C3, G3], [E2, B2, E3]],

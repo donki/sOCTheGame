@@ -46,6 +46,7 @@ const ZOOM_STEP := 0.1
 var _viewport: Control              # área clipada que muestra el contenido
 var _content_host: Control          # lienzo donde se clavan fotos/notas
 var _thread: Line2D                 # hilo rojo decorativo (modo escaparate)
+var _twc: Curve                     # curva de grosor de los hilos (caché)
 var _pin_points: PackedVector2Array = PackedVector2Array()
 
 # --- Modo jugable: unir parejas de pistas con el hilo ---
@@ -329,11 +330,8 @@ func _build_board() -> void:
 
 	# Goma elástica del arrastre: hija del VIEWPORT (coords sin escalar) y último
 	# hijo, así se ve por encima de todo lo clavado mientras se tiende el hilo.
-	_drag_line = Line2D.new()
-	_drag_line.width = 3.0
-	_drag_line.default_color = LINK_COL
-	_drag_line.begin_cap_mode = Line2D.LINE_CAP_ROUND
-	_drag_line.end_cap_mode = Line2D.LINE_CAP_ROUND
+	_drag_line = _new_line(LINK_COL, 3.6)
+	_drag_line.width_curve = _thread_width_curve()
 	_drag_line.visible = false
 	_viewport.add_child(_drag_line)
 
@@ -746,8 +744,7 @@ func _on_triple_solved(i: int) -> void:
 ## Lado que no cuadra: se tiende un instante en ámbar y se cae, sin penalización.
 func _on_edge_wrong(a: String, b: String) -> void:
 	Global.play_sfx(Global.SFX_BACK, -8.0)
-	var l := _make_thread_line(LINK_BAD)
-	l.points = PackedVector2Array([_pin_of(a), _pin_of(b)])
+	var l := _lay_thread(_pin_of(a), _pin_of(b), LINK_BAD)
 	_links_layer.add_child(l)
 	var t := create_tween()
 	t.tween_property(l, "modulate:a", 0.0, 0.45)
@@ -780,8 +777,7 @@ func _redraw_triangles() -> void:
 func _add_solid_edge(a: String, b: String) -> void:
 	if not _nodes.has(a) or not _nodes.has(b):
 		return
-	var l := _make_thread_line(LINK_COL)
-	l.points = PackedVector2Array([_pin_of(a), _pin_of(b)])
+	var l := _lay_thread(_pin_of(a), _pin_of(b), LINK_COL)
 	_links_layer.add_child(l)
 
 
@@ -1027,7 +1023,7 @@ func _update_drag_line(vp_pos: Vector2) -> void:
 		return
 	# El origen es la chincheta (en coords del lienzo); la goma vive en el viewport.
 	var from: Vector2 = _content_host.get_transform() * _pin_of(_drag_from)
-	_drag_line.points = PackedVector2Array([from, vp_pos])
+	_drag_line.points = _thread_points(from, vp_pos)   # la goma también cuelga como un hilo
 	_drag_line.visible = true
 
 
@@ -1086,8 +1082,7 @@ func _on_link_right(idx: int) -> void:
 ## penalización: equivocarse es parte de pensar (mismo criterio que DeduceView).
 func _on_link_wrong(from: String, to: String) -> void:
 	Global.play_sfx(Global.SFX_BACK, -8.0)
-	var l := _make_thread_line(LINK_BAD)
-	l.points = PackedVector2Array([_clue_nodes[from]["pin"], _clue_nodes[to]["pin"]])
+	var l := _lay_thread(_clue_nodes[from]["pin"], _clue_nodes[to]["pin"], LINK_BAD)
 	_links_layer.add_child(l)
 	var t := create_tween()
 	t.tween_property(l, "modulate:a", 0.0, 0.45)
@@ -1095,14 +1090,70 @@ func _on_link_wrong(from: String, to: String) -> void:
 	_flash_hint(Global.loc("Ese hilo no se sostiene."), Global.COL_ACCENT, 1.4)
 
 
-func _make_thread_line(col: Color) -> Line2D:
+## Una Line2D con extremos y uniones redondeadas (primitiva de los hilos).
+func _new_line(col: Color, w: float) -> Line2D:
 	var l := Line2D.new()
-	l.width = 3.0
+	l.width = w
 	l.default_color = col
 	l.begin_cap_mode = Line2D.LINE_CAP_ROUND
 	l.end_cap_mode = Line2D.LINE_CAP_ROUND
 	l.joint_mode = Line2D.LINE_JOINT_ROUND
+	l.antialiased = true
 	return l
+
+
+## Puntos de un HILO real entre a y b: no una recta, sino una cuerda que CUELGA
+## (comba parabólica por su peso) con micro-irregularidad de fibra.
+func _thread_points(a: Vector2, b: Vector2) -> PackedVector2Array:
+	var d := a.distance_to(b)
+	var segs := clampi(int(d / 12.0), 12, 48)
+	var sag := clampf(d * 0.11, 7.0, 46.0)     # cuánto descuelga en el centro
+	var pts := PackedVector2Array()
+	for s in segs + 1:
+		var t := float(s) / float(segs)
+		var p := a.lerp(b, t)
+		p.y += sag * 4.0 * t * (1.0 - t)         # parábola: 0 en extremos, máx. en medio
+		if s != 0 and s != segs:                 # los extremos quedan clavados, sin temblor
+			p += Vector2(randf_range(-0.7, 0.7), randf_range(-0.7, 0.7))
+		pts.append(p)
+	return pts
+
+
+## Curva de grosor: el hilo es más fino junto a las chinchetas y más grueso al descolgar.
+func _thread_width_curve() -> Curve:
+	if _twc == null:
+		_twc = Curve.new()
+		_twc.add_point(Vector2(0.0, 0.5))
+		_twc.add_point(Vector2(0.5, 1.0))
+		_twc.add_point(Vector2(1.0, 0.5))
+	return _twc
+
+
+## Tiende un hilo REAL de a a b: sombra sobre el corcho + hilo con comba y grosor
+## cónico + brillo de fibra. Devuelve el contenedor (Node2D) para poder fundirlo/liberarlo.
+func _lay_thread(a: Vector2, b: Vector2, col: Color) -> Node2D:
+	var pts := _thread_points(a, b)
+	var host := Node2D.new()
+	# Sombra proyectada, un poco desplazada y difusa.
+	var sh := _new_line(Color(0, 0, 0, 0.30), 5.0)
+	var spts := PackedVector2Array()
+	for p in pts:
+		spts.append(p + Vector2(1.5, 2.6))
+	sh.points = spts
+	host.add_child(sh)
+	# Hilo principal, con comba y grosor cónico.
+	var main := _new_line(col, 3.6)
+	main.points = pts
+	main.width_curve = _thread_width_curve()
+	host.add_child(main)
+	# Brillo de fibra: una hebra fina y clara, apenas por encima.
+	var hl := _new_line(Color(col.r * 0.45 + 0.55, col.g * 0.45 + 0.4, col.b * 0.45 + 0.4, 0.35), 1.2)
+	var hpts := PackedVector2Array()
+	for p in pts:
+		hpts.append(p + Vector2(-0.4, -0.9))
+	hl.points = hpts
+	host.add_child(hl)
+	return host
 
 
 ## Redibuja los hilos ya ganados. Se llama al poblar (las tarjetas se recolocan en
@@ -1120,8 +1171,7 @@ func _redraw_solved_links() -> void:
 		var b := String(_links[i]["b"])
 		if not _clue_nodes.has(a) or not _clue_nodes.has(b):
 			continue
-		var l := _make_thread_line(LINK_COL)
-		l.points = PackedVector2Array([_clue_nodes[a]["pin"], _clue_nodes[b]["pin"]])
+		var l := _lay_thread(_clue_nodes[a]["pin"], _clue_nodes[b]["pin"], LINK_COL)
 		_links_layer.add_child(l)
 
 

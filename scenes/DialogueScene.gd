@@ -648,6 +648,7 @@ func _shade(base: Color, x: int, y: int, w: int, h: int) -> Color:
 func _apply_bg(key: String) -> void:
 	if key.is_empty():
 		return
+	Ambience.play_place(key)   # cama de ambiente del lugar (bajo la música)
 	var path: String = Story.BGS.get(key, "")
 	if not path.is_empty() and ResourceLoader.exists(path):
 		_bg.texture = load(path)

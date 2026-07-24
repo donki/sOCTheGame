@@ -43,6 +43,7 @@ func _ready() -> void:
 	_build_token()
 	_build_coach()
 	Music.play_mood(_map_mood())
+	Ambience.play_map(Story.chapter_map())   # cama de ambiente de la región
 	get_viewport().size_changed.connect(_relayout)
 	call_deferred("_relayout")
 	call_deferred("_refresh")
@@ -54,7 +55,7 @@ func _ready() -> void:
 func _map_mood() -> String:
 	var ch: int = Global.chapter
 	if ch <= 6:
-		return "noir"
+		return "intriga"
 	elif ch <= 13:
 		return "investigacion"
 	return "misterio"
@@ -534,6 +535,7 @@ func _open_dialogue(id: String) -> void:
 			and not Global.has_flag(String(idata.get("flag", ""))):
 		var view := _make_interaction(idata)
 		if view != null:
+			Ambience.play_place(String(idata.get("bg", "")))   # ambiente del lugar en la mini-escena
 			view.z_index = 100   # por encima del HUD del mapa (barra, pines, coach)
 			add_child(view)
 			view.connect("finished", _on_interaction_finished.bind(id))
@@ -573,6 +575,7 @@ func _on_dialogue_finished(result: Dictionary, _id: String) -> void:
 	_busy = false
 	_set_pins_enabled(true)
 	Music.play_mood(_map_mood())        # de vuelta al ambiente del mapa
+	Ambience.play_map(Story.chapter_map())
 	# ¿Se ha cerrado el capítulo? Al terminarlo mostramos el panel de apoyo (Ko-fi)
 	# y, al continuar, avanzamos al siguiente capítulo (o cerramos si era el último).
 	if Global.has_flag(Story.end_flag()):
@@ -810,6 +813,7 @@ func _advance_chapter() -> void:
 	Global.chapter += 1
 	Global.save_game()
 	Music.play_mood(_map_mood())   # el nuevo capítulo puede oscurecer el ambiente
+	Ambience.play_map(Story.chapter_map())
 	# Limpiar los pines del capítulo anterior.
 	for id in _pins:
 		_pins[id].btn.queue_free()
@@ -975,6 +979,9 @@ func _toggle_notebook() -> void:
 	_board.z_index = 110
 	_board.case_closed.connect(_on_board_case_closed)
 	add_child(_board)
+	Ambience.play_place("tablero")   # cama del tablero de pruebas
+	# al cerrarse el tablero (cualquier vía), vuelve el ambiente del mapa
+	_board.tree_exited.connect(func(): if is_inside_tree(): Ambience.play_map(Story.chapter_map()))
 
 
 ## El jugador ha atado todas las pistas en el tablero: el caso está cerrado. El

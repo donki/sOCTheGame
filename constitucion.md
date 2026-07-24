@@ -180,7 +180,20 @@ sOCTheGame/
 | ADR-035 | **5 pistas falsas por capítulo** (diálogo admite lista `clues`); libreta con "Pistas descartadas". | Aceptada |
 | ADR-036 | **Mapas por región** (`Story.chapter_map()` + `map` por capítulo); CityMap recarga el mapa al cambiar de caso. | Aceptada |
 | ADR-037 | **Marco de viñeta de cómic** en los retratos (borde de tinta + línea crema), en vez del shader de cómic sobre la imagen. | Aceptada |
-| ADR-038 | **Idiomas es/en/zh**: texto original en español; traducción por tabla (`assets/i18n/`) buscada por el propio texto es (fallback a es). Idioma inicial = el del dispositivo (es/zh si coincide cualquier variante, si no en); selector en Opciones; **fuente CJK del sistema** como fallback. Diálogos traducidos con pipeline (`tools/extract_i18n.gd` + `translate_i18n.py`, API de texto de Pollinations). | Aceptada |
+| ADR-038 | **Idiomas es/en/zh**: texto original en español; traducción por tabla (`assets/i18n/`) buscada por el propio texto es (fallback a es). Idioma inicial = el del dispositivo (es/zh si coincide cualquier variante, si no en); selector en Opciones; **fuente CJK del sistema** como fallback. Diálogos traducidos con pipeline (`tools/extract_i18n.gd` + `translate_i18n.py`, API de texto de Pollinations). | Aceptada (idioma inicial y `zh` superados por ADR-048) |
+| ADR-039 | **Idiomas formalizados** (es / en / zh simplificado): original en español, traducción por tabla; selector en menú. | Aceptada (`zh` retirado por ADR-048) |
+| ADR-040 | **Propiedad intelectual y originalidad**: todo el contenido de sOC (nombres, marcas, guion, arte) es **original**; nada de marcas o personajes reales. | Aceptada |
+| ADR-041 | **Selector de idioma con banderas** en el menú (banderas de dominio público, coherente con ADR-040). | Aceptada |
+| ADR-042 | **`enhance=OFF` en retratos** (Pollinations): evita el añadido fotorrealista. Acotado al look realista; ADR-044 lo invierte para anime. | Aceptada (acotada) |
+| ADR-043 | **Música generativa por moods** (autoload `Music`, `AudioStreamGenerator`, sin ficheros): 5 ambientes en `MOODS`, crossfade suave, persiste entre escenas. | Aceptada |
+| ADR-044 | **Dirección visual ANIME cyberpunk-noir**: se reescriben `STYLE_SCENE`/`STYLE_PORTRAIT` a cel-shaded; en retratos anime se reactiva enhance (invierte ADR-042). | Aceptada |
+| ADR-045 | **Escenas anime de verdad**: personaje/lead al frente + `enhance=OFF` en escena, para que Flux respete el estilo. | Aceptada |
+| ADR-046 | **Optimización de tamaño**: importación de texturas **WebP lossy por plataforma** (Windows 4K / Android 1080p) para adelgazar los builds. | Aceptada |
+| ADR-047 | **Retratos reescalados con `realesrgan-x4plus-anime`** (no el modelo de foto `x4plus`, que alucinaba textura en ojos/linework del arte anime); las escenas siguen con `x4plus`. | Aceptada |
+| ADR-048 | **i18n a es/en, español por defecto**: se **retira el chino** por completo (fuera detección `zh` y fallback CJK) y **se deja de autodetectar el idioma del dispositivo** (el contenido narrativo solo existe en español; el inglés cubre la interfaz). Enmienda ADR-038/ADR-039. | Aceptada |
+| ADR-049 | **App renombrada a `sOC`** (icono: lupa sobre skyline nocturno con ojo de cerradura, clave noir); **panel de apoyo Ko-fi** al cerrar cada capítulo; **Acerca de** con Privacidad, Licencia (MIT) y Aviso legal. | Aceptada |
+| ADR-050 | **Tablero de pruebas a 3 bandas** (triángulo pista–persona–zona con mapa del barrio y pines de zona; fotos izquierda / mapa centro / notas derecha); **tipografías Google Fonts** (Audiowide, Orbitron, Play; OFL) sustituyen a las de Kenney. | Aceptada |
+| ADR-051 | **Audio local por ficheros** (generado, no en tiempo real): camas de ambiente por localización con **stable-audio-open-1.0** (`tools/gen_ambience.py`, 46 ambientes). Se **empaquetan a `assets/ambient/*.wav`** (mono 22 kHz 16-bit, `tools/pack_ambientes.py`; ~39 MB — OGG descartado porque `libsndfile` crashea al codificar Vorbis en este equipo) y se reproducen con el autoload **`Ambience`** (crossfade, en bucle, **por debajo** del motor generativo `Music.gd` de ADR-043, que se mantiene). Mapeo bg→arquetipo en `Ambience.PLACE` (los 67 fondos cubiertos). Voces de Nora (XTTS/Kokoro, `tools/gen_nora_*.py`): pipeline listo pero **solo se generó una muestra**; sin integrar (**decisión 2026-07-24: voces fuera por ahora**). | Aceptada (ambiente integrado) |
 | — | *Supersede:* ADR-006, ADR-011, ADR-014 (procedural/pixel-art/tiles) quedan obsoletos al pasar a novela visual con arte IA. | — |
 
 ---
@@ -203,6 +216,10 @@ sOCTheGame/
   ⏳ Arte definitivo por IA (retratos/fondos/mapa), audio ambiental por escena.
 - **Fase 5 — Sistemas.** Guardado real de progreso (pistas + flags), más casos,
   banda sonora por localización, ajustes completos, localización de textos.
+  ✅ **Audio de localización (ambiente)**: integrado — las 46 camas de stable-audio-open
+  se empaquetan a `assets/ambient/*.wav` y las reproduce el autoload `Ambience` por lugar,
+  en bucle y bajo `Music.gd` (ADR-051). ⏳ **Voces** de Nora (XTTS/Kokoro): pendientes
+  (solo hay una muestra generada; el set completo no se ha renderizado ni cableado).
 - **Fase 6 — Pulido y publicación.** Arte final, audio, exportes firmados
   (APK/AAB y ejecutable Windows), rendimiento.
 
@@ -230,7 +247,32 @@ sOC **debe** mantener una **versión HTML** jugable del **tutorial (Cap. 0)** y 
 
 ---
 
-## 7. Estado actual (Fase 2)
+## 7. Estado actual
+
+**Estado real (a 2026-07-23)** — el juego es una **novela visual noir/cyberpunk** (ADR-015),
+ya NO el ARPG de movimiento que describen los puntos "Histórico" de más abajo:
+
+- ✅ **20 capítulos**, un solo caso que escala hasta **Nyxos Pharma** (`Story.gd`: `CHAPTERS`,
+  diccionario `S3` + `_ch_data_dialogue`); diálogos largos con retratos, máquina de escribir y
+  elecciones; pistas verdaderas + 5 pistas falsas por capítulo.
+- ✅ **Tablero de pruebas jugable en los 20 capítulos** (mecánica de cierre, no se puede saltar);
+  rediseñado **a 3 bandas** (triángulo pista–persona–zona con mapa del barrio) — ADR-050.
+- ✅ **App renombrada `sOC`** (icono noir, Ko-fi al cerrar capítulo, Acerca de con Privacidad/
+  Licencia/Aviso legal) — ADR-049.
+- ✅ **Idiomas es/en, español por defecto** (chino retirado, sin autodetección) — ADR-048.
+- ✅ **Arte IA anime cyberpunk-noir** (ADR-044/045/047), retratos enmarcados a 4K.
+- ✅ **Plataformas**: Windows, Android y **Web**; **Godot 4.7** (ADR-021); versión `yyyy.MM.dd.N`
+  (ADR-025) vía `tools/build.ps1`.
+- 🎧 **Audio**: motor generativo en tiempo real `Music.gd` (ADR-043) **+** capa de **paisaje
+  sonoro por localización** (autoload `Ambience`, 46 camas en `assets/ambient/`, ADR-051)
+  integrada y en bucle bajo la música. Voces de Nora (XTTS/Kokoro): solo una muestra; sin integrar.
+- ⏳ **Pendiente**: generar/integrar las voces locales; **bug preexistente** en los enlaces del
+  tablero (test_cap1 con 158 FAIL desde la conversión a tripletas del 20-jul, ver bitácora);
+  jugar de verdad las parejas del tablero de los caps. 2–20; APK **release**/AAB firmados.
+
+---
+
+**Histórico (Fase 2 · ARPG — superado por la reorientación a novela visual, ADR-015):**
 
 - ✅ Fundación completa (autoload, splash, menú) — ver Fase 1.
 - ✅ `scripts/Player.gd`: detective jugable con movimiento 8-dir, sprite
@@ -294,6 +336,15 @@ Decisiones del usuario a respetar en todos los capítulos (no volver a preguntar
   al cerrar. El menú suena con `noir` bajo la tormenta. **Tono que se oscurece** con el caso.
 - Splash: intro cinemática con campanas/tormenta (audio propio sintetizado, sin el motor
   `Music`); **mantiene el título ~5 s** y cierra con **relámpago + trueno** antes del fundido.
+- **Capa de ambiente por localización (`Ambience`, ADR-051)** — complemento del motor
+  generativo, NO lo sustituye: el autoload `Ambience` reproduce en **bucle** y **bajo** la
+  música la cama del lugar (lluvia, zumbidos, oleaje…). Las 46 camas se generan con
+  `tools/gen_ambience.py` (stable-audio-open) y se empaquetan a `assets/ambient/*.wav` (mono
+  22 kHz) con `tools/pack_ambientes.py`. Se disparan por **clave de fondo** desde
+  `DialogueScene._apply_bg` (`Ambience.play_place(bg)`) y por **región** en `CityMap`
+  (`Ambience.play_map(...)`); el mapeo bg→arquetipo vive en `Ambience.PLACE` (67 fondos → 46
+  camas). Rutas de las tools **relativas al repo** (override por env `OUT`). **Voces** de Nora
+  (XTTS/Kokoro): pipeline listo pero solo hay una muestra; sin integrar.
 
 **Arte (cyberpunk-noir, 2K)**
 - Todo el arte IA en **estilo cyberpunk-noir** a **2K** (fondos 2560×1440, retratos
@@ -1824,6 +1875,121 @@ al ADR-047. Regenerado con el pipeline actual (modelo anime + `EYES_HINT`), sale
 resto del cast y sin marca de agua; ojos verificados a 4K. Semilla anotada en `SEED_OVERRIDE` (ruben=295762,
 la de la md5). Original en `assets/_backup_ojos_2026-07-15/`. **Sospecha**: puede haber más retratos del
 pipeline viejo con el mismo desajuste de estilo; conviene una pasada al cast completo cuando haya un rato.
+
+### 2026-07-18 — Renombrado a **sOC**, i18n a es/en (español por defecto) y apoyo Ko-fi
+
+*(Entrada reconstruida a partir de los commits `6ac75a6`, `3883c6c`, `4b0de8e` al poner al día la
+constitución; ver sesión 2026-07-24.)*
+
+**La app pasa a llamarse `sOC`** (antes "sOC the Game"), con **icono nuevo** de marca: lupa de
+investigación sobre un skyline nocturno con ojo de cerradura, en clave noir. **Al cerrar cada
+capítulo** se muestra un panel de apoyo integrado con el enlace de **Ko-fi**
+(`https://ko-fi.com/josepsola`) y un botón para abrirlo. El **Acerca de** suma secciones de
+**Privacidad, Licencia (MIT) y Aviso legal**, localizadas es/en (pasan por `Global.loc`). **ADR-049**.
+
+**Fuera el chino, idiomas oficiales es/en** (**ADR-048**). Se elimina de `Global.gd` la detección de
+`zh` y el `_setup_cjk_fallback`, y se borran los assets solo-chino. Además, **se deja de autodetectar
+el idioma del dispositivo**: como el contenido narrativo solo existe en español, autodetectar dejaba
+el splash en inglés y los diálogos en castellano; ahora **español por defecto** y el inglés cubre solo
+la interfaz (se respeta lo que el usuario elija en Opciones). Enmienda ADR-038/ADR-039.
+
+### 2026-07-20/21 — Tablero a 3 bandas, tipografías Google Fonts, splash y búsqueda
+
+*(Entrada reconstruida de los commits `1bba6d7`, `16550c4`, `224fe57`.)*
+
+**Tablero de pruebas rediseñado a 3 bandas (`EvidenceBoard`)** — **ADR-050**: enlace en **triángulo
+pista–persona–zona** con **mapa del barrio** y pines de zona; fotos a la izquierda, mapa al centro,
+notas a la derecha; a pantalla completa; el hilo siempre por encima; botón **"Solucionar"** (aparece
+al minuto) y **"Continuar"** al cerrar (ya no se cierra solo); **solo las pistas del capítulo**. En
+`Story.gd`, los enlaces de los 20 capítulos pasan a **tripletas** `{clue, who, zone, text}`. Fix: las
+localizaciones clímax (p. ej. iglesia → `cap1_completo`) se marcan como hechas; el objetivo guía
+primero al tablero y luego a la comisaría, y se quita el `(N)` del objetivo.
+
+**Tipografías Google Fonts (OFL)**: título **Audiowide**, subtítulo **Orbitron**, diálogos y nombres
+**Play**; se retiran las de Kenney; tagline con la letra de "sOC". **Opciones**: tamaño de letra del
+diálogo (accesibilidad). **SearchView**: lupa que sigue el puntero con destello parpadeante sobre las
+zonas (afinada más pequeña; la pista aterriza más a la izquierda). **DialogueScene**: retratos "vivos"
+(respiración + parpadeo + resaltado del hablante) y **sin vibración al hablar**. **Splash**: la frase
+va debajo del título y el "sOC" hace un fundido 0→100 en ~10 s. **Arte**: `iglesia_int` regenerada
+como nave de iglesia (no campanario).
+
+### 2026-07-23 — Generadores de **audio local** (ambientes + voces de Nora)
+
+*(Commit `43945ac`.)* Se añade un pipeline de **audio generado en local, por ficheros** (distinto del
+motor generativo en tiempo real `Music.gd`, ADR-043) — **ADR-051**:
+
+- **Ambientes por localización** — `tools/gen_ambience.py` con **`stabilityai/stable-audio-open-1.0`**
+  (diffusers). GPU fp16 con *fallback* a `cpu_offload` si la VRAM (4 GB) se queda corta, o CPU fp32;
+  **reanudable** (salta los `.wav` que ya existen). **46 camas** de ambiente (`comisaria`,
+  `iglesia_int`, `morgue`, `laboratorio`, `callejon`, `muelle`, `azotea`, los `mapa_*` del mapa,
+  `tablero_pistas`…), cada una con su *prompt* en inglés; salida **WAV estéreo 44.1 kHz** de 20 s.
+- **Voces de Nora** — `tools/gen_nora_xtts.py` / `gen_nora_xtts_all.py` (**XTTS-v2**, clonando una
+  referencia femenina castellana) y `gen_nora_kokoro.py` (**Kokoro-82M**, voz `ef_dora`), leyendo las
+  líneas de `voice_lines.json`; reanudables. (Recordar: las voces se retiraron del juego el 2026-07-16;
+  esto es material para una futura reintroducción, no está cableado.)
+- `export_presets.cfg` retocado. Los 46 ambientes se generaron a `build/ambientes/` (46 WAV, ~3,4 MB
+  c/u). **`build/` está en `.gitignore`**, así que este audio **no se versiona ni entra al build** aún.
+
+**Pendiente (importante)**: el audio local **no está integrado en el juego** — hay que decidir si las
+camas de ambiente **sustituyen o se mezclan** con `Music.gd`, convertirlas (p. ej. a OGG con loop) y
+ubicarlas en `assets/`, y dispararlas por localización desde `CityMap`/`DialogueScene`.
+
+### 2026-07-24 — Puesta al día de la constitución (coherencia)
+
+Sesión de **auditoría de coherencia** (sin tocar el juego): se detectó que la bitácora se había
+quedado en 2026-07-16 y que la constitución no reflejaba 7 commits (18–23 jul), en especial el audio
+local. Cambios en este documento y en las herramientas:
+
+- **Tabla ADR (§5)**: se **reconstruyen ADR-039…ADR-047** (existían solo en la prosa de la bitácora) y
+  se añaden **ADR-048** (i18n es/en, español por defecto), **ADR-049** (renombrado a sOC + Ko-fi),
+  **ADR-050** (tablero a 3 bandas + tipografías) y **ADR-051** (audio local por ficheros).
+- **§7 "Estado actual"**: reescrita — describía aún el ARPG (Player.gd, joystick, Godot 4.3); ahora da
+  el estado real (novela visual, 20 caps, tablero a 3 bandas, sOC, es/en, Win/Android/Web) y marca lo
+  viejo como "Histórico". Notas de audio local en §6 (roadmap), §7-bis (canon) y §7.
+- **Herramientas portables**: `gen_ambience.py` y `gen_nora_*.py` tenían la **ruta de salida absoluta
+  hardcodeada** (`D:\sOCProjects\…`, antes `c:\ID\OneDrive\…`) y los XTTS apuntaban a un **scratchpad
+  muerto** de la máquina OneDrive. Ahora la salida es **relativa al repo** (`REPO/build/…`, override por
+  env `OUT`) y la referencia de voz por env `REF`.
+
+**Pendiente**: decidir e implementar la **integración del audio de ambiente**; jugar las parejas del
+tablero de los caps. 2–20. *Nada de la sesión de audio (23 jul) ni de esta auditoría está commiteado.*
+
+### 2026-07-24 (cont.) — Ambiente por localización INTEGRADO (autoload `Ambience`)
+
+Las camas de ambiente dejan de estar solo en `build/` y **entran al juego** (ADR-051 pasa a
+Aceptada para el ambiente):
+
+- **Empaquetado a `assets/ambient/*.wav`** con `tools/pack_ambientes.py`: los 46 WAV estéreo
+  44.1 kHz de `build/ambientes` (155 MB) → **mono 22 kHz 16-bit** (~39 MB), remuestreo con
+  `scipy.resample_poly`. Se intentó **OGG** (mucho más ligero) pero la codificación Vorbis de
+  `libsndfile`/`soundfile` **crashea** en este equipo (Python 3.14/Windows): genera ficheros de
+  0 frames. Si algún día hay `ffmpeg`, reconvertir a OGG bajaría el peso ~4×. Los WAV crudos se
+  conservan en `build/` (gitignored) como máster regenerable.
+- **Autoload `Ambience`** (`scripts/Ambience.gd`, registrado en `project.godot`): dos
+  `AudioStreamPlayer` que hacen **crossfade** (1,6 s) al cambiar de lugar; la cama va en **bucle**
+  (`loop_mode=FORWARD`, `loop_end` calculado) y **por debajo** de la música (`BASE_DB=-9`), con el
+  volumen siguiendo el ajuste `music_volume`. **No toca `Music.gd`**: es una capa aparte (score +
+  room tone), no un reemplazo.
+- **Mapeo bg→arquetipo** en `Ambience.PLACE`: los **67 fondos** de `Story.BGS` se reparten entre
+  las 46 camas (todos los `despacho_*`→`despacho`, `clinica_*`→`clinica`, `casa_*`→`casa_barrio`,
+  `bar/cafe_ruben`→`bar`, `muelle/puerto_pesca`→`muelle`…). El mapa usa `mapa_barrio/centro/costa/
+  montana/ciudad2` según `Story.chapter_map()`.
+- **Enganches**: `DialogueScene._apply_bg(key)` → `Ambience.play_place(key)` (cambia con cada beat
+  que cambia de fondo); `CityMap` → `Ambience.play_map(...)` al abrir el mapa, al volver de un
+  diálogo y al cambiar de capítulo.
+- **Verificado (headless, `tools/CheckAmbience.tscn`)**: autoload presente; el WAV importa (20 s,
+  22 kHz) y hace loop (441000 frames); mapeos correctos; **cobertura de los 67 fondos**. `test_cap1`
+  sigue en **158 FAIL con y sin estos cambios** → la regresión es **preexistente** (enlaces del
+  tablero desde la conversión a tripletas del 20-jul, `SCRIPT ERROR` "key 'a' on Dictionary"), **no**
+  la causa el audio. Queda por **oírlo en una sesión real** (headless no tiene salida de audio) y por
+  **importar** los assets al abrir el editor / `--import`.
+
+**Decisión sobre las voces (2026-07-24)**: **se dejan fuera por ahora**. Solo existe
+`nora_muestra_xtts.wav`; el set completo XTTS/Kokoro no se ha renderizado y las voces ya se
+retiraron el 16-jul por calidad. El juego se queda con máquina de escribir + ambiente; reintroducir
+voz queda como decisión futura (regenerar XTTS/Kokoro o reactivar los edge-tts de `assets/voices`).
+
+**Pendiente**: el **bug preexistente del tablero** (test_cap1, 158 FAIL). *Sin commitear.*
 
 ---
 *Fin del documento. Recordatorio: actualizar secciones 5–7 y añadir entrada en la
