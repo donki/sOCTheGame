@@ -31,6 +31,7 @@ var settings := {
 	"master_volume": 0.9,
 	"music_volume": 0.8,
 	"sfx_volume": 0.9,
+	"voice_volume": 1.0,   # voz TTS por personaje (0 = sin voz)
 	"fullscreen": false,
 	"language": "es",   # es | en
 	"dialogue_size": 1.0,   # multiplicador del tamaño de letra de los diálogos (0.8–1.6)
@@ -48,6 +49,8 @@ var dialogue_edits := {}   # clave -> {"id","chapter","who","original","edited"}
 # clic/tecla sobre el bloc de notas o el editor avance el diálogo por debajo.
 var screen_context := ""
 var input_locked := false
+
+var _voice: AudioStreamPlayer   # voz TTS de la línea actual (ver play_voice)
 
 func set_context(c: String) -> void:
 	screen_context = c
@@ -284,10 +287,55 @@ func dialogue_edits_abs_path() -> String:
 	return ProjectSettings.globalize_path(DIALOG_EDITS_PATH)
 
 
+# --- Modo AUTOR (herramientas ✎ editor y 📝 notas) ----------------------------
+# Las herramientas de autor SOLO se muestran en los dispositivos autorizados (la
+# tablet Samsung y el Xiaomi del autor), no en PC ni en otros móviles. El gate es un
+# marcador en el almacenamiento privado de la app: user://author.flag, que se crea por
+# adb SOLO en esos equipos (ver constitución). Sin marcador, ✎ y 📝 no aparecen.
+func author_mode() -> bool:
+	return FileAccess.file_exists("user://author.flag")
+
+
+# --- Voz TTS por línea (Piper, ADR-059) ---------------------------------------
+# Cada línea tiene un .wav generado, nombrado por sha1("who|texto original")[:16] en
+# assets/voices/<idioma>/. Se reproduce al mostrar la línea; si falta el fichero, silencio.
+# La clave usa el texto ORIGINAL (no el editado por ✎), que es lo que se locutó.
+func _voice_key(who: String, text: String) -> String:
+	return (who + "|" + text.strip_edges()).sha1_text().substr(0, 16)
+
+func play_voice(who: String, text: String) -> void:
+	if _voice == null:
+		return
+	var vol := clampf(float(settings.get("voice_volume", 1.0)), 0.0, 1.0)
+	if vol <= 0.001 or text.strip_edges() == "":
+		stop_voice()
+		return
+	var key := _voice_key(who, text)
+	var path := "res://assets/voices/%s/%s.ogg" % [language(), key]
+	if not ResourceLoader.exists(path):
+		path = "res://assets/voices/es/%s.ogg" % key   # respaldo: voz en español
+	if not ResourceLoader.exists(path):
+		stop_voice()
+		return
+	var stream = load(path)
+	if stream == null:
+		stop_voice()
+		return
+	_voice.stream = stream
+	_voice.volume_db = linear_to_db(vol)
+	_voice.play()
+
+func stop_voice() -> void:
+	if _voice != null and _voice.playing:
+		_voice.stop()
+
+
 func _ready() -> void:
 	_register_input_actions()
 	_build_fade_layer()
 	_build_sfx()
+	_voice = AudioStreamPlayer.new()
+	add_child(_voice)
 	font_title = load(FONT_TITLE_PATH)
 	font_subtitle = load(FONT_SUBTITLE_PATH)
 	font_body = load(FONT_BODY_PATH)

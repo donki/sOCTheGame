@@ -5,7 +5,7 @@
 param([string]$Out = "build/sOC.apk")
 $ErrorActionPreference = "Stop"
 $root  = Split-Path -Parent $PSScriptRoot
-$godot = Join-Path $env:TEMP "godot47\Godot_v4.7-stable_win64_console.exe"
+$godot = "D:\dev\godot47\Godot_v4.7-stable_win64_console.exe"
 if (-not (Test-Path $godot)) { throw "No está Godot 4.7 en $godot" }
 
 function Invoke-Reimport { & $godot --headless --editor --path $root --quit-after 900 | Out-Null }

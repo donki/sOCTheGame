@@ -28,7 +28,7 @@ Set-Content -Path $proj -Value $content -NoNewline -Encoding UTF8
 Write-Host "Versión -> $new"
 
 # --- Export ---
-$godot = Join-Path $env:TEMP "godot47\Godot_v4.7-stable_win64_console.exe"
+$godot = "D:\dev\godot47\Godot_v4.7-stable_win64_console.exe"
 if (-not (Test-Path $godot)) { throw "No está el binario de Godot 4.7 en $godot" }
 $outAbs = Join-Path $root $Out
 New-Item -ItemType Directory -Force (Split-Path $outAbs) | Out-Null

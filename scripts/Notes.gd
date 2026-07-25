@@ -29,7 +29,8 @@ func _ready() -> void:
 	_timer.wait_time = 0.5
 	_timer.timeout.connect(_commit)
 	add_child(_timer)
-	_build_button()
+	if Global.author_mode():   # 📝 solo en dispositivos de autor (Samsung/Xiaomi)
+		_build_button()
 
 
 # ---------------------------------------------------------------------------
@@ -158,17 +159,6 @@ func _open() -> void:
 	export.add_theme_stylebox_override("hover", ehb)
 	export.pressed.connect(_export)
 	row.add_child(export)
-	var email := Button.new()
-	email.text = "✉ Email"
-	email.tooltip_text = "Exporta y abre el correo a jsoladelarosa@gmail.com"
-	email.focus_mode = Control.FOCUS_NONE
-	email.custom_minimum_size = Vector2(0, 40)
-	email.add_theme_font_size_override("font_size", 16)
-	email.add_theme_color_override("font_color", Global.COL_WARM)
-	email.add_theme_stylebox_override("normal", esb)
-	email.add_theme_stylebox_override("hover", ehb)
-	email.pressed.connect(_email_export)
-	row.add_child(email)
 	var close := Button.new()
 	close.text = "Cerrar"
 	close.focus_mode = Control.FOCUS_NONE
@@ -233,8 +223,6 @@ func _flash_saved() -> void:
 # ---------------------------------------------------------------------------
 #  EXPORTAR (notas + ediciones de diálogo juntas)
 # ---------------------------------------------------------------------------
-const EMAIL_TO := "jsoladelarosa@gmail.com"
-
 ## Construye el payload (notas + ediciones de diálogo) y lo escribe a user://sOC_export.json.
 func _write_export() -> Dictionary:
 	_commit()   # asegura la nota que se está escribiendo
@@ -259,21 +247,6 @@ func _export() -> void:
 	var p := _write_export()
 	Global.play_sfx(Global.SFX_NOTE, -3.0)
 	_status("Exportado ✓  %d notas + %d diálogos → sOC_export.json" % [(p["notes"] as Array).size(), (p["dialogue_edits"] as Array).size()])
-
-## Exporta y abre el correo (a EMAIL_TO) con el contenido en el cuerpo, listo para enviar.
-func _email_export() -> void:
-	var p := _write_export()
-	var json := JSON.stringify(p, "\t")
-	var nn := (p["notes"] as Array).size()
-	var ne := (p["dialogue_edits"] as Array).size()
-	var subject := "sOC export %s — %d notas, %d diálogos" % [str(p["version"]), nn, ne]
-	var url := "mailto:%s?subject=%s&body=%s" % [EMAIL_TO, subject.uri_encode(), json.uri_encode()]
-	Global.play_sfx(Global.SFX_NOTE, -3.0)
-	var ok := OS.shell_open(url) == OK
-	if ok:
-		_status("Abriendo email a %s… (revisa y envía)" % EMAIL_TO)
-	else:
-		_status("No pude abrir el correo. El fichero está guardado: sOC_export.json")
 
 func _status(txt: String) -> void:
 	if _saved_lbl != null and is_instance_valid(_saved_lbl):

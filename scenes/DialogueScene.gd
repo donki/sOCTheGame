@@ -71,7 +71,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	_build_ui()
-	_build_edit_button()
+	if Global.author_mode():   # ✎ solo en dispositivos de autor (Samsung/Xiaomi)
+		_build_edit_button()
 
 
 func start(dialogue: Dictionary, id: String = "") -> void:
@@ -593,6 +594,7 @@ func _show_line(beat: Dictionary) -> void:
 	var shown := Global.dialogue_edit(_id, original)
 	if shown == "":
 		shown = original
+	Global.play_voice(who, original)   # voz TTS de la línea (por la clave del texto ORIGINAL)
 	_start_typing(shown)
 
 
@@ -905,6 +907,7 @@ func _apply_nameplate_border(color: Color) -> void:
 #  FIN
 # ---------------------------------------------------------------------------
 func _finish() -> void:
+	Global.stop_voice()   # corta la voz al cerrar la escena de diálogo
 	var result := {"clue": null, "flag": "", "false_count": 0}
 	if _dialogue.has("clue"):
 		var cl: Dictionary = _dialogue.clue

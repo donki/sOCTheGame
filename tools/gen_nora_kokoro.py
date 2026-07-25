@@ -7,7 +7,7 @@ import json, hashlib, os, sys
 from kokoro_onnx import Kokoro
 import soundfile as sf
 
-MD   = r"C:\Users\Josep\AppData\Local\kokoro_models"
+MD   = r"D:\dev\kokoro_models"
 JSON = r"C:\Users\Josep\AppData\Roaming\Godot\app_userdata\sOC\voice_lines.json"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT  = os.environ.get("OUT", os.path.join(REPO, "build", "nora_voz_kokoro"))

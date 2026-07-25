@@ -12,6 +12,10 @@
 /assets/backgrounds/
 /assets/portraits/
 
+# Voces TTS generadas (Piper; se regeneran con tools/gen_voices_piper.py + voices_to_ogg.py).
+# ~170 MB en OGG; se incluyen en el build aunque no se versionen.
+/assets/voices/
+
 # Backups de trabajo
 /assets/_backup_*/
 

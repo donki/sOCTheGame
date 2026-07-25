@@ -30,7 +30,7 @@ import urllib.parse
 import urllib.request
 
 # --- Real-ESRGAN (upscaler IA por GPU, ncnn-vulkan; sin Python/torch ni token) ---
-REALESRGAN_DIR = os.path.join(os.environ.get("LOCALAPPDATA", ""), "realesrgan")
+REALESRGAN_DIR = os.environ.get("REALESRGAN_DIR", r"D:\dev\realesrgan")
 REALESRGAN_EXE = os.path.join(REALESRGAN_DIR, "realesrgan-ncnn-vulkan.exe")
 # Tamano final del arte tras el upscale IA (Pollinations da ~1024 nativos; ESRGAN x4
 # anade detalle real y luego se ajusta a estos objetivos).

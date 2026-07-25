@@ -32,8 +32,9 @@ func _collect(beats: Array, out: Array, seen: Dictionary) -> void:
 			_add(String(b.get("who", "narrador")), String(b.get("text", "")), out, seen)
 
 func _add(who: String, text: String, out: Array, seen: Dictionary) -> void:
-	if who == "" or who == "narrador":
-		return
+	# La NARRACIÓN también lleva voz (voz propia de narrador). Antes se excluía.
+	if who == "":
+		who = "narrador"
 	var t: String = text.strip_edges()
 	if t == "":
 		return

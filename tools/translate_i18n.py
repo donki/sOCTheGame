@@ -7,7 +7,7 @@ import io, json, os, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = os.path.join(ROOT, "assets", "i18n")
 SRC = os.path.join(I18N, "_es_strings.json")
-LANGS = {"en": "English", "zh": "Simplified Chinese"}
+LANGS = {"en": "English"}   # solo inglés (chino retirado, ADR-048)
 BATCH = 8
 
 
