@@ -8,11 +8,14 @@ config_version=5
 
 config/name="sOC"
 config/description="Novela visual de misterio urbano: dialogos entre personajes y mapa de la ciudad."
-config/version="2026.07.25.4"
+config/version="2026.07.26.0"
 run/main_scene="res://scenes/SplashIntro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
-boot_splash/show_image=false
+boot_splash/show_image=true
+boot_splash/image="res://assets/backgrounds/menu.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
 boot_splash/bg_color=Color(0.02, 0.03, 0.05, 1)
 
 [autoload]

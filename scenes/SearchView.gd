@@ -38,6 +38,11 @@ var _reveal: Panel
 
 # Lupa que sigue al puntero + destello que parpadea al pasar sobre una zona.
 var _lens: Control
+# En táctil (Android) el dedo tapa el punto y no hay "hover": la lupa se dibuja DESPLAZADA
+# por encima del dedo, y se investiga la zona que queda bajo la lupa (no bajo el dedo).
+var _touch_mode := DisplayServer.is_touchscreen_available()
+var _touch_pos := Vector2(-9999, -9999)
+const LENS_TOUCH_OFFSET := 110.0
 var _glint: Control
 
 
@@ -192,6 +197,10 @@ func _add_hotspot(h: Dictionary) -> void:
 	b.set_meta("text", String(h.get("text", "")))
 	b.set_meta("r", r)
 	b.pressed.connect(_on_hotspot.bind(b))
+	if _touch_mode:
+		# En táctil no se toca el botón directamente (el dedo está desplazado de la lupa):
+		# la investigación la dispara _input() según el punto de la lupa.
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# El punto empieza al 10% de opacidad (90% transp.); a 1 min sube a 15% y a 2 min a 20%.
 	# En el TUTORIAL (show_marks) se ven al 100% para enseñar la mecánica.
 	b.modulate.a = 1.0 if bool(_data.get("show_marks", false)) else 0.10
@@ -323,8 +332,10 @@ func _build_lens() -> void:
 	tw.tween_property(_glint, "modulate:a", 1.0, 0.55).set_trans(Tween.TRANS_SINE)
 	tw.parallel().tween_property(_glint, "scale", Vector2(1.12, 1.12), 0.55).set_trans(Tween.TRANS_SINE)
 
-	# La lupa ES el puntero: se oculta el cursor del sistema mientras dura la escena.
-	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	# La lupa ES el puntero: se oculta el cursor del sistema (solo en escritorio; en táctil no
+	# hay cursor y la lupa va desplazada sobre el dedo, así que no se toca el modo de ratón).
+	if not _touch_mode:
+		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 
 
 ## ¿El puntero está sobre alguna zona (hotspot) aún investigable?
@@ -340,10 +351,34 @@ func _exit_tree() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 
+## Punto que "mira" la lupa: el ratón en escritorio; en táctil, un punto por ENCIMA del dedo
+## (para que el dedo no tape la zona que se está inspeccionando).
+func _active_point() -> Vector2:
+	if _touch_mode:
+		return _touch_pos + Vector2(0, -LENS_TOUCH_OFFSET)
+	return get_global_mouse_position()
+
+
+func _input(event: InputEvent) -> void:
+	if not _touch_mode or _done:
+		return
+	if event is InputEventScreenTouch:
+		_touch_pos = event.position
+		if not event.pressed:
+			# Al soltar: investigar la zona que quede bajo la lupa (punto desplazado).
+			var active := _touch_pos + Vector2(0, -LENS_TOUCH_OFFSET)
+			for b in _hotspots:
+				if is_instance_valid(b) and not b.disabled and b.get_global_rect().has_point(active):
+					_on_hotspot(b)
+					break
+	elif event is InputEventScreenDrag:
+		_touch_pos = event.position
+
+
 func _process(delta: float) -> void:
-	# La lupa sigue al puntero y su destello se enciende sobre una zona.
+	# La lupa sigue al punto activo y su destello se enciende sobre una zona.
 	if _lens != null:
-		var m := get_global_mouse_position()
+		var m := _active_point()
 		_lens.position = m - _lens.size * 0.5
 		_glint.visible = not _done and _over_hotspot(m)
 	# Revelado gradual por tiempo (solo si aún no se ha encontrado).

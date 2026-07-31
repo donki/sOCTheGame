@@ -51,6 +51,10 @@ var screen_context := ""
 var input_locked := false
 
 var _voice: AudioStreamPlayer   # voz TTS de la línea actual (ver play_voice)
+# Manifiesto clave_sha1 -> nombre de fichero legible (assets/voices/voice_index.json). Permite
+# que los OGG tengan nombres inteligibles en vez del hash. Si falta, se usa el nombre por hash.
+var _voice_index := {}
+var _voice_index_loaded := false
 
 func set_context(c: String) -> void:
 	screen_context = c
@@ -303,6 +307,21 @@ func author_mode() -> bool:
 func _voice_key(who: String, text: String) -> String:
 	return (who + "|" + text.strip_edges()).sha1_text().substr(0, 16)
 
+## Nombre de fichero (legible) de la voz para una clave. Carga el manifiesto la primera vez;
+## si no existe o la clave no está, cae al nombre por hash (compatibilidad con builds antiguos).
+func _voice_file(key: String) -> String:
+	if not _voice_index_loaded:
+		_voice_index_loaded = true
+		var p := "res://assets/voices/voice_index.json"
+		if FileAccess.file_exists(p):
+			var f := FileAccess.open(p, FileAccess.READ)
+			if f != null:
+				var d: Variant = JSON.parse_string(f.get_as_text())
+				f.close()
+				if typeof(d) == TYPE_DICTIONARY:
+					_voice_index = d
+	return String(_voice_index.get(key, key + ".ogg"))
+
 func play_voice(who: String, text: String) -> void:
 	if _voice == null:
 		return
@@ -311,9 +330,10 @@ func play_voice(who: String, text: String) -> void:
 		stop_voice()
 		return
 	var key := _voice_key(who, text)
-	var path := "res://assets/voices/%s/%s.ogg" % [language(), key]
+	var fname := _voice_file(key)                       # nombre legible vía manifiesto
+	var path := "res://assets/voices/%s/%s" % [language(), fname]
 	if not ResourceLoader.exists(path):
-		path = "res://assets/voices/es/%s.ogg" % key   # respaldo: voz en español
+		path = "res://assets/voices/es/%s" % fname     # respaldo: voz en español
 	if not ResourceLoader.exists(path):
 		stop_voice()
 		return
@@ -488,9 +508,13 @@ func _apply_settings() -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(max(v, 0.0001)))
 	var mode := DisplayServer.WINDOW_MODE_FULLSCREEN if settings["fullscreen"] \
 		else DisplayServer.WINDOW_MODE_WINDOWED
-	# En movil siempre pantalla completa; solo tocamos el modo en escritorio.
 	if OS.get_name() in ["Windows", "Linux", "macOS"]:
 		DisplayServer.window_set_mode(mode)
+	else:
+		# Móvil: pantalla completa inmersiva SIEMPRE. En landscape la barra de navegación
+		# de Android se coloca a la derecha y dejaba una franja negra; el modo fullscreen
+		# la oculta y el juego ocupa toda la pantalla.
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 
 func set_setting(key: String, value) -> void:

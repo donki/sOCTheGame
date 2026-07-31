@@ -26,6 +26,10 @@ var _done := false
 var _zoom := 1.0
 var _pan := Vector2.ZERO
 var _dragging := false
+# Pinch (zoom con dos dedos): dedos activos y distancia/zoom al empezar el gesto.
+var _touches := {}
+var _pinch_base := 0.0
+var _pinch_zoom0 := 1.0
 var _base_size := Vector2(1000, 640)   # tamaño (sin zoom) de la imagen ya ajustada
 var _img_native := Vector2(1280, 800)  # tamaño natural de la textura
 
@@ -324,6 +328,15 @@ func _add_zoom(delta: float) -> void:
 	_refresh_hint()
 
 
+## Fija el zoom a un valor absoluto (para el pinch: continuo, sin sonido por frame).
+func _set_zoom(z: float) -> void:
+	var prev := _zoom
+	_zoom = clampf(z, ZOOM_MIN, ZOOM_MAX)
+	if not is_equal_approx(_zoom, prev):
+		_apply_transform()
+		_refresh_hint()
+
+
 func _update_detail_visibility() -> void:
 	var reveal := _zoom >= ZOOM_REVEAL and not _done
 	_detail.mouse_filter = Control.MOUSE_FILTER_STOP if reveal else Control.MOUSE_FILTER_IGNORE
@@ -364,10 +377,29 @@ func _on_stage_input(event: InputEvent) -> void:
 		_pan += event.relative
 		_apply_transform()
 	elif event is InputEventScreenTouch:
-		_dragging = event.pressed
+		if event.pressed:
+			_touches[event.index] = event.position
+		else:
+			_touches.erase(event.index)
+		if _touches.size() == 2:
+			# Empieza el pinch: guardo la distancia y el zoom de partida.
+			var pts: Array = _touches.values()
+			_pinch_base = pts[0].distance_to(pts[1])
+			_pinch_zoom0 = _zoom
+			_dragging = false
+		else:
+			_dragging = event.pressed and _touches.size() == 1
 	elif event is InputEventScreenDrag:
-		_pan += event.relative
-		_apply_transform()
+		_touches[event.index] = event.position
+		if _touches.size() >= 2:
+			# Zoom con dos dedos: proporcional a cuánto se separan/juntan.
+			var pts: Array = _touches.values()
+			var d: float = pts[0].distance_to(pts[1])
+			if _pinch_base > 1.0:
+				_set_zoom(_pinch_zoom0 * (d / _pinch_base))
+		elif _dragging:
+			_pan += event.relative
+			_apply_transform()
 
 
 func _refresh_hint() -> void:

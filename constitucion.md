@@ -2041,6 +2041,44 @@ Sesión larga probando en PC + **tablet** (Galaxy Tab A9, `R8YL11Y2GHB`) y **MuM
 
 *Todo esto SÍ queda commiteado en esta sesión (a diferencia de las entradas previas).*
 
+### 2026-07-26 — Notas de pruebas en dispositivo: pantalla completa, trueno, táctil y about
+**Objetivo:** aplicar el feedback recogido de las notas del jugador en el Xiaomi (probando la build
+con voces) sobre presentación y controles táctiles.
+
+**Hecho (v2026.07.26.0):**
+- **Pantalla completa en móvil** (`Global._apply_settings`): en Android se fuerza siempre
+  `WINDOW_MODE_FULLSCREEN`. En *landscape* la barra de navegación se coloca a la derecha y dejaba
+  una franja negra; el modo inmersivo la oculta y el juego ocupa toda la pantalla.
+- **Boot splash**: deja de ser negro vacío; muestra el arte del menú (`assets/backgrounds/menu.png`,
+  PNG a pantalla completa). *Nota: el boot splash de Godot solo admite PNG, no SVG.*
+- **Trueno más realista** (`MainMenu`): la síntesis pasa de un "whoomp" con caída exponencial simple
+  a **crack inicial seco + retumbo grave que "rueda"** (envolvente modulada por dos senos lentos,
+  fase/velocidad aleatorias por trueno, cola hasta ~6 s).
+- **Zoom con dos dedos (pinch)** en EXAMINAR (`ExamineView`): además de los botones +/−, se rastrean
+  dos toques y el zoom es proporcional a cuánto se separan/juntan.
+- **Lupa de BUSCAR usable en táctil** (`SearchView`): en Android la lupa se dibuja **desplazada por
+  encima del dedo** (antes el dedo tapaba el punto y no había *hover*) y la zona se investiga según el
+  punto de la lupa, no bajo el dedo. En escritorio se mantiene la lupa = puntero.
+- **About**: se quita el nombre propio ("Josep Solà" → "Un juego de sOCratic") y se corrige el crédito
+  de **voces** (ya no "Microsoft Edge TTS"; ahora "Piper TTS, MIT", coherente con ADR de voces). Los
+  efectos de sonido siguen siendo **Kenney (CC0)** (los ficheros están en `assets/audio/kenney_*`).
+
+**Pendiente:** exportar el APK e instalarlo en el Xiaomi/tablet para verificar en pantalla (el móvil
+se desconectó a mitad de sesión). Revisar con el usuario si el crédito de SFX (Kenney) debe cambiarse.
+
+### 2026-07-27 — Voces con nombre de fichero inteligible (manifiesto)
+**Objetivo:** que los OGG de voz dejen de llamarse por hash y tengan nombres legibles.
+
+**Hecho:**
+- `tools/rename_voices_readable.py`: renombra `assets/voices/<lang>/<sha1>.ogg` a
+  `NNNN_<quien>_<fragmento-del-texto>.ogg` (p.ej. `0000_narrador_bienvenido-a-soc-esto-es-el-capi.ogg`)
+  y escribe `assets/voices/voice_index.json` = `{ clave_sha1 : nombre_fichero }` (1433 entradas).
+  Aplicado a **es** y **en** (1433 cada uno). Borra el `.import` huérfano para que Godot reimporte.
+- `scripts/Global.gd`: `play_voice` resuelve el fichero por el manifiesto (`_voice_file`), con
+  **fallback** al nombre por hash si el manifiesto falta o no tiene la clave (compatibilidad).
+- El APK de sOC ya instalado no se reexporta en esta sesión (no se necesitaba en el móvil); el
+  reimport de las voces renombradas se aplicará en el próximo build de sOC.
+
 ---
 *Fin del documento. Recordatorio: actualizar secciones 5–7 y añadir entrada en la
 Bitácora en cada avance.*

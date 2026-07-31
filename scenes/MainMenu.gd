@@ -77,14 +77,20 @@ func _lightning() -> void:
 	tw.tween_property(_flash, "color:a", strength, 0.06)
 	tw.tween_property(_flash, "color:a", 0.0, 0.45)
 	get_tree().create_timer(randf_range(0.35, 1.4)).timeout.connect(func():
-		_thunder.append({"t0": _atime, "amp": randf_range(1.7, 2.3)}))
+		# ph/roll dan a cada trueno un "rodar" irregular distinto (retumbo con crestas).
+		_thunder.append({
+			"t0": _atime,
+			"amp": randf_range(1.7, 2.3),
+			"ph": randf() * TAU,
+			"roll": randf_range(2.0, 3.4),
+		}))
 
 
 func _fill_audio() -> void:
 	var pb := _audio.get_stream_playback()
 	if pb == null:
 		return
-	_thunder = _thunder.filter(func(th): return _atime - th.t0 < 3.0)
+	_thunder = _thunder.filter(func(th): return _atime - th.t0 < 6.0)
 	var frames: int = pb.get_frames_available()
 	for i in frames:
 		var s := _next_sample()
@@ -97,14 +103,19 @@ func _next_sample() -> float:
 	# Lluvia: ruido con leve paso bajo + brillo (siseo)
 	_rain_lp = _rain_lp * 0.5 + white * 0.5
 	var s := _rain_lp * 0.10 + white * 0.045
-	# Truenos: rumor grave (ruido muy filtrado, decaimiento largo)
+	# Truenos: crack inicial seco + retumbo grave que "rueda" (varias crestas) y cae largo.
+	# Un único ruido marrón muy filtrado hace de lecho grave común a todos los truenos activos.
+	_brown2 = clampf(_brown2 * 0.997 + (randf() * 2.0 - 1.0) * 0.045, -1.0, 1.0)
 	for th in _thunder:
 		var age: float = _atime - th.t0
-		var env := exp(-age / 1.7)
-		_brown2 = clampf(_brown2 * 0.996 + (randf() * 2.0 - 1.0) * 0.05, -1.0, 1.0)
-		s += _brown2 * env * th.amp
-		if age < 0.07:   # chasquido/crack inicial del trueno
-			s += (randf() * 2.0 - 1.0) * (1.0 - age / 0.07) * th.amp * 0.6
+		# Cuerpo: caída larga (~2.8 s) modulada por dos senos lentos → amplitud irregular (rodar).
+		var body := exp(-age / 2.8)
+		var roll := 0.55 + 0.45 * sin(age * th.roll + th.ph) * sin(age * (th.roll * 0.37) + th.ph * 1.7)
+		s += _brown2 * body * maxf(roll, 0.0) * th.amp
+		# Chasquido/crack inicial: cuanto más corto, más "cercano" y seco.
+		if age < 0.10:
+			var crack := 1.0 - age / 0.10
+			s += (randf() * 2.0 - 1.0) * crack * crack * th.amp * 0.7
 	return clampf(s, -1.0, 1.0)
 
 
@@ -489,7 +500,7 @@ func _build_about_overlay() -> void:
 	rt.add_theme_font_size_override("normal_font_size", 15)
 	rt.add_theme_font_size_override("bold_font_size", 16)
 	rt.text = (Global.loc("[b]sOC[/b] — novela visual de misterio noir.") + "\n"
-		+ Global.loc("Creado por Josep Solà · [i]sOCratic[/i].") + "\n\n"
+		+ Global.loc("Un juego de [i]sOCratic[/i].") + "\n\n"
 		+ "[b]" + Global.loc("Privacidad") + "[/b]\n"
 		+ Global.loc("sOC guarda tu partida únicamente en tu dispositivo. No recopila ni comparte datos personales con terceros.") + "\n\n"
 		+ "[b]" + Global.loc("Licencia") + "[/b]\n"
@@ -497,7 +508,7 @@ func _build_about_overlay() -> void:
 		+ Global.loc("• Arte: generado por IA (Pollinations · modelos Flux) y reescalado con Real-ESRGAN.") + "\n"
 		+ Global.loc("• Tipografías: Play, Audiowide y Orbitron (Google Fonts, OFL).") + "\n"
 		+ Global.loc("• Efectos de sonido: Kenney (CC0).") + "\n"
-		+ Global.loc("• Voces: Microsoft Edge TTS (español) / TTS del sistema del dispositivo.") + "\n"
+		+ Global.loc("• Voces: sintetizadas con Piper TTS (MIT).") + "\n"
 		+ Global.loc("• Motor: Godot Engine (MIT).") + "\n\n"
 		+ "[b]" + Global.loc("Aviso legal") + "[/b]\n"
 		+ Global.loc("Este software se proporciona «tal cual», sin garantías de ningún tipo. Es una obra de ficción: cualquier parecido con personas o hechos reales es pura coincidencia. Uso bajo tu propia responsabilidad.") + "\n\n"
