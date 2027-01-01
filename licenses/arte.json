@@ -1,4 +1,36 @@
 {
+ "assets/portraits/detective.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "referencia": "assets/referencias/lucia.png",
+  "retoque": "tools/expresiones_lucia.py",
+  "semilla": 201
+ },
+ "assets/portraits/detective_brazos.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Still frame from a mature 1990s Japanese anime film, cinematic noir mood, muted desaturated colors, thin delicate line art, soft two-tone cel shading. Waist-up portrait with headroom, one woman facing the viewer with arms firmly crossed over her chest, both forearms visible, listening with a serious look. Lucía Vega, tall elegant modern detective aged 35, mature face, slender nose. Golden blonde shoulder-length loose hair with soft waves, calm green eyes, strong eyebrows, almost no makeup, matte muted brown-rose lips. Fitted long midnight-blue trench coat, thin glowing cyan neon piping along the edge of the collar, fine black turtleneck sweater, tiny silver stud earrings. Even neutral frontal light, plain flat dark slate blue background, symmetrical face.",
+  "retoque": "tools/iguala_lucia.py",
+  "semilla": 201,
+  "tamano": "896x1152"
+ },
+ "assets/portraits/detective_ceja.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "referencia": "assets/referencias/lucia.png",
+  "retoque": "tools/expresiones_lucia.py",
+  "semilla": 201
+ },
+ "assets/portraits/detective_coleta.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Still frame from a mature 1990s Japanese anime film, cinematic noir mood, muted desaturated colors, thin delicate line art, soft two-tone cel shading. Waist-up portrait with headroom, one woman facing the viewer, closed lips and an alert determined look. Lucía Vega, tall elegant modern detective aged 35, mature face, slender nose. Golden blonde hair tied up in a high ponytail, a few loose strands, calm green eyes, strong eyebrows, almost no makeup, matte muted brown-rose lips. Fitted long midnight-blue trench coat, thin glowing cyan neon piping along the edge of the collar, fine black turtleneck sweater, tiny silver stud earrings. Even neutral frontal light, plain flat dark slate blue background, symmetrical face.",
+  "retoque": "tools/iguala_lucia.py",
+  "semilla": 201,
+  "tamano": "896x1152"
+ },
+ "assets/portraits/detective_sonrisa.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "referencia": "assets/referencias/lucia.png",
+  "retoque": "tools/expresiones_lucia.py",
+  "semilla": 201
+ },
  "assets/referencias/lucia.png": {
   "modelo": "FLUX.1 Schnell (Apache 2.0)",
   "prompt": "Still frame from a mature 1990s Japanese anime film, cinematic noir mood, muted desaturated colors, thin delicate line art, soft two-tone cel shading. Shoulders-up portrait with headroom, one woman facing the viewer with closed mouth and a calm, dry, skeptical look, one eyebrow slightly raised. Lucía Vega, tall elegant modern detective aged 35, mature face, slender nose. Golden blonde shoulder-length loose hair with soft waves, calm green eyes, strong eyebrows, almost no makeup, matte muted brown-rose lips. Fitted long midnight-blue trench coat, thin glowing cyan neon piping along the edge of the collar, fine black turtleneck sweater, tiny silver stud earrings. Even neutral frontal light, plain flat dark slate blue background, symmetrical face.",

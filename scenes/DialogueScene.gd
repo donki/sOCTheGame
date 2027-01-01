@@ -21,6 +21,9 @@ var _queue: Array = []
 var _dialogue: Dictionary = {}
 var _left_key := ""
 var _right_key := ""
+## Escenarios de acción: Lucía se recoge el pelo.
+const ACTION_BGS := ["muelle", "sotano", "torre", "callejon", "almacen", "chatarreria", "azotea", "azotea_nyxos", "planta", "nave_industrial"]
+var _caught := false        # acaba de cazar una contradicción: su próxima línea sale con media sonrisa
 var _active_side := "left"
 var _choosing := false
 var _steps := 0              # beats ya mostrados: con _picks permite reanudar a mitad
@@ -604,6 +607,7 @@ func _show_line(beat: Dictionary) -> void:
 		var side: String = beat.get("side", "right" if who == "detective" else "left")
 		_active_side = side
 		_set_portrait(side, who)
+		_update_lucia(who)
 		_nameplate.visible = true
 		_name_label.text = Global.loc(info.name)
 		_name_label.add_theme_color_override("font_color", info.color)
@@ -636,6 +640,7 @@ func _show_refute(id: String) -> void:
 	add_child(view)
 	view.finished.connect(func(_r: Dictionary) -> void:
 		_choosing = false
+		_caught = true
 		_advance())
 	view.start(data)
 
@@ -780,6 +785,32 @@ func _set_portrait(side: String, who: String) -> void:
 			_right_key = who
 			(_portrait_r.get_meta("tex") as TextureRect).texture = tex
 			_pop_in(_portrait_r)
+
+
+## Gesto de Lucía según el momento: escucha con los brazos cruzados, levanta una ceja ante una mentira
+## (la línea que va justo antes de un señuelo) y sonríe un instante al cazar la contradicción.
+func _update_lucia(speaker: String) -> void:
+	var frame: Panel = null
+	if _right_key == "detective":
+		frame = _portrait_r
+	elif _left_key == "detective":
+		frame = _portrait_l
+	if frame == null:
+		return
+	var pose := ""
+	if speaker == "detective":
+		if _caught:
+			pose = "_sonrisa"
+			_caught = false
+	elif not _queue.is_empty() and (_queue[0] as Dictionary).has("refute"):
+		pose = "_ceja"
+	else:
+		pose = "_brazos"
+	if pose in ["", "_brazos"] and String(_dialogue.get("bg", "")) in ACTION_BGS:
+		pose = "_coleta"
+	var path := "res://assets/portraits/detective%s.png" % pose
+	if ResourceLoader.exists(path):
+		(frame.get_meta("tex") as TextureRect).texture = load(path)
 
 
 func _pop_in(p: Panel) -> void:
