@@ -15,7 +15,7 @@ mm = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.Ga
 a[y0:y1, x0:x1] = z * (1 - mm) + nuevo * mm
 im = Image.fromarray(a.astype("uint8"))
 # brillos del lagrimal que parecían lágrimas: se cubren con el tono de piel de al lado
-for bx0, by0, bx1, by1, px, py in [(462, 403, 477, 420, 470, 424), (554, 395, 565, 412, 558, 416)]:
+for bx0, by0, bx1, by1, px, py in [(462, 411, 477, 420, 470, 424), (554, 395, 565, 412, 558, 416)]:
     b = np.asarray(im).copy()
     t = b[by0:by1, bx0:bx1]
     t[t.min(2) > 165] = b[py, px]
