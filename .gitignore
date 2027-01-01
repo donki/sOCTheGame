@@ -29,3 +29,6 @@ Thumbs.db
 
 # Config/memoria del agente (no es del juego)
 .claude/
+
+# Voces Kokoro (se regeneran con tools/gen_voces.py)
+/assets/voz/
