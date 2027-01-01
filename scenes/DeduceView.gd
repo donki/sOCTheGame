@@ -23,7 +23,7 @@ var _board_root: Control
 func start(data: Dictionary) -> void:
 	_data = data
 	_solution = int(data.get("solution", 0))
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # sin offsets se queda en media pantalla
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 	_build_background()

@@ -17,6 +17,9 @@ signal finished(result: Dictionary)
 var _data: Dictionary = {}
 var _phase := 1                # 1 = elegir mentira · 2 = elegir pista
 var _finished := false
+var _closing := false
+var _result: Dictionary = {}
+var _lie := ""               # lo que hay que desmentir en la fase 2
 
 # Nodos
 var _bg: TextureRect
@@ -46,8 +49,9 @@ func start(data: Dictionary) -> void:
 
 
 func _speaker_name() -> String:
-	# El dato trae la clave del hablante; el rótulo visible es "Sospechoso".
-	return "Sospechoso"
+	if _data.has("speaker_name"):
+		return String(_data.speaker_name)
+	return String(Story.CHARS.get(String(_data.get("speaker", "")), {"name": "Sospechoso"}).name)
 
 
 # ---------------------------------------------------------------------------
@@ -170,6 +174,11 @@ func _build_ui() -> void:
 	_toast.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	_toast.add_theme_constant_override("outline_size", 4)
 	_toast.modulate.a = 0.0
+	var tsb := StyleBoxFlat.new()          # placa oscura: el aviso se lee sobre cualquier fondo
+	tsb.bg_color = Color(0.05, 0.06, 0.09, 0.95)
+	tsb.set_corner_radius_all(8)
+	tsb.set_content_margin_all(12)
+	_toast.add_theme_stylebox_override("normal", tsb)
 	add_child(_toast)
 
 
@@ -190,7 +199,7 @@ func _build_phase1() -> void:
 	var statements: Array = _data.get("statements", [])
 	for st in statements:
 		var stmt: Dictionary = st
-		var b := _make_option_button("«%s»" % String(stmt.get("text", "")))
+		var b := _make_option_button("«%s»" % Global.loc(String(stmt.get("text", ""))))
 		var is_lie: bool = bool(stmt.get("lie", false))
 		b.pressed.connect(func() -> void: _on_statement(is_lie))
 		_list.add_child(b)
@@ -202,11 +211,12 @@ func _on_statement(is_lie: bool) -> void:
 	if is_lie:
 		Global.play_sfx(Global.SFX_NOTE, -4.0)
 		_flash_toast(Global.loc("¡Ahí! Esa frase es una mentira. Ahora demuéstralo con una pista."), Global.COL_WARM)
+		_lie = String(_data.statements.filter(func(x): return bool(x.get("lie", false)))[0].text)
 		_build_phase2()
 	else:
 		Global.play_sfx(Global.SFX_BACK, -4.0)
 		_flash_toast(Global.loc(String(_data.get("hint_wrong_statement",
-			"Esa frase no choca con lo que sabes. Busca la que contradice una pista."))), Global.COL_ACCENT)
+			"Esa frase no choca con lo que sabes. Busca la que contradice una pista."))), Global.COL_TEXT)
 
 
 # ---------------------------------------------------------------------------
@@ -214,25 +224,41 @@ func _on_statement(is_lie: bool) -> void:
 # ---------------------------------------------------------------------------
 func _build_phase2() -> void:
 	_phase = 2
-	_banner.text = Global.loc("Abre la libreta. Toca la PISTA que lo desmiente.")
+	_banner.text = "«%s»\n%s" % [Global.loc(_lie), Global.loc("Toca la PISTA que lo desmiente.")]
 	_speaker_plate.visible = false
 	_clear_list()
+	var ok := _accepted()
+	for title in _evidence_options(ok):
+		var good: bool = title in ok
+		var b := _make_option_button(Global.loc(title))
+		b.pressed.connect(func() -> void: _on_evidence(good))
+		_list.add_child(b)
 
-	var needed := String(_data.get("evidence_needed", ""))
-	var listed := false
+
+func _accepted() -> Array:
+	return [String(_data.get("evidence_needed", ""))]
+
+
+## La pista buena y hasta tres más de la libreta: primero las de este caso y luego las
+## más recientes de los anteriores. Así caben en pantalla aunque la libreta tenga cien.
+static func _evidence_options(accept: Array) -> Array:
+	var others: Array = []
+	var older: Array = []
+	var good := String(accept[0])
 	for c in Global.clues:
 		var title := String(c.get("title", ""))
-		var b := _make_option_button("· %s" % title)
-		var ok: bool = title == needed
-		b.pressed.connect(func() -> void: _on_evidence(ok))
-		_list.add_child(b)
-		listed = true
-
-	# Si la libreta está vacía, ofrece igualmente la pista correcta (no bloquear).
-	if not listed:
-		var b := _make_option_button("· %s" % needed)
-		b.pressed.connect(func() -> void: _on_evidence(true))
-		_list.add_child(b)
+		if title in accept:
+			good = title
+		elif not bool(c.get("false", false)):
+			if int(c.get("chapter", 0)) == Global.chapter:
+				others.append(title)
+			else:
+				older.push_front(title)
+	var out: Array = (others + older).slice(0, 3)
+	out.append(good)
+	# Orden fijo pero sin relación con cuál es la buena.
+	out.sort_custom(func(a, b): return hash(a) < hash(b))
+	return out
 
 
 func _on_evidence(is_correct: bool) -> void:
@@ -245,7 +271,7 @@ func _on_evidence(is_correct: bool) -> void:
 	else:
 		Global.play_sfx(Global.SFX_BACK, -4.0)
 		_flash_toast(Global.loc(String(_data.get("hint_wrong_evidence",
-			"Esa pista no desmiente su mentira. Prueba con otra."))), Global.COL_ACCENT)
+			"Esa pista no desmiente su mentira. Prueba con otra."))), Global.COL_TEXT)
 
 
 # ---------------------------------------------------------------------------
@@ -253,7 +279,7 @@ func _on_evidence(is_correct: bool) -> void:
 # ---------------------------------------------------------------------------
 func _make_option_button(text: String) -> Button:
 	var b := Button.new()
-	b.text = Global.loc(text)
+	b.text = text
 	b.custom_minimum_size = Vector2(720, 56)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.clip_text = false
@@ -300,9 +326,6 @@ func _finish() -> void:
 	if _finished:
 		return
 	_finished = true
-	# Bloquea más entradas mientras se cierra.
-	for c in _list.get_children():
-		(c as Button).disabled = true
 	var result := {"clue": null, "flag": "", "false_count": 0}
 	if _data.has("clue"):
 		Global.add_clue(_data.clue.title, _data.clue.text, _data.clue.get("false", false))
@@ -312,10 +335,21 @@ func _finish() -> void:
 	if _data.has("flag"):
 		Global.set_flag(String(_data.flag), true)
 		result.flag = _data.flag
-	# Pausa breve para leer la refutación, luego fundido.
-	await get_tree().create_timer(1.1).timeout
+	# La explicación se queda en pantalla hasta que el jugador pulse Continuar.
+	_result = result
+	_clear_list()
+	var b := _make_option_button(Global.loc("Continuar"))
+	b.pressed.connect(_close)
+	_list.add_child(b)
+	b.grab_focus()
+
+
+func _close() -> void:
+	if _closing:
+		return
+	_closing = true
 	var t := create_tween()
 	t.tween_property(self, "modulate:a", 0.0, 0.3)
 	await t.finished
-	finished.emit(result)
+	finished.emit(_result)
 	queue_free()

@@ -1003,7 +1003,7 @@ _fuente: _dlg_falso4()_
 
 **Lucía:** Muy bien. Entonces dígame: ¿por qué puerta sacó a Sara Beltrán de la iglesia de la Merced?
 
-**(Narrador/voz en off):** El hombre duda, sonríe, improvisa: 'Por... por la puerta grande, la principal.' Error. Salió por el campanario, como todas.
+**(Narrador/voz en off):** El hombre duda, sonríe, improvisa: 'Por... por la puerta grande, la principal.'
 
 **Lucía:** Por la principal, dice. Con cien testigos mirando. Ya. ¿Y el sello de lacre? ¿De qué color?
 
@@ -1661,13 +1661,13 @@ _clave S3: "rh0"_
 
 **(Narrador/voz en off):** Estás en un CALLEJÓN. Aquí aprendes algo clave: no todo lo que encuentras es una pista de verdad.
 
-**Lucía:** Mira: un gato, un borracho, una sombra, un grafiti, un coche mal aparcado... Sustos que no llevan a nada. Son PISTAS FALSAS.
+**Lucía:** Un gato, una sombra, un grafiti, un coche mal aparcado... Y un borracho que jura que por la plaza no pasó nadie en toda la noche.
 
-**(Narrador/voz en off):** » Las pistas FALSAS el juego las DESCARTA solas: las verás salir hacia la libreta pero TACHADAS en ROJO, y NO se guardan. No cuentan para resolver el caso.
+**(Narrador/voz en off):** » Esto es un SEÑUELO. Para descartarlo, elige qué PISTA de tu libreta lo desmiente. Si fallas no pasa nada: Lucía duda y lo vuelves a intentar.
 
-**Lucía:** No pierdas el tiempo con ellas. Cinco sustos, cero pistas buenas. Volvamos al hilo que sí importa.
+**Lucía:** Descartado. Cinco sustos, cero pistas buenas. Volvamos al hilo que sí importa.
 
-**(Narrador/voz en off):** » Vuelve al mapa y toca el siguiente punto que parpadee para seguir el tutorial.
+**(Narrador/voz en off):** » Las pistas FALSAS quedan TACHADAS en la libreta y no cuentan para el caso. Vuelve al mapa y toca el siguiente punto que parpadee.
 
 
 ### Localización B — l0b
@@ -1699,11 +1699,11 @@ _clave S3: "fin0"_
 
 **Lucía:** Aquí se junta todo y el caso se resuelve. Esto es siempre lo último de cada caso.
 
-**(Narrador/voz en off):** » Al resolverlo verás el aviso «Caso resuelto». Después SIEMPRE hay que volver a la COMISARÍA a informar: eso abre el caso siguiente.
+**(Narrador/voz en off):** » Queda atar cabos. Cada caso se cierra en el TABLERO: une con hilo una PISTA, la PERSONA a la que señala y su LUGAR del mapa.
 
 **Lucía:** Caso de prácticas: resuelto. No estaba mal para ser de mentira.
 
-**(Narrador/voz en off):** » Vuelve al mapa por última vez y toca la COMISARÍA para terminar el tutorial.
+**(Narrador/voz en off):** » Abre la LIBRETA (arriba a la derecha) y cierra el triángulo. Si un hilo no se sostiene, se cae y pruebas otro. Después, a informar.
 
 
 ### Cierre — cierre0
@@ -1711,7 +1711,7 @@ _clave S3: "cierre0"_
 
 **(Narrador/voz en off):** De vuelta en la comisaría. Fin del tutorial.
 
-**Sgto. Núñez:** Bien hecho. Ese es el oficio: recorre el MAPA, BUSCA y EXAMINA para sacar PISTAS, fuerza lo que se cierre, PRESENTA la prueba que pilla la mentira y DEDUCE para cerrar el caso. Luego, siempre, INFORMA en comisaría.
+**Sgto. Núñez:** Bien hecho. Ese es el oficio: recorre el MAPA, BUSCA y EXAMINA para sacar PISTAS, fuerza lo que se cierre, DESCARTA los señuelos, PRESENTA la prueba que pilla la mentira, DEDUCE y ata los cabos en el TABLERO. Luego, INFORMA.
 
 **(Narrador/voz en off):** » El juego GUARDA solo a cada paso. Puedes cerrar cuando quieras y pulsar «Continuar» en el menú principal para seguir donde lo dejaste.
 
@@ -2030,7 +2030,7 @@ _clave S3: "cierre9"_
 ### Briefing (comisaría) — brief10
 _clave S3: "brief10"_
 
-**(Narrador/voz en off):** Sobre el mapa de la ciudad, Núñez clava una chincheta en el polígono nuevo, la zona de cristal y hormigón donde el dinero se pone corbata. El laboratorio central de Nyxos brilla ahí como un diente de oro.
+**(Narrador/voz en off):** En el bufete de Clara no cabe un expediente más. Sobre el plano de la ciudad, Núñez clava una chincheta en el polígono nuevo, la zona de cristal y hormigón donde el dinero se pone corbata. El laboratorio central de Nyxos brilla ahí como un diente de oro.
 
 **Sgto. Núñez:** Ahí lo tiene. Laboratorio central de Nyxos. Legal hasta la última baldosa, con visitas guiadas y folletos. Pero un edificio que enseña tanto suele esconder un piso que no enseña.
 
@@ -2215,7 +2215,7 @@ _clave S3: "l11b"_
 
 **(Narrador/voz en off):** El café de Rubén es de los que ya casi no quedan: barra de zinc, un futbolín viejo, la cafetera echando vapor como una locomotora cansada. Huele a achicoria y a tabaco de otra época. El inspector Rubén, el hombre que te enseñó el oficio, está jubilado, pero conserva el olfato intacto y media agenda de la ciudad guardada en la cabeza.
 
-**Insp. Rubén:** Lucía, chiquilla. Cuánto pelo blanco te veo ya, igual que a mí. Siéntate, que las malas noticias se dan sentado. Sé lo que buscas antes de que abras la boca: se te nota en los ojos, como se me notaba a mí.
+**Insp. Rubén:** Lucía, chiquilla. Qué cara de no dormir me traes, la misma que gastaba yo. Siéntate, que las malas noticias se dan sentado. Sé lo que buscas antes de que abras la boca: se te nota en los ojos, como se me notaba a mí.
 
 **Lucía:** Necesito el nombre, Rubén. El que le abrió la puerta a Nyxos. El que convirtió dos años de expediente en un mes de trámite.
 
@@ -2596,29 +2596,29 @@ _clave S3: "cierre13"_
 ### Briefing (comisaría) — brief14
 _clave S3: "brief14"_
 
-**(Narrador/voz en off):** La comisaría huele a café quemado y a expedientes que no cierran. Núñez despliega sobre la mesa un folleto satinado: cielo azul, batas blancas, un acantilado sobre el mar. En una esquina, pequeña, la serpiente enroscada en la copa.
+**(Narrador/voz en off):** Tres horas al sur, el aire huele a gasóleo y a sal. Lucía para el coche en el mirador, con un folleto satinado sobre el volante: cielo azul, batas blancas, un acantilado sobre el mar. En una esquina, pequeña, la serpiente enroscada en la copa. Suena el teléfono: es Núñez.
 
-**Sgto. Núñez:** Un pueblo de la costa, tres horas al sur. Un 'balneario de salud' de Nyxos sobre el acantilado. Talasoterapia, dicen, aire de mar, curas de reposo. Y demasiada gente que sube a curarse y no vuelve a bajar.
+**Sgto. Núñez:** ¿Ya lo ve? El edificio blanco, encima del acantilado. Un 'balneario de salud' de Nyxos. Talasoterapia, dicen, aire de mar, curas de reposo. Y demasiada gente que sube a curarse y no vuelve a bajar.
 
 **Lucía:** Del neón al salitre. La misma serpiente, otro clima. ¿Qué le hace pensar que no es solo un balneario caro para viejos con dinero?
 
-**Sgto. Núñez:** Que los que suben no tienen dinero. Son jubilados solos, enfermos crónicos del pueblo. Gente que allí llaman 'sin cargas'. Y que en el registro del ayuntamiento constan como 'trasladados' y nunca como 'vueltos'.
+**Sgto. Núñez:** Que los que suben no tienen dinero. Son jubilados solos, enfermos crónicos del pueblo. Gente que ahí llaman 'sin cargas'. Y que en el registro del ayuntamiento constan como 'trasladados' y nunca como 'vueltos'.
 
 **Lucía:** Sin cargas. Otra vez la misma palabra bonita para decir: nadie preguntará por ellos.
 
-**Sgto. Núñez:** Baje a mirar, detective Vega. Pero sin placa por si acaso. Allí abajo Nyxos no es una empresa que patrocina hospitales: es el que da los pocos empleos que quedan. Usted allí no tiene amigos.
+**Sgto. Núñez:** Acérquese a mirar, detective Vega, pero sin placa por si acaso. Ahí Nyxos no es una empresa que patrocina hospitales: es la que da los pocos empleos que quedan. Usted ahí no tiene amigos.
 
-- *(Opción del jugador)* **«Bajo como turista. Ojos abiertos, boca cerrada.»**
-**Lucía:** Bajo como una señora cansada que busca aire de mar. Nadie desconfía de una mujer sola con maleta. Miro, escucho y no firmo nada.
+- *(Opción del jugador)* **«Entro como turista. Ojos abiertos, boca cerrada.»**
+**Lucía:** Entro como una mujer cansada que busca aire de mar. Nadie desconfía de quien viaja sola y con maleta. Miro, escucho y no firmo nada.
 
 **Sgto. Núñez:** Así me gusta. Sea sombra hasta que tenga algo que aguante en un juzgado. Y llámeme cada noche, que la cobertura ahí baila.
 
 - *(Opción del jugador)* **«Voy con rabia. Esto ya lo he visto en la ciudad.»**
 **Lucía:** Ya sé lo que voy a encontrar, Núñez. Lo vi en la clínica, lo vi en el laboratorio. Solo cambia el papel de pared. Y me pone enferma saberlo de antemano.
 
-**Sgto. Núñez:** Precisamente por eso, cabeza fría. Si baja con la rabia por delante, la ven venir a un kilómetro. Rabia guardada, detective Vega. La necesitará entera para el final.
+**Sgto. Núñez:** Precisamente por eso, cabeza fría. Si entra con la rabia por delante, la ven venir a un kilómetro. Rabia guardada, detective Vega. La necesitará entera para el final.
 
-**Lucía:** (Tres horas al sur para convencerme de que esta vez solo es un balneario. Me sobran las tres.)
+**Lucía:** (Tres horas de coche para convencerme de que esta vez solo es un balneario. Me sobran las tres.)
 
 
 ### Localización A — l14a
@@ -2869,7 +2869,7 @@ _clave S3: "fin15"_
 ### Cierre — cierre15
 _clave S3: "cierre15"_
 
-**(Narrador/voz en off):** En la comisaría, con el radiador a tope y el café humeante, la declaración de Irene descansa sobre la mesa, firmada y grabada. Fuera sigue nevando el norte. Núñez la lee entera, despacio, y al terminar deja el papel como quien deja algo sagrado.
+**(Narrador/voz en off):** A la salida del pueblo, con el motor en marcha y la nieve cuajando en el capó, la declaración de Irene descansa sobre el salpicadero, firmada y grabada. Núñez la lee entera, despacio, y al terminar deja el papel como quien deja algo sagrado.
 
 **Lucía:** Tenemos superviviente lúcida, muestras, historiales y un patrón que se repite ciudad tras ciudad. Por fin una voz que aguanta un juicio.
 
@@ -2888,7 +2888,7 @@ _clave S3: "cierre15"_
 ### Briefing (comisaría) — brief16
 _clave S3: "brief16"_
 
-**(Narrador/voz en off):** Cinco de la mañana. Sobre el mapa de la comisaría, Núñez ha clavado una chincheta nueva, cuatrocientos kilómetros al norte. Un hilo rojo la une con la ciudad de Lucía, y el hilo tiembla cada vez que pasa un camión por la calle.
+**(Narrador/voz en off):** Cinco de la mañana, autopista del norte. Clara conduce y Lucía lleva el mapa en las rodillas, con una cruz roja cuatrocientos kilómetros más arriba. La voz de Núñez sale del altavoz del coche y se corta cada vez que pasa un camión.
 
 **Sgto. Núñez:** La filial de Nyxos en la capital del norte, detective Vega. Llevo una semana pidiendo sus registros por lo bajo. Y me da miedo lo que veo: si esa filial opera igual que la de aquí, esto ya no es una ciudad podrida. Es un país.
 
@@ -2896,7 +2896,7 @@ _clave S3: "brief16"_
 
 **Sgto. Núñez:** Por eso no va sola. Clara la acompaña, por lo legal. Un paso en falso a cuatrocientos kilómetros de su placa y no la saca de allí ni Dios.
 
-**Lucía:** (Clara. Ocho horas de coche con Clara. Preferiría el interrogatorio de Adler.)
+**Lucía:** (Cuatrocientos kilómetros de coche con Clara. Preferiría un interrogatorio. Aunque fuera el mío.)
 
 - *(Opción del jugador)* **«Voy a por pruebas, no a hacer amigos.»**
 **Lucía:** Voy a mirar sus papeles, Núñez. Si son los mismos formularios que aquí, los fotografío y me largo. No pienso simpatizar con nadie del norte.
@@ -2918,7 +2918,7 @@ _clave S3: "l16a"_
 
 **(Narrador/voz en off):** La otra ciudad es más gris, más grande, más fría. La lluvia cae aquí más recta, sin viento, como si hasta el clima tuviera prisa. Rascacielos distintos, avenidas más anchas, más solas. Y en el centro, coronando una plaza de granito mojado, otra torre de Nyxos con el mismo neón enfermo latiendo en lo alto: la serpiente en la copa, verde veneno contra el cielo de plomo.
 
-**Clara:** Sabes lo que me revienta de esta ciudad, Lucía? Que no me da miedo. Es demasiado ordenada para dar miedo. Y lo ordenado, en este caso, es lo que asusta de verdad.
+**Clara:** ¿Sabes lo que me revienta de esta ciudad, Lucía? Que no me da miedo. Es demasiado ordenada para dar miedo. Y lo ordenado, en este caso, es lo que asusta de verdad.
 
 **Lucía:** Pedí ver un expediente de admisión en su balneario del norte, con una excusa. Míralo. Mismo formulario. Mismos campos. Mismo código de proyecto arriba, a la derecha, con la misma tipografía diminuta.
 
@@ -2954,7 +2954,7 @@ _clave S3: "l16b"_
 
 > **PISTA — El patrón nacional:** Clara ata las filiales a una única sede central: todas dependen del consejo de Nyxos.
 
-**(Narrador/voz en off):** Un juzgado prestado, cedido a Clara por un colega que le debe favores. La sala de vistas está vacía y a media luz, y sobre la mesa alargada Clara despliega un organigrama enorme, dibujado a mano y corregido mil veces, que ha tardado semanas en levantar. Líneas, cajas, flechas. Un árbol de raíces enfermas.
+**(Narrador/voz en off):** El coche de Clara, parado en un área de servicio con la lluvia repicando en el techo. A la luz de la guantera, Clara despliega sobre el salpicadero un organigrama enorme, dibujado a mano y corregido mil veces, que ha tardado semanas en levantar. Líneas, cajas, flechas. Un árbol de raíces enfermas.
 
 **Clara:** Mira esto despacio, que me ha costado el sueño de un mes. Cada filial, cada balneario, cada sanatorio, cada clínica fantasma como la de tu hermano: todo cuelga de aquí arriba. De la misma sede central. Las órdenes, el dinero y el «protocolo Somnia» bajan de un único consejo. Doce sillas.
 
@@ -3592,7 +3592,7 @@ _clave S3: "fin20"_
 ### Cierre — cierre20
 _clave S3: "cierre20"_
 
-**(Narrador/voz en off):** Nyxos se desmorona en los tribunales durante meses, sociedad por sociedad, firma por firma, tal como prometió Clara. El proyecto Somnia se cancela y se destruye bajo control judicial. Los supervivientes recuperan su nombre en los registros; las familias, por fin, una tumba con letras de verdad y una verdad que no cabía en ningún parte de desaparición. La comisaría, esta noche, huele a papel cerrado y a algo que hacía años no se olía aquí: a final bueno.
+**(Narrador/voz en off):** Nyxos se desmorona en los tribunales durante meses, sociedad por sociedad, firma por firma, tal como prometió Clara. El proyecto Somnia se cancela y se destruye bajo control judicial. Los supervivientes recuperan su nombre en los registros; las familias, por fin, una tumba con letras de verdad y una verdad que no cabía en ningún parte de desaparición. La plaza del barrio, esta noche, huele a tierra mojada y a algo que hacía años no se olía aquí: a final bueno.
 
 **Diego Vega:** Estoy limpio, Lucía. De verdad esta vez. Sin pastillas, con noches malas de las normales, de las que se pasan durmiendo poco y viviendo mucho. Y es por ti. Perdón por haber sido tu talón de Aquiles todo este tiempo. Por haberte dado un motivo para que te comieran.
 
@@ -3612,7 +3612,7 @@ _clave S3: "cierre20"_
 
 **Lucía:** Hasta la próxima tormenta, sargento. Pero esta noche, que llueva donde quiera. Yo tengo una copa pendiente.
 
-**(Narrador/voz en off):** — FIN —  Veinte casos. Un solo hilo, desde una campana robada hasta una corporación entera. Lucía Vega apaga la luz de la comisaría y sale con los suyos. Fuera, por primera vez en mucho tiempo, no llueve. Sobre el asfalto seco, las farolas dibujan un camino que, por una noche, no lleva a ningún crimen. sOC Neón y Ceniza.
+**(Narrador/voz en off):** — FIN —  Veinte casos. Un solo hilo, desde una campana robada hasta una corporación entera. Lucía Vega cruza con los suyos la misma plaza donde empezó todo. Por primera vez en mucho tiempo, no llueve. Sobre los últimos charcos, las farolas dibujan un camino que, por una noche, no lleva a ningún crimen. sOC Neón y Ceniza.
 
 
 

@@ -129,6 +129,7 @@ var _sfx_idx := 0
 
 # --- Caso / libreta de pistas ---
 var chapter: int = 1       # capítulo actual (1..3)
+var resume: Dictionary = {}   # {id, chapter, steps, picks} de la escena a medias
 var clues: Array = []      # [{title, text}]
 var flags: Dictionary = {} # banderas de progreso (done_emilio, cap1_completo, ...)
 var met_chars: Array = []  # claves CHARS de personajes conocidos (para el tablero dinámico)
@@ -185,6 +186,16 @@ func add_clue(title: String, text: String, is_false: bool = false) -> bool:
 	save_game()          # se guarda a cada pista encontrada
 	return true
 
+## Escena abierta y por dónde va, para que «Continuar» vuelva a la misma línea.
+func set_resume(id: String, steps: int, picks: Array) -> void:
+	resume = {"id": id, "chapter": chapter, "steps": steps, "picks": picks.duplicate()}
+	save_game()
+
+func clear_resume() -> void:
+	if not resume.is_empty():
+		resume = {}
+		save_game()
+
 func set_flag(name: String, value: bool = true) -> void:
 	flags[name] = value
 	save_game()          # el progreso (banderas) también persiste
@@ -197,6 +208,7 @@ func reset_case() -> void:
 	clues.clear()
 	flags.clear()
 	met_chars.clear()
+	resume = {}
 
 
 ## Registra un personaje conocido (para el tablero dinámico). Ignora narrador/detective.
@@ -214,7 +226,7 @@ func save_game() -> void:
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
 		return
-	f.store_string(JSON.stringify({"chapter": chapter, "clues": clues, "flags": flags, "met_chars": met_chars}))
+	f.store_string(JSON.stringify({"chapter": chapter, "clues": clues, "flags": flags, "met_chars": met_chars, "resume": resume}))
 	f.close()
 
 
@@ -232,6 +244,7 @@ func load_game() -> bool:
 	clues = (data.get("clues", []) as Array)
 	flags = (data.get("flags", {}) as Dictionary)
 	met_chars = (data.get("met_chars", []) as Array)
+	resume = (data.get("resume", {}) as Dictionary)
 	# Salvaguarda: descarta claves de personaje que ya no existan (saves antiguos),
 	# para que el tablero dinámico nunca reciba una clave inválida.
 	met_chars = met_chars.filter(func(k): return Story.CHARS.has(String(k)))

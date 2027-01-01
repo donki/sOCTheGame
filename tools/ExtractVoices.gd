@@ -15,6 +15,12 @@ func _ready() -> void:
 				var sp: String = String(it.get("speaker", ""))
 				for st in it.get("statements", []):
 					_add(sp, String((st as Dictionary).get("text", "")), out, seen)
+	# Señuelos y recuerdos: get_dialogue solo los mete según la partida.
+	for id in Story.REFUTE:
+		_add("detective", String(Story.REFUTE[id].ok), out, seen)
+		_add("detective", String(Story.REFUTE[id].doubt), out, seen)
+	for id in Story.MEMORY:
+		_collect(Story.MEMORY[id].lines, out, seen)
 	var f := FileAccess.open("user://voice_lines.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(out))
 	f.close()

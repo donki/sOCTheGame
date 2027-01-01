@@ -113,11 +113,11 @@ func _build_ui() -> void:
 	box.anchor_bottom = 0.5
 	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	box.grow_vertical = Control.GROW_DIRECTION_BOTH
-	box.custom_minimum_size = Vector2(360, 560)
+	box.custom_minimum_size = Vector2(360, 520)
 	box.offset_left = -180
 	box.offset_right = 180
-	box.offset_top = -260
-	box.offset_bottom = 300
+	box.offset_top = -216
+	box.offset_bottom = 304
 	box.add_theme_stylebox_override("panel", _make_panel_style())
 	add_child(box)
 
@@ -125,14 +125,14 @@ func _build_ui() -> void:
 	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	col.offset_left = 24
 	col.offset_right = -24
-	col.offset_top = 22
-	col.offset_bottom = -22
-	col.add_theme_constant_override("separation", 16)
+	col.offset_top = 18
+	col.offset_bottom = -16
+	col.add_theme_constant_override("separation", 12)
 	box.add_child(col)
 
 	# Display de lo tecleado
 	_display_panel = Panel.new()
-	_display_panel.custom_minimum_size = Vector2(0, 70)
+	_display_panel.custom_minimum_size = Vector2(0, 62)
 	_display_panel.pivot_offset = Vector2(156, 35)
 	var dsb := StyleBoxFlat.new()
 	dsb.bg_color = Color(0.03, 0.05, 0.04, 1.0)
@@ -208,7 +208,7 @@ func _make_panel_style() -> StyleBoxFlat:
 func _make_key(label: String, color: Color, wide := false) -> Button:
 	var b := Button.new()
 	b.text = label
-	b.custom_minimum_size = Vector2(92, 78)
+	b.custom_minimum_size = Vector2(92, 66)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	b.add_theme_font_size_override("font_size", 26)
@@ -260,7 +260,7 @@ func _submit() -> void:
 		# Fallo NO bloqueante: sonido, shake y borrar.
 		Global.play_sfx(Global.SFX_BACK, -4.0)
 		_false_count += 1
-		_show_toast(Global.loc("Codigo incorrecto."), Global.COL_ACCENT)
+		_show_toast(Global.loc("Ese no es el código. Mira la nota de abajo y prueba otra vez."), Global.COL_ACCENT)
 		_shake(_display_panel)
 		_entered = ""
 		_refresh_display()
@@ -278,7 +278,7 @@ func _success() -> void:
 
 func _refresh_display() -> void:
 	if _entered.is_empty():
-		_display.text = "_ _ _"
+		_display.text = " ".join("_".repeat(maxi(_code.length(), 1)).split(""))
 	else:
 		var parts: Array = []
 		for c in _entered:

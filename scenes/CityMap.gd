@@ -48,6 +48,19 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_relayout)
 	call_deferred("_relayout")
 	call_deferred("_refresh")
+	call_deferred("_resume_scene")
+
+
+## «Continuar» con una escena a medias: se vuelve a abrir donde se quedó.
+func _resume_scene() -> void:
+	var id := String(Global.resume.get("id", ""))
+	if id == "" or int(Global.resume.get("chapter", -1)) != Global.chapter \
+			or Story.location_state(id) != "available":
+		Global.clear_resume()
+		return
+	_busy = true
+	_set_pins_enabled(false)
+	_open_dialogue(id)
 
 
 # ---------------------------------------------------------------------------
@@ -294,7 +307,7 @@ func _update_objective() -> void:
 	elif not Story.links().is_empty() and not Global.has_flag(Story.links_flag()):
 		txt = Global.loc("▸ Reconstruye el caso en el tablero: une pista, persona y zona.")
 	elif not Global.has_flag(Story.end_flag()):
-		txt = Global.loc("▸ Cierra el caso: informa en la comisaría.")
+		txt = Global.loc("▸ Cierra el caso en el lugar marcado: %s.") % Global.loc(_loc_name(Story.epilogue_id()))
 	elif Story.is_last_chapter():
 		txt = Global.loc("▸ Temporada completada. Gracias por jugar.")
 	else:
@@ -316,6 +329,8 @@ func _tutorial_objective() -> String:
 		return Global.loc("▸ TUTORIAL · PRESENTAR PRUEBA: toca el INTERROGATORIO y pilla la mentira.")
 	if not Global.has_flag("cap0_completo"):
 		return Global.loc("▸ TUTORIAL · DEDUCCIÓN: toca el ARCHIVO y deduce la conclusión.")
+	if not Global.has_flag("tablero_cap0"):
+		return Global.loc("▸ TUTORIAL · TABLERO: abre la LIBRETA (arriba a la derecha) y une pista, persona y lugar.")
 	if not Global.has_flag("done_cierre0"):
 		return Global.loc("▸ TUTORIAL: caso resuelto. Toca la COMISARÍA para informar y terminar.")
 	return Global.loc("▸ TUTORIAL completado. Empieza el Caso 1...")
@@ -401,6 +416,7 @@ func _tutorial_target_pin() -> String:
 	if not Global.has_flag("done_l0b"):    return "l0b"
 	if not Global.has_flag("done_l0c"):    return "l0c"
 	if not Global.has_flag("cap0_completo"): return "fin0"
+	if not Global.has_flag("tablero_cap0"):  return "tablero"   # el botón de la libreta
 	if not Global.has_flag("done_cierre0"):  return "cierre0"
 	return ""
 
@@ -412,10 +428,10 @@ func _update_coach() -> void:
 		_coach.visible = false
 		return
 	var id := _tutorial_target_pin()
-	if id == "" or not _pins.has(id) or not _pins[id].btn.visible:
+	if id == "" or (id != "tablero" and (not _pins.has(id) or not _pins[id].btn.visible)):
 		_coach.visible = false
 		return
-	var pin: Vector2 = _pins[id].point
+	var pin: Vector2 = _nb_btn.get_global_rect().get_center() if id == "tablero" else _pins[id].point
 	var vp := get_viewport_rect().size
 	var sign_w := 236.0
 	var sign_h := 66.0
@@ -428,12 +444,18 @@ func _update_coach() -> void:
 		_coach_arrow.scale.x = -1.0
 		_coach_arrow.position = Vector2(pin.x + 30.0, pin.y)
 		_coach_sign.position = Vector2(pin.x + 62.0, pin.y - sign_h * 0.5)
+	_coach_arrow.rotation = 0.0
+	if id == "tablero":                      # el botón está arriba del todo: flecha desde abajo
+		_coach_arrow.scale.x = 1.0
+		_coach_arrow.rotation = -PI / 2
+		_coach_arrow.position = pin + Vector2(0, 32)
+		_coach_sign.position = pin + Vector2(-sign_w * 0.5, 62)
 	var sp := _coach_sign.position
 	sp.x = clampf(sp.x, 12.0, vp.x - sign_w - 12.0)
 	sp.y = clampf(sp.y, 70.0, vp.y - sign_h - 12.0)
 	_coach_sign.position = sp
 	_coach_sign.size = Vector2(sign_w, sign_h)
-	var nm := Global.loc(_loc_name(id))
+	var nm := Global.loc("Tablero" if id == "tablero" else _loc_name(id))
 	_coach_label.text = (Global.loc("¡Empieza aquí! ▸ %s") % nm) if id == "brief0" else (Global.loc("Toca aquí ▸ %s") % nm)
 	_coach.visible = true
 
@@ -536,6 +558,7 @@ func _open_dialogue(id: String) -> void:
 			and not Global.has_flag(String(idata.get("flag", ""))):
 		var view := _make_interaction(idata)
 		if view != null:
+			Global.set_resume(id, 0, [])
 			Ambience.play_place(String(idata.get("bg", "")))   # ambiente del lugar en la mini-escena
 			view.z_index = 100   # por encima del HUD del mapa (barra, pines, coach)
 			add_child(view)
@@ -574,6 +597,7 @@ func _make_interaction(d: Dictionary) -> Control:
 
 func _on_dialogue_finished(result: Dictionary, _id: String) -> void:
 	_busy = false
+	Global.clear_resume()
 	_set_pins_enabled(true)
 	Music.play_mood(_map_mood())        # de vuelta al ambiente del mapa
 	Ambience.play_map(Story.chapter_map())

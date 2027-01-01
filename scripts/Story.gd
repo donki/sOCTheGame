@@ -156,7 +156,7 @@ const CH0_LOCATIONS := [
 	{"id": "l0b",     "name": "Tienda de la esquina","sub": "Mini-puzzle: el código",      "pos": Vector2(0.26, 0.66), "req": "done_rh0"},
 	{"id": "l0c",     "name": "Interrogatorio",      "sub": "Presentar la prueba",         "pos": Vector2(0.62, 0.44), "req": "clues4"},
 	{"id": "fin0",    "name": "Archivo",             "sub": "Deducción: cerrar el caso",   "pos": Vector2(0.64, 0.28), "req": "done_l0c"},
-	{"id": "cierre0", "name": "Comisaría",           "sub": "Informar y empezar de verdad","pos": Vector2(0.86, 0.22), "req": "cap0_completo"},
+	{"id": "cierre0", "name": "Comisaría",           "sub": "Informar y empezar de verdad","pos": Vector2(0.86, 0.22), "req": "tablero_cap0"},
 ]
 const CH0_STREET := ["Leer el escenario", "Tirar del hilo"]
 
@@ -177,7 +177,7 @@ const CH1_STREET := ["El grito", "La puerta principal", "El encapuchado", "El ca
 const CH2_LOCATIONS := [
 	{"id": "brief",     "name": "Comisaría",           "sub": "Núñez y la carpeta sin nombre", "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "archivo",   "name": "Archivo policial",    "sub": "Los otros dos casos",           "pos": Vector2(0.66, 0.58), "req": "done_brief"},
-	{"id": "voluntario","name": "Un voluntario",       "sub": "Anda muy nervioso",             "pos": Vector2(0.52, 0.44), "req": "done_archivo", "red_herring": true},
+	{"id": "voluntario","name": "Un voluntario",       "sub": "Anda muy nervioso",             "pos": Vector2(0.52, 0.44), "req": "done_refugio", "red_herring": true},
 	{"id": "laura",     "name": "Casa de Laura",       "sub": "La hermana de Marta",           "pos": Vector2(0.16, 0.40), "req": "done_archivo"},
 	{"id": "refugio",   "name": "Fundación Amparo",     "sub": "El refugio benéfico",           "pos": Vector2(0.40, 0.30), "req": "done_laura"},
 	{"id": "capilla",   "name": "Capilla privada",     "sub": "Bajo la Fundación",             "pos": Vector2(0.30, 0.66), "req": "done_refugio"},
@@ -189,7 +189,7 @@ const CH2_STREET := ["El hilo común", "El voluntariado", "El benefactor", "La a
 # --- Capítulo 3: el coleccionista ---
 const CH3_LOCATIONS := [
 	{"id": "aviso",   "name": "Comisaría",           "sub": "Núñez te advierte",             "pos": Vector2(0.84, 0.44), "req": "always"},
-	{"id": "soplo",   "name": "Soplo anónimo",       "sub": "Una pista que llega sola",      "pos": Vector2(0.46, 0.62), "req": "done_aviso", "red_herring": true},
+	{"id": "soplo",   "name": "Soplo anónimo",       "sub": "Una pista que llega sola",      "pos": Vector2(0.46, 0.62), "req": "done_mansion", "red_herring": true},
 	{"id": "mansion", "name": "Mansión del mecenas", "sub": "La casa del benefactor",        "pos": Vector2(0.30, 0.28), "req": "done_aviso"},
 	{"id": "sotano",  "name": "El sótano",           "sub": "Lo que esconde la mansión",     "pos": Vector2(0.20, 0.62), "req": "done_mansion"},
 	{"id": "padre",   "name": "Iglesia de San José", "sub": "La confesión del párroco",      "pos": Vector2(0.56, 0.30), "req": "done_sotano"},
@@ -215,7 +215,7 @@ const CH4_STREET := ["El método heredado", "El corredor", "La marca del gremio"
 const CH5_LOCATIONS := [
 	{"id": "brief5",    "name": "Comisaría",         "sub": "Seguir al Corredor",            "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "contacto",  "name": "Muelle viejo",      "sub": "Un contacto asustado",          "pos": Vector2(0.80, 0.78), "req": "done_brief5"},
-	{"id": "falso5",    "name": "Chatarrería",       "sub": "Un pez gordo... o no",          "pos": Vector2(0.34, 0.80), "req": "done_brief5", "red_herring": true},
+	{"id": "falso5",    "name": "Chatarrería",       "sub": "Un pez gordo... o no",          "pos": Vector2(0.34, 0.80), "req": "done_contacto", "red_herring": true},
 	{"id": "salon",     "name": "Salón privado",     "sub": "Madame Ourense",                "pos": Vector2(0.44, 0.30), "req": "done_contacto"},
 	{"id": "trastienda","name": "Trastienda",        "sub": "La lista de clientes",          "pos": Vector2(0.22, 0.56), "req": "done_salon"},
 	{"id": "redada",    "name": "La subasta",        "sub": "La noche de la puja",           "pos": Vector2(0.60, 0.68), "req": "clues4"},
@@ -227,7 +227,7 @@ const CH5_STREET := ["La lista de clientes", "El sello de la casa", "El corredor
 const CH6_LOCATIONS := [
 	{"id": "brief6",   "name": "Comisaría",          "sub": "El nombre que nadie dice",      "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "despacho", "name": "Bufete Vaultier",    "sub": "El despacho del magnate",       "pos": Vector2(0.36, 0.28), "req": "done_brief6"},
-	{"id": "falso6",   "name": "El secretario",      "sub": "Ofrece un trato",               "pos": Vector2(0.60, 0.44), "req": "done_brief6", "red_herring": true},
+	{"id": "falso6",   "name": "El secretario",      "sub": "Ofrece un trato",               "pos": Vector2(0.60, 0.44), "req": "done_despacho", "red_herring": true},
 	{"id": "contable", "name": "El contable",        "sub": "Sigue el dinero",               "pos": Vector2(0.20, 0.58), "req": "done_despacho"},
 	{"id": "coartada", "name": "Mansión Vaultier",   "sub": "Romper la coartada",            "pos": Vector2(0.30, 0.72), "req": "done_contable"},
 	{"id": "azotea",   "name": "La azotea",          "sub": "La última campana",             "pos": Vector2(0.58, 0.16), "req": "clues4"},
@@ -242,7 +242,7 @@ const CH6_STREET := ["El nombre de arriba", "Los pagos", "La coartada rota"]
 const CH7_LOCATIONS := [
 	{"id": "brief7","name": "Comisaría",         "sub": "Una autopsia rara",      "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l7a",   "name": "Morgue municipal",  "sub": "Sonia, la forense",      "pos": Vector2(0.30, 0.40), "req": "done_brief7"},
-	{"id": "rh7",   "name": "Un camello",        "sub": "El sospechoso fácil",    "pos": Vector2(0.60, 0.68), "req": "done_brief7", "red_herring": true},
+	{"id": "rh7",   "name": "Un camello",        "sub": "El sospechoso fácil",    "pos": Vector2(0.60, 0.68), "req": "done_l7a", "red_herring": true},
 	{"id": "l7b",   "name": "Hospital central",  "sub": "El médico que receta",   "pos": Vector2(0.20, 0.66), "req": "done_l7a"},
 	{"id": "fin7",  "name": "Clínica del Dr. Kessler","sub": "El primer eslabón",  "pos": Vector2(0.52, 0.24), "req": "clues4"},
 	{"id": "cierre7","name": "Comisaría",        "sub": "Somnia",                 "pos": Vector2(0.86, 0.24), "req": "tablero_cap7"},
@@ -252,7 +252,7 @@ const CH7_STREET := ["El fármaco Somnia", "El médico que receta"]
 const CH8_LOCATIONS := [
 	{"id": "brief8","name": "Comisaría",         "sub": "El nombre en la receta", "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l8a",   "name": "Piso de Diego",     "sub": "Tu hermano",             "pos": Vector2(0.24, 0.36), "req": "done_brief8"},
-	{"id": "rh8",   "name": "Un falso dealer",   "sub": "Vende humo",             "pos": Vector2(0.62, 0.70), "req": "done_brief8", "red_herring": true},
+	{"id": "rh8",   "name": "Un falso dealer",   "sub": "Vende humo",             "pos": Vector2(0.62, 0.70), "req": "done_l8a", "red_herring": true},
 	{"id": "l8b",   "name": "Clínica fantasma",  "sub": "Ensayos a escondidas",   "pos": Vector2(0.44, 0.28), "req": "done_l8a"},
 	{"id": "fin8",  "name": "Sala de ensayos",   "sub": "El paciente cero",       "pos": Vector2(0.30, 0.66), "req": "clues4"},
 	{"id": "cierre8","name": "Comisaría",        "sub": "Ensayos con personas",   "pos": Vector2(0.86, 0.24), "req": "tablero_cap8"},
@@ -262,7 +262,7 @@ const CH8_STREET := ["El paciente cero", "La clínica fantasma"]
 const CH9_LOCATIONS := [
 	{"id": "brief9","name": "Comisaría",         "sub": "Sin orden no hay caso",  "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l9a",   "name": "Bufete de Clara",   "sub": "Tu ex, la abogada",      "pos": Vector2(0.22, 0.34), "req": "done_brief9"},
-	{"id": "rh9",   "name": "Un voluntario",     "sub": "Firmó por dinero",       "pos": Vector2(0.60, 0.66), "req": "done_brief9", "red_herring": true},
+	{"id": "rh9",   "name": "Un voluntario",     "sub": "Firmó por dinero",       "pos": Vector2(0.60, 0.66), "req": "done_l9a", "red_herring": true},
 	{"id": "l9b",   "name": "Centro de negocios","sub": "La empresa detrás",      "pos": Vector2(0.50, 0.30), "req": "done_l9a"},
 	{"id": "fin9",  "name": "Clínica clausurada","sub": "Consentimientos falsos", "pos": Vector2(0.32, 0.68), "req": "clues4"},
 	{"id": "cierre9","name": "Comisaría",        "sub": "Una farmacéutica",       "pos": Vector2(0.86, 0.24), "req": "tablero_cap9"},
@@ -270,9 +270,9 @@ const CH9_LOCATIONS := [
 const CH9_STREET := ["Los ensayos ilegales", "El consentimiento falso"]
 
 const CH10_LOCATIONS := [
-	{"id": "brief10","name": "Comisaría",        "sub": "El logo de Nyxos",       "pos": Vector2(0.84, 0.44), "req": "always"},
+	{"id": "brief10","name": "Bufete de Clara",        "sub": "El logo de Nyxos",       "pos": Vector2(0.22, 0.34), "req": "always"},
 	{"id": "l10a",  "name": "Laboratorio Nyxos", "sub": "La marca en todo",       "pos": Vector2(0.46, 0.26), "req": "done_brief10"},
-	{"id": "rh10",  "name": "Un jefe de planta", "sub": "Grita mucho",            "pos": Vector2(0.64, 0.66), "req": "done_brief10", "red_herring": true},
+	{"id": "rh10",  "name": "Un jefe de planta", "sub": "Grita mucho",            "pos": Vector2(0.64, 0.66), "req": "done_l10a", "red_herring": true},
 	{"id": "l10b",  "name": "Marco, seguridad",  "sub": "Tu excompañero",         "pos": Vector2(0.24, 0.62), "req": "done_l10a"},
 	{"id": "fin10", "name": "Planta de Nyxos",   "sub": "El lote humano",         "pos": Vector2(0.36, 0.30), "req": "clues4"},
 	{"id": "cierre10","name": "Comisaría",       "sub": "Nyxos tiene nombre",     "pos": Vector2(0.86, 0.24), "req": "tablero_cap10"},
@@ -282,7 +282,7 @@ const CH10_STREET := ["La marca Nyxos", "El lote humano"]
 const CH11_LOCATIONS := [
 	{"id": "brief11","name": "Comisaría",        "sub": "Nyxos compra poder",     "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l11a",  "name": "Barrio alto",       "sub": "Villas y dinero",        "pos": Vector2(0.30, 0.28), "req": "done_brief11"},
-	{"id": "rh11",  "name": "Un concejal rival", "sub": "Demasiado ruidoso",      "pos": Vector2(0.62, 0.66), "req": "done_brief11", "red_herring": true},
+	{"id": "rh11",  "name": "Un concejal rival", "sub": "Demasiado ruidoso",      "pos": Vector2(0.62, 0.66), "req": "done_l11a", "red_herring": true},
 	{"id": "l11b",  "name": "Inspector Rubén",   "sub": "Tu viejo mentor",        "pos": Vector2(0.22, 0.60), "req": "done_l11a"},
 	{"id": "fin11", "name": "Centro de negocios","sub": "El concejal comprado",   "pos": Vector2(0.50, 0.30), "req": "clues4"},
 	{"id": "cierre11","name": "Comisaría",       "sub": "La red institucional",   "pos": Vector2(0.86, 0.24), "req": "tablero_cap11"},
@@ -292,8 +292,8 @@ const CH11_STREET := ["Los sobornos", "El concejal comprado"]
 const CH12_LOCATIONS := [
 	{"id": "brief12","name": "Comisaría",        "sub": "Alguien quiere hablar",  "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l12a",  "name": "Redacción",         "sub": "Vera y el informante",   "pos": Vector2(0.24, 0.36), "req": "done_brief12"},
-	{"id": "rh12",  "name": "Un becario",        "sub": "Filtró por despecho",    "pos": Vector2(0.62, 0.66), "req": "done_brief12", "red_herring": true},
-	{"id": "l12b",  "name": "Oficinas de Nyxos", "sub": "El memorándum",          "pos": Vector2(0.50, 0.28), "req": "done_l12a"},
+	{"id": "rh12",  "name": "Un becario",        "sub": "Filtró por despecho",    "pos": Vector2(0.62, 0.66), "req": "done_l12a", "red_herring": true},
+	{"id": "l12b",  "name": "Oficinas de Nyxos", "sub": "El memorándum",          "pos": Vector2(0.50, 0.28), "req": "done_rh12"},
 	{"id": "fin12", "name": "Oficinas de Nyxos", "sub": "El informante calla",    "pos": Vector2(0.36, 0.66), "req": "clues4"},
 	{"id": "cierre12","name": "Comisaría",       "sub": "Matan por esto",         "pos": Vector2(0.86, 0.24), "req": "tablero_cap12"},
 ]
@@ -302,17 +302,17 @@ const CH12_STREET := ["El informante", "El memorándum interno"]
 const CH13_LOCATIONS := [
 	{"id": "brief13","name": "Comisaría",        "sub": "Los nombres de siempre", "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l13a",  "name": "Archivo médico",    "sub": "Sujetos de prueba",      "pos": Vector2(0.28, 0.40), "req": "done_brief13"},
-	{"id": "rh13",  "name": "Un celador",        "sub": "Se pone nervioso",       "pos": Vector2(0.62, 0.66), "req": "done_brief13", "red_herring": true},
+	{"id": "rh13",  "name": "Un celador",        "sub": "Se pone nervioso",       "pos": Vector2(0.62, 0.66), "req": "done_l13a", "red_herring": true},
 	{"id": "l13b",  "name": "Hospital · Diego",  "sub": "Tu hermano recae",       "pos": Vector2(0.20, 0.64), "req": "done_l13a"},
 	{"id": "fin13", "name": "Hospital central",  "sub": "El código del proyecto", "pos": Vector2(0.50, 0.26), "req": "clues4"},
 	{"id": "cierre13","name": "Comisaría",       "sub": "Proyecto Somnia",        "pos": Vector2(0.86, 0.24), "req": "tablero_cap13"},
 ]
-const CH13_STREET := ["Los sujetos de prueba", "El código del proyecto"]
+const CH13_STREET := ["Los sujetos de prueba", "Diego en la lista"]
 
 const CH14_LOCATIONS := [
-	{"id": "brief14","name": "Comisaría",        "sub": "Un cabo en la costa",    "pos": Vector2(0.84, 0.44), "req": "always"},
+	{"id": "brief14","name": "Mirador de la costa",        "sub": "Un cabo en la costa",    "pos": Vector2(0.72, 0.24), "req": "always"},
 	{"id": "l14a",  "name": "Pueblo de la costa","sub": "Un balneario Nyxos",     "pos": Vector2(0.28, 0.34), "req": "done_brief14"},
-	{"id": "rh14",  "name": "Un pescador",       "sub": "Vio demasiado... o no",  "pos": Vector2(0.62, 0.68), "req": "done_brief14", "red_herring": true},
+	{"id": "rh14",  "name": "Un pescador",       "sub": "Vio demasiado... o no",  "pos": Vector2(0.62, 0.68), "req": "done_l14a", "red_herring": true},
 	{"id": "l14b",  "name": "Balneario",         "sub": "Los del sur",            "pos": Vector2(0.44, 0.30), "req": "done_l14a"},
 	{"id": "fin14", "name": "Costa · sanatorio", "sub": "Los desaparecidos del sur","pos": Vector2(0.34, 0.66), "req": "clues4"},
 	{"id": "cierre14","name": "Comisaría",       "sub": "No es solo esta ciudad", "pos": Vector2(0.86, 0.24), "req": "tablero_cap14"},
@@ -322,17 +322,17 @@ const CH14_STREET := ["El balneario", "Los desaparecidos del sur"]
 const CH15_LOCATIONS := [
 	{"id": "brief15","name": "Comisaría",        "sub": "Arriba, en la montaña",  "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l15a",  "name": "Pueblo de montaña", "sub": "Un sanatorio aislado",   "pos": Vector2(0.28, 0.32), "req": "done_brief15"},
-	{"id": "rh15",  "name": "El ermitaño",       "sub": "Habla con los muertos",  "pos": Vector2(0.62, 0.66), "req": "done_brief15", "red_herring": true},
-	{"id": "l15b",  "name": "Sanatorio",         "sub": "Una superviviente",      "pos": Vector2(0.44, 0.28), "req": "done_l15a"},
+	{"id": "rh15",  "name": "El ermitaño",       "sub": "Habla con los muertos",  "pos": Vector2(0.62, 0.66), "req": "done_l15a", "red_herring": true},
+	{"id": "l15b",  "name": "Sanatorio",         "sub": "Una superviviente",      "pos": Vector2(0.44, 0.28), "req": "done_rh15"},
 	{"id": "fin15", "name": "Montaña · sanatorio","sub": "La que escapó",         "pos": Vector2(0.34, 0.64), "req": "clues4"},
-	{"id": "cierre15","name": "Comisaría",       "sub": "Un testigo vivo",        "pos": Vector2(0.86, 0.24), "req": "tablero_cap15"},
+	{"id": "cierre15","name": "A la salida del pueblo",       "sub": "Un testigo vivo",        "pos": Vector2(0.86, 0.24), "req": "tablero_cap15"},
 ]
 const CH15_STREET := ["La superviviente", "El sanatorio de montaña"]
 
 const CH16_LOCATIONS := [
-	{"id": "brief16","name": "Comisaría",        "sub": "Otra ciudad, mismo mal", "pos": Vector2(0.84, 0.44), "req": "always"},
+	{"id": "brief16","name": "En la autopista",        "sub": "Otra ciudad, mismo mal", "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l16a",  "name": "Otra ciudad",       "sub": "La misma franquicia",    "pos": Vector2(0.30, 0.30), "req": "done_brief16"},
-	{"id": "rh16",  "name": "Policía local",     "sub": "¿Aliado o cebo?",        "pos": Vector2(0.62, 0.66), "req": "done_brief16", "red_herring": true},
+	{"id": "rh16",  "name": "Policía local",     "sub": "¿Aliado o cebo?",        "pos": Vector2(0.62, 0.66), "req": "done_l16a", "red_herring": true},
 	{"id": "l16b",  "name": "Clara · en ruta",   "sub": "Tu ex vuelve a ayudar",  "pos": Vector2(0.22, 0.60), "req": "done_l16a"},
 	{"id": "fin16", "name": "Sede regional",     "sub": "El patrón nacional",     "pos": Vector2(0.50, 0.30), "req": "clues4"},
 	{"id": "cierre16","name": "Comisaría",       "sub": "Es un país entero",      "pos": Vector2(0.86, 0.24), "req": "tablero_cap16"},
@@ -342,8 +342,8 @@ const CH16_STREET := ["La franquicia", "El patrón nacional"]
 const CH17_LOCATIONS := [
 	{"id": "brief17","name": "Comisaría",        "sub": "Te quieren comprar",     "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l17a",  "name": "El bar de Clara",   "sub": "Una copa y una oferta",  "pos": Vector2(0.26, 0.36), "req": "done_brief17"},
-	{"id": "rh17",  "name": "Un abogado",        "sub": "Ofrece un pacto",        "pos": Vector2(0.62, 0.66), "req": "done_brief17", "red_herring": true},
-	{"id": "l17b",  "name": "Marco, otra vez",   "sub": "Entre dos lealtades",    "pos": Vector2(0.24, 0.60), "req": "done_l17a"},
+	{"id": "rh17",  "name": "Un abogado",        "sub": "Ofrece un pacto",        "pos": Vector2(0.62, 0.66), "req": "done_l17a", "red_herring": true},
+	{"id": "l17b",  "name": "Marco, otra vez",   "sub": "Entre dos lealtades",    "pos": Vector2(0.24, 0.60), "req": "done_rh17"},
 	{"id": "fin17", "name": "Oficinas de Nyxos", "sub": "El chantaje a Lucía",     "pos": Vector2(0.50, 0.30), "req": "clues4"},
 	{"id": "cierre17","name": "Comisaría",       "sub": "No se venden todos",     "pos": Vector2(0.86, 0.24), "req": "tablero_cap17"},
 ]
@@ -352,9 +352,9 @@ const CH17_STREET := ["La oferta", "El chantaje a Lucía"]
 const CH18_LOCATIONS := [
 	{"id": "brief18","name": "Comisaría",        "sub": "Sube al consejo",        "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l18a",  "name": "Sede de Nyxos",     "sub": "El acta que falta",      "pos": Vector2(0.46, 0.26), "req": "done_brief18"},
-	{"id": "rh18",  "name": "Un consejero",      "sub": "Dimite de repente",      "pos": Vector2(0.62, 0.66), "req": "done_brief18", "red_herring": true},
+	{"id": "rh18",  "name": "Un consejero",      "sub": "Dimite de repente",      "pos": Vector2(0.62, 0.66), "req": "done_l18b", "red_herring": true},
 	{"id": "l18b",  "name": "El contable vuelve","sub": "Sigue la votación",      "pos": Vector2(0.24, 0.60), "req": "done_l18a"},
-	{"id": "fin18", "name": "Sala del consejo",  "sub": "La votación secreta",    "pos": Vector2(0.50, 0.30), "req": "clues4"},
+	{"id": "fin18", "name": "Sala del consejo",  "sub": "La votación secreta",    "pos": Vector2(0.50, 0.30), "req": "done_rh18"},
 	{"id": "cierre18","name": "Comisaría",       "sub": "Deciden juntos",         "pos": Vector2(0.86, 0.24), "req": "tablero_cap18"},
 ]
 const CH18_STREET := ["El acta secreta", "La votación del consejo"]
@@ -362,7 +362,7 @@ const CH18_STREET := ["El acta secreta", "La votación del consejo"]
 const CH19_LOCATIONS := [
 	{"id": "brief19","name": "Comisaría",        "sub": "La directora",           "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l19a",  "name": "Despacho de Adler", "sub": "La cara de Nyxos",       "pos": Vector2(0.46, 0.26), "req": "done_brief19"},
-	{"id": "rh19",  "name": "El relaciones públicas","sub": "Todo sonrisas",      "pos": Vector2(0.62, 0.66), "req": "done_brief19", "red_herring": true},
+	{"id": "rh19",  "name": "El relaciones públicas","sub": "Todo sonrisas",      "pos": Vector2(0.62, 0.66), "req": "done_l19a", "red_herring": true},
 	{"id": "l19b",  "name": "Diego, a salvo",    "sub": "Rescatas a tu hermano",  "pos": Vector2(0.24, 0.60), "req": "done_l19a"},
 	{"id": "fin19", "name": "Oficina de Nyxos",  "sub": "El proyecto Somnia",     "pos": Vector2(0.50, 0.30), "req": "clues4"},
 	{"id": "cierre19","name": "Comisaría",       "sub": "Adler no está sola",     "pos": Vector2(0.86, 0.24), "req": "tablero_cap19"},
@@ -372,12 +372,12 @@ const CH19_STREET := ["La directora Adler", "El proyecto Somnia"]
 const CH20_LOCATIONS := [
 	{"id": "brief20","name": "Comisaría",        "sub": "Todos contigo",          "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l20a",  "name": "Sala del consejo",  "sub": "La cúpula entera",       "pos": Vector2(0.46, 0.26), "req": "done_brief20"},
-	{"id": "rh20",  "name": "Un chivo expiatorio","sub": "Nyxos ofrece un culpable","pos": Vector2(0.62, 0.66), "req": "done_brief20", "red_herring": true},
+	{"id": "rh20",  "name": "Un chivo expiatorio","sub": "Nyxos ofrece un culpable","pos": Vector2(0.62, 0.66), "req": "done_l20a", "red_herring": true},
 	{"id": "l20b",  "name": "Todos ayudan",      "sub": "Sonia, Clara, Vera, Rubén","pos": Vector2(0.24, 0.60), "req": "done_l20a"},
 	{"id": "fin20", "name": "Azotea de Nyxos",   "sub": "La prueba definitiva",   "pos": Vector2(0.50, 0.30), "req": "clues4"},
-	{"id": "cierre20","name": "Comisaría",       "sub": "Cae Nyxos",              "pos": Vector2(0.86, 0.24), "req": "tablero_cap20"},
+	{"id": "cierre20","name": "Plaza del Barrio",       "sub": "Cae Nyxos",              "pos": Vector2(0.50, 0.58), "req": "tablero_cap20"},
 ]
-const CH20_STREET := ["La cúpula entera", "La prueba definitiva"]
+const CH20_STREET := ["La cúpula entera", "Todas las piezas"]
 
 # Mapa de capítulos. end_flag = bandera cuya activación pasa al capítulo siguiente.
 # ---------------------------------------------------------------------------
@@ -391,6 +391,10 @@ const CH20_STREET := ["La cúpula entera", "La prueba definitiva"]
 ## se canta al resolverla.
 ## Regla: cada triángulo se explica en una frase (`text`) que nombra o señala a la persona
 ## y el lugar. Repasados a mano el 2027-01-01; no se generan automáticamente.
+const CH0_LINKS := [
+	{"clue": "Leer el escenario", "who": "sospechoso", "zone": "l0a",
+	 "text": "El charco reflejaba a alguien huyendo de la plaza, y el que juró no haberla pisado es el sospechoso."},
+]
 const CH1_LINKS := [
 	{"clue": "El campanario", "who": "encapuchado", "zone": "iglesia",
 	 "text": "Por la puerta no salió nadie y el campanario estaba abierto: el encapuchado la sacó por arriba."},
@@ -522,8 +526,8 @@ const CH20_LINKS := [
 
 
 const CHAPTERS := {
-	# El tutorial NO lleva tablero: sus "pistas" son instrucciones, no pruebas que atar.
-	0: {"title": "Tutorial · Cómo se juega",            "locations": CH0_LOCATIONS, "street": CH0_STREET, "complete_flag": "cap0_completo", "end_flag": "done_cierre0"},
+	0: {"title": "Tutorial · Cómo se juega",            "locations": CH0_LOCATIONS, "street": CH0_STREET, "complete_flag": "cap0_completo", "end_flag": "done_cierre0",
+		"links": CH0_LINKS, "links_flag": "tablero_cap0", "epilogue": "cierre0"},
 	1: {"title": "Capítulo 1 · Desaparición en la iglesia", "locations": CH1_LOCATIONS, "street": CH1_STREET, "complete_flag": "cap1_completo", "end_flag": "done_comisaria",
 		"links": CH1_LINKS, "links_flag": "tablero_cap1", "epilogue": "comisaria"},
 	2: {"title": "Capítulo 2 · Las campanas que faltan",    "locations": CH2_LOCATIONS, "street": CH2_STREET, "complete_flag": "cap2_completo", "end_flag": "done_cierre2",
@@ -673,6 +677,32 @@ static func _loc(id: String) -> Dictionary:
 #   Devuelve el dialogo adecuado segun el estado (primera visita / repetida).
 # ---------------------------------------------------------------------------
 static func get_dialogue(id: String) -> Dictionary:
+	var d := _base_dialogue(id)
+	if Global.has_flag("done_" + id):
+		return d
+	if REFUTE.has(id):
+		d = _insert_before(d, String(REFUTE[id].before), [{"refute": id}])
+	if MEMORY.has(id):
+		d = _insert_before(d, String(MEMORY[id].before),
+			(MEMORY[id].lines as Array).filter(func(l): return Global.has_flag(String(l["if"]))))
+	return d
+
+
+## Copia del diálogo con `extra` justo antes de la línea que empieza por `prefix`.
+## Si el ancla no existe, la escena sale tal cual (la prueba automática lo detecta).
+static func _insert_before(d: Dictionary, prefix: String, extra: Array) -> Dictionary:
+	var beats: Array = (d.get("beats", []) as Array).duplicate()
+	for i in beats.size():
+		if String(beats[i].get("text", "")).begins_with(prefix):
+			for j in extra.size():
+				beats.insert(i + j, extra[j])
+			break
+	var out := d.duplicate()
+	out["beats"] = beats
+	return out
+
+
+static func _base_dialogue(id: String) -> Dictionary:
 	var done := Global.has_flag("done_" + id)
 	if Global.chapter == 0:
 		return _ch_data_dialogue(id, done)   # tutorial (datos en S3)
@@ -1197,11 +1227,11 @@ static func _dlg_muelle() -> Dictionary:
 			{"who": "detective", "text": "¡Alto! ¡Policía! ¡Aparta de la furgoneta!"},
 			{"who": "narrador", "text": "El encapuchado ni se inmuta. Hace un gesto seco al otro, que se vuelve hacia ti abriéndose la chaqueta: bajo ella, una pistola reglamentaria y, prendida al cinturón, una placa."},
 			{"choices": [
-				{"text": "Cubrirte y memorizar la matrícula", "then": [
+				{"text": "Cubrirte y memorizar la matrícula", "flag": "recuerdo_matricula", "then": [
 					{"who": "narrador", "text": "Te tiras tras un contenedor mientras la furgoneta arranca chirriando. Alcanzas a grabar la matrícula y, en la puerta, un adhesivo oficial de vehículo municipal."},
 					{"who": "detective", "text": "Vehículo municipal. Placa. El chófer del monstruo es uno de los nuestros. Por eso nunca hubo patrullas."},
 				]},
-				{"text": "Ir a por el encapuchado", "then": [
+				{"text": "Ir a por el encapuchado", "flag": "recuerdo_encapuchado", "then": [
 					{"who": "narrador", "text": "Corres, pero el del arma dispara al suelo, a tus pies, para frenarte. Cuando levantas la vista, las luces traseras ya se pierden en la lluvia. En el suelo, un mechero de plata caído."},
 					{"who": "detective", "text": "Se me ha escapado. Pero se ha dejado algo. Un mechero con un escudo grabado: tres campanas y una corona. Su firma."},
 				]},
@@ -1578,7 +1608,7 @@ static func _dlg_falso4(done: bool) -> Dictionary:
 		{"title": "El copión", "text": "Un imitador que 'reivindica' el crimen por internet; en su casa, sin coartada de talento.", "false": true}], "flag": "done_falso4", "beats": [
 		{"who": "narrador", "text": "En la sala de interrogatorios, un hombre demacrado sonríe a las cámaras que no hay. 'Fui yo', repite. 'Yo me las llevé a todas.'"},
 		{"who": "detective", "text": "Muy bien. Entonces dígame: ¿por qué puerta sacó a Sara Beltrán de la iglesia de la Merced?"},
-		{"who": "narrador", "text": "El hombre duda, sonríe, improvisa: 'Por... por la puerta grande, la principal.' Error. Salió por el campanario, como todas."},
+		{"who": "narrador", "text": "El hombre duda, sonríe, improvisa: 'Por... por la puerta grande, la principal.'"},
 		{"who": "detective", "text": "Por la principal, dice. Con cien testigos mirando. Ya. ¿Y el sello de lacre? ¿De qué color?"},
 		{"who": "narrador", "text": "Silencio. El hombre se derrumba: solo quería salir en los periódicos, sentirse alguien por una noche. No sabe nada."},
 		{"who": "detective", "text": "(Cada caso sonado atrae a estos pobres diablos. Confiesan para existir. Descartado.)", "side": "right"},
@@ -1617,11 +1647,11 @@ static func _dlg_almacen() -> Dictionary:
 		{"who": "detective", "text": "Aquí está todo. Quién, cuándo, cuánto. Esto no lo tumba ningún dueño de periódico."},
 		{"who": "narrador", "text": "Un ruido. Entre los contenedores, una figura enjuta con guantes recoge deprisa unos papeles y echa a correr hacia la salida de carga."},
 		{"choices": [
-			{"text": "Perseguir al Corredor", "then": [
+			{"text": "Perseguir al Corredor", "flag": "recuerdo_corredor", "then": [
 				{"who": "narrador", "text": "Corres, pero el hombre conoce el laberinto mejor que tú. Se cuela por un hueco y desaparece en la lluvia. En el suelo, se le ha caído una tarjeta con la balanza."},
 				{"who": "detective", "text": "Otra vez se me escapa el recadero. Pero se deja su tarjeta. Y su libro. Con esto ya no persigo rumores: persigo nombres."},
 			]},
-			{"text": "Asegurar el libro de envíos", "then": [
+			{"text": "Asegurar el libro de envíos", "flag": "recuerdo_libro", "then": [
 				{"who": "narrador", "text": "Dejas ir a la figura y agarras el libro con las dos manos. Vale más que diez detenciones: es el mapa entero del negocio."},
 				{"who": "detective", "text": "Un recadero se sustituye en un día. Este libro, no. Prefiero el mapa al ratón."},
 			]},
@@ -1979,7 +2009,7 @@ const INTERACT := {
 		{"pos": Vector2(0.70, 0.53), "r": 28, "text": "Un farol de gas encendido. Luz, no pistas."},
 		{"pos": Vector2(0.22, 0.66), "r": 28, "text": "Puestos con la persiana echada. Cerrado."},
 		{"pos": Vector2(0.66, 0.63), "r": 26, "text": "Una ventana con luz roja. Nada útil."}]},
-"rh0": {"type": "examine", "bg": "callejon", "flag": "done_rh0",
+"rh0": {"type": "examine", "bg": "callejon", "flag": "searched_rh0", "then_dialogue": true,
 	"intro": "MECÁNICA · EXAMINAR: usa +/− (o la rueda) para acercarte y arrastra. Busca el detalle.",
 	"clue": {"title": "El detalle del callejón", "text": "Una marca grabada en la pared: el sello de una serpiente. Fácil de pasar por alto.", "false": false},
 	"detail_pos": Vector2(0.60, 0.46), "detail_r": 74,
@@ -2002,7 +2032,7 @@ const INTERACT := {
 	"rebuttal": "¡Contradicción! Tu pista lo sitúa en la plaza. Se acabó el teatro.",
 	"hint_wrong_statement": "Esa frase no choca con lo que sabes. Busca la que contradice una pista.",
 	"hint_wrong_evidence": "Esa pista no desmiente su mentira. Prueba con otra."},
-"fin0": {"type": "deduce", "bg": "archivo", "flag": "cap0_completo",
+"fin0": {"type": "deduce", "bg": "archivo", "flag": "deduce_fin0", "then_dialogue": true,
 	"intro": "MECÁNICA · DEDUCCIÓN: une las pistas. ¿Qué se deduce de ellas?",
 	"clues_shown": ["Leer el escenario", "Tirar del hilo"],
 	"conclusions": ["Con estas pistas, el caso se resuelve aquí.", "Aún faltan pistas por reunir.", "No hay caso que resolver."],
@@ -2201,7 +2231,7 @@ const INTERACT := {
 	"solved": "¡Archivo abierto! Dentro, el acta del consejo con el punto del orden del día arrancado."},
 "fin11": {"type": "present", "bg": "despacho_concejal", "flag": "confront_fin11", "then_dialogue": true,
 	"intro": "MECÁNICA · PRESENTAR PRUEBA: el concejal Vela se defiende. Escúchalo y toca la frase que es MENTIRA.",
-	"speaker": "sospechoso",
+	"speaker": "sospechoso", "speaker_name": "Concejal Vela",
 	"statements": [
 		{"text": "Agilicé un expediente, como tantos. No cobré un solo euro por ello.", "lie": true},
 		{"text": "Nyxos da empleo y patrocina media ciudad; darles alas es bueno para todos.", "lie": false},
@@ -2217,6 +2247,93 @@ const INTERACT := {
 	"solution": 0,
 	"solved": "¡Deducción correcta! No es un caso local: es una red que se copia pueblo a pueblo.",
 	"wrong": "No cuadra con lo que viste. El sótano del balneario era idéntico al de la ciudad."},
+# ===== LUGAR CLAVE de la temporada 3: examinar, puzzle, presentar o deducir =====
+"fin7": {"type": "present", "bg": "clinica_kessler", "flag": "confront_fin7", "then_dialogue": true,
+	"intro": "PRESENTAR PRUEBA: el doctor Kessler lo niega todo. Toca la frase que es MENTIRA.",
+	"speaker": "kessler",
+	"statements": [
+		{"text": "Receto sedantes a media ciudad: la gente duerme fatal.", "lie": false},
+		{"text": "Mi consulta no tiene letrero porque valoro la discreción.", "lie": false},
+		{"text": "No he visto a esas mujeres en mi vida.", "lie": true}],
+	"evidence_needed": "El médico que receta",
+	"rebuttal": "¡Contradicción! Su firma está en las recetas de varias de ellas. Las vio, y las marcó.",
+	"hint_wrong_statement": "Puede que eso sea verdad. Busca la frase que choca con sus propias recetas.",
+	"hint_wrong_evidence": "Eso no lo relaciona con ellas. ¿Dónde aparece su firma?"},
+"fin8": {"type": "examine", "bg": "sala_ensayos", "flag": "examine_fin8", "then_dialogue": true,
+	"intro": "EXAMINAR: la sala parece un dormitorio de hospital. Acércate: algo en las camillas no es de hospital.",
+	"detail_pos": Vector2(0.62, 0.70), "detail_r": 150,
+	"hint": "Mira la baranda de la camilla más cercana.",
+	"found": "Correas de cuero en la baranda, gastadas por dentro. Alguien tiró de ellas muchas noches."},
+"fin9": {"type": "puzzle", "bg": "clinica_clausurada", "flag": "puzzle_fin9", "then_dialogue": true,
+	"intro": "PUZZLE: el cuarto trasero sigue cerrado con un teclado de cuatro cifras.",
+	"kind": "keypad", "code": "1103",
+	"hint": "El notario inventado firma siempre con el mismo número de colegiado: 1103. Quien lo inventó no se molestó en pensar otro.",
+	"solved": "¡Abierto! El mismo número falso para los papeles y para la puerta."},
+"fin10": {"type": "deduce", "bg": "planta", "flag": "deduce_fin10", "then_dialogue": true,
+	"intro": "DEDUCCIÓN: antes de bajar, une lo que has visto en la fábrica. ¿Qué se deduce?",
+	"clues_shown": ["La marca Nyxos", "El lote humano"],
+	"conclusions": ["Nyxos numera las cajas para que nadie las robe.", "Los lotes de prueba no son cajas: son personas.", "Marco se equivocó de pantalla."],
+	"solution": 1,
+	"solved": "¡Deducción correcta! Los lotes que empiezan por PX respiran.",
+	"wrong": "No cuadra con las dos pistas. Mira otra vez qué números llevan los lotes de prueba."},
+"fin12": {"type": "examine", "bg": "oficina", "flag": "examine_fin12", "then_dialogue": true,
+	"intro": "EXAMINAR: han vaciado la mesa del informante, pero no los equipos de al lado. Acércate.",
+	"detail_pos": Vector2(0.12, 0.59), "detail_r": 150,
+	"hint": "Una de las pantallas de la izquierda se quedó encendida.",
+	"found": "Un parte de salida: coche de seguridad, misma matrícula, reservado a la hora del disparo."},
+"fin13": {"type": "deduce", "bg": "hospital", "flag": "deduce_fin13", "then_dialogue": true,
+	"intro": "DEDUCCIÓN: una lista de desaparecidos y, en ella, tu hermano. ¿Qué se deduce?",
+	"clues_shown": ["Los sujetos de prueba", "Diego en la lista"],
+	"conclusions": ["El hospital confundió a Diego con otro paciente.", "Diego se apuntó por dinero y nadie tuvo la culpa.", "Alguien muy arriba decide quién entra en el estudio."],
+	"solution": 2,
+	"solved": "¡Deducción correcta! A Diego lo eligieron a propósito, y eso se ordena desde arriba.",
+	"wrong": "No cuadra. A Diego lo buscaron ellos, y los demás nombres salen del mismo estudio."},
+"fin15": {"type": "puzzle", "bg": "sanatorio_montana", "flag": "puzzle_fin15", "then_dialogue": true,
+	"intro": "PUZZLE: la puerta del fondo del pasillo, la que Irene no vio abrirse nunca. Pide tres cifras.",
+	"kind": "keypad", "code": "031",
+	"hint": "Cada puerta se abre con el número cosido en la bata. Irene era la treinta y uno: 031.",
+	"solved": "¡Abierta! Con el número que le pusieron en lugar del nombre."},
+"fin16": {"type": "examine", "bg": "sede_regional", "flag": "examine_fin16", "then_dialogue": true,
+	"intro": "EXAMINAR: el vestíbulo está impecable. Acércate: en recepción se han dejado un papel a la vista.",
+	"detail_pos": Vector2(0.50, 0.58), "detail_r": 150,
+	"hint": "Mira sobre el mostrador de recepción.",
+	"found": "Una circular interna. La firma del pie es la misma que viste en tu ciudad, a cuatrocientos kilómetros."},
+"fin17": {"type": "present", "bg": "oficina", "flag": "confront_fin17", "then_dialogue": true,
+	"intro": "PRESENTAR PRUEBA: el letrado de Nyxos da su versión. Toca la frase que es MENTIRA.",
+	"speaker": "sospechoso", "speaker_name": "El letrado de Nyxos",
+	"statements": [
+		{"text": "Le ofrecimos un ascenso. Ofrecer trabajo no es delito.", "lie": false},
+		{"text": "Nadie ha amenazado jamás a su hermano.", "lie": true},
+		{"text": "Usted rechazó la oferta, y lo respetamos.", "lie": false}],
+	"evidence_needed": "El chantaje a Lucía",
+	"rebuttal": "¡Contradicción! «Piense en su hermano antes de dormir.» Lo dijo él mismo, con Diego en la boca.",
+	"hint_wrong_statement": "Eso, por feo que suene, es cierto. Busca lo que negaría delante de un juez.",
+	"hint_wrong_evidence": "Eso no habla de Diego. ¿Qué pasó cuando dije que no?"},
+"fin18": {"type": "deduce", "bg": "consejo", "flag": "deduce_fin18", "then_dialogue": true,
+	"intro": "DEDUCCIÓN: doce sillas vacías, un acta y un recuento de votos. ¿Qué se deduce?",
+	"clues_shown": ["El acta secreta", "La votación del consejo"],
+	"conclusions": ["Lo decidieron los doce juntos.", "Lo decidió el presidente y engañó a los demás.", "El acta es falsa y nadie votó nada."],
+	"solution": 0,
+	"solved": "¡Deducción correcta! Aprobado por unanimidad: doce firmas, doce responsables.",
+	"wrong": "No cuadra con el recuento: doce votos a favor y ninguno en contra."},
+"fin19": {"type": "present", "bg": "oficina", "flag": "confront_fin19", "then_dialogue": true,
+	"intro": "PRESENTAR PRUEBA: la doctora Adler no se esconde. Toca la frase que es MENTIRA.",
+	"speaker": "adler",
+	"statements": [
+		{"text": "Yo sola decido lo que se hace en esta casa.", "lie": true},
+		{"text": "Somnia es progreso, le guste o no.", "lie": false},
+		{"text": "Su hermano firmó, como firmaron todos.", "lie": false}],
+	"evidence_needed": "El proyecto Somnia",
+	"rebuttal": "¡Contradicción! En el plan que escondió Diego hay una firma por encima de la suya. Usted también obedece.",
+	"hint_wrong_statement": "Eso lo cree de verdad. Busca la frase en la que presume de más.",
+	"hint_wrong_evidence": "Eso no le quita el mando. ¿Dónde hay una firma por encima de la suya?"},
+"fin20": {"type": "deduce", "bg": "azotea_nyxos", "flag": "deduce_fin20", "then_dialogue": true,
+	"intro": "DEDUCCIÓN: la última. Los doce en la misma azotea y todas las pruebas en tu mano. ¿Quién es el culpable?",
+	"clues_shown": ["La cúpula entera", "Todas las piezas"],
+	"conclusions": ["La doctora Adler, que dio la cara.", "Nyxos entera: la empresa que firmó y cobró.", "Kessler, que eligió a las víctimas."],
+	"solution": 1,
+	"solved": "¡Deducción correcta! No hay un monstruo: hay una empresa, y cae entera.",
+	"wrong": "Ese nombre se quedaría corto. Mira cuántas firmas y cuántas pruebas tienes."},
 "l19a": {"type": "search", "bg": "oficina", "flag": "searched_l19a", "then_dialogue": true,
 	"intro": "EL DESPACHO DE ADLER. La cara de Nyxos. Su despacho la delata mejor que sus palabras.",
 	"clue": {"title": "La foto recortada", "text": "En el escritorio de Adler, una foto de grupo del consejo con una cara recortada a conciencia."},
@@ -2235,6 +2352,95 @@ const INTERACT := {
 		{"pos": Vector2(0.50, 0.70), "r": 28, "text": "Carpetas repartidas por la mesa. Orden del día."},
 		{"pos": Vector2(0.65, 0.82), "r": 28, "text": "Una tablet encendida. Salvapantallas corporativo."},
 		{"pos": Vector2(0.15, 0.72), "r": 26, "text": "Butacas de cuero. Vacías, por ahora."}]},
+}
+
+# ---------------------------------------------------------------------------
+#  SEÑUELOS JUGABLES
+#   Dentro del diálogo de cada señuelo, justo antes de la línea que empieza por `before`,
+#   el jugador elige qué pista desmiente `claim`. Vale cualquiera de `accept`. Si falla,
+#   Lucía dice `doubt` y se reintenta sin castigo; al acertar dice `ok`. Ver RefuteView.
+# ---------------------------------------------------------------------------
+const REFUTE := {
+"rh0": {"before": "Descartado. Cinco sustos", "claim": "Por la plaza no pasó nadie en toda la noche.", "accept": ["Leer el escenario"],
+	"ok": "El charco reflejaba a alguien huyendo. Sí que pasó alguien: el borracho no vio nada.",
+	"doubt": "Mmm... eso no habla de la plaza. ¿Qué aprendí allí?"},
+"exnovio": {"before": "(Coartada de hierro.", "claim": "Quien citó a Marta aquella noche fue su ex, el Nano.", "accept": ["La cita sin nombre"],
+	"ok": "La cita era esa misma noche, y esa noche el Nano dormía en el calabozo. No la esperaba él.",
+	"doubt": "No, eso no me dice con quién había quedado. Necesito algo que fije la cita."},
+"voluntario": {"before": "(Sudaba por unas monedas", "claim": "El voluntario asustado es quien mueve los hilos de la Fundación.", "accept": ["El benefactor"],
+	"ok": "Quien paga los retiros es un mecenas con anillo de sello. A este chico no le llega ni para la cena.",
+	"doubt": "Eso no descarta a nadie. ¿Quién pone el dinero aquí dentro?"},
+"soplo": {"before": "(Y quien puede plantar una nota", "claim": "La banda del río se llevó a las mujeres.", "accept": ["Las tres campanas"],
+	"ok": "Los trofeos están en casa de Bru: tres campanas, una placa por víctima. La banda del río solo mueve tabaco.",
+	"doubt": "Con eso no suelto a la banda del río. ¿Dónde vi el rastro de las víctimas?"},
+"falso4": {"before": "Por la principal, dice.", "claim": "Saqué a Sara por la puerta principal, a la vista de todos.", "accept": ["El método heredado"],
+	"ok": "Este caso repite el método de Bru al detalle: por el campanario, nunca por la puerta. Miente.",
+	"doubt": "Eso no me dice por dónde salió. ¿Cómo lo hacía Bru?"},
+"falso5": {"before": "(El gremio no hace ruido", "claim": "El Rubio, el de la chatarrería, es quien vende a las mujeres.", "accept": ["La lista de clientes"],
+	"ok": "Los tratos se cierran con una lista en el salón de Madame Ourense. En un desguace nadie puja con champán.",
+	"doubt": "No, eso no lo aparta del negocio. ¿Dónde me dijeron que se cierran los tratos?"},
+"falso6": {"before": "(Un soborno que es una trampa.", "claim": "Todo esto es un malentendido: el señor Vaultier no tiene nada que ver.", "accept": ["El nombre de arriba"],
+	"ok": "Vaultier dirige el Cónclave; casi presumió de ello en mi cara. Nadie paga cinco años de sueldo por un malentendido.",
+	"doubt": "Eso no le borra la sonrisa. ¿Qué sé yo de su jefe?"},
+"rh7": {"before": "(Cinco callejones sin salida en una tarde.", "claim": "Somnia la cocina cualquiera en un garaje.", "accept": ["El fármaco Somnia"],
+	"ok": "Sonia fue clara: es un fármaco experimental, de laboratorio. En la calle nadie sabe hacer eso.",
+	"doubt": "Eso no me dice de dónde sale la pastilla. ¿Qué encontró Sonia?"},
+"rh8": {"before": "Cinco puertas, cinco callejones.", "claim": "A Diego le vendió Somnia un camello de barrio.", "accept": ["El paciente cero"],
+	"ok": "Nadie se la vendió: se la dieron gratis, en un ensayo clínico para insomnes. Esto no es un negocio de esquina.",
+	"doubt": "No, eso no explica cómo llegó a sus manos. ¿Qué me contó mi hermano?"},
+"rh9": {"before": "Cinco tapaderas. Pero", "claim": "Aquí responde el voluntario: firmó porque quiso.", "accept": ["Los ensayos ilegales", "El expediente sellado"],
+	"ok": "Un consentimiento que no vale no protege a nadie, y de un ensayo ilegal responde la empresa que lo promueve.",
+	"doubt": "Con eso Clara me comería viva. ¿Quién responde ante un juez?"},
+"rh10": {"before": "Cinco personas, cinco ejecutores.", "claim": "Lo que pasa en la planta es cosa de un empleado que se pasó de listo.", "accept": ["La marca Nyxos"],
+	"ok": "Se fabrica en serie, con lote y con marca. Eso no lo monta un empleado a escondidas: lo encarga la empresa.",
+	"doubt": "Eso no exculpa a la planta. ¿Qué llevaban impreso las cajas?"},
+"rh11": {"before": "Cinco corrupciones pequeñas", "claim": "El rival que grita en los periódicos es el hombre de Nyxos en el ayuntamiento.", "accept": ["Los sobornos"],
+	"ok": "Nyxos paga campañas a quien aprueba sus permisos. Este solo grita: no firma nada, y nadie le paga.",
+	"doubt": "No me sirve. Hay que seguir el dinero: ¿a quién se lo dan?"},
+"rh12": {"before": "Y los dos de siempre", "claim": "El becario despedido es la fuente que buscamos.", "accept": ["El informante"],
+	"ok": "La fuente es un directivo que sigue dentro y promete el protocolo entero. Al becario ya no le abren ni la puerta.",
+	"doubt": "Eso no descarta al becario. ¿Qué nos contó Vera de la fuente buena?"},
+"rh13": {"before": "Exacto. Ninguno de estos cinco", "claim": "Esto lo apañó alguien del archivo por su cuenta.", "accept": ["Los sujetos de prueba"],
+	"ok": "Todos los desaparecidos comparten un mismo estudio pagado por Nyxos. Un celador no patrocina estudios.",
+	"doubt": "No, eso no saca a nadie del archivo. ¿Qué tienen en común los historiales?"},
+"rh14": {"before": "Pero hay una cosa en este pueblo", "claim": "A la gente del pueblo se la lleva el mar.", "accept": ["El balneario"],
+	"ok": "No se los lleva el mar: suben al balneario, que es otro centro de ensayos. Y de ahí no bajan.",
+	"doubt": "Eso le daría la razón al pescador. ¿Adónde suben los que no vuelven?"},
+"rh15": {"before": "Ermitaño, cazador, cura", "claim": "Ahí arriba roban almas y las guardan en frascos.", "accept": ["El sanatorio de montaña", "El sanatorio de lo alto"],
+	"ok": "No son almas ni fantasmas: son pacientes sanos, ingresados como terminales. Gente de carne y hueso.",
+	"doubt": "Eso no quita el miedo a nadie. ¿Qué vi yo allí arriba?"},
+"rh16": {"before": "Cinco puertas y detrás", "claim": "Esta filial va por libre; lo de vuestra ciudad no tiene nada que ver.", "accept": ["La franquicia", "El mismo cartel"],
+	"ok": "Mismos formularios, mismos códigos, misma serpiente. Dos ciudades y una sola empresa.",
+	"doubt": "Con eso no uno las dos ciudades. ¿Qué vi repetido, calcado?"},
+"rh17": {"before": "Cinco caras, cinco máscaras", "claim": "Solo somos gente que admira su trabajo. Nadie le pide nada a cambio.", "accept": ["La oferta"],
+	"ok": "La oferta era dinero y un ascenso por torcer la investigación. Eso es pedir, y mucho.",
+	"doubt": "No, eso no les quita la careta. ¿Qué me pusieron encima de la mesa?"},
+"rh18": {"before": "El que dimite, el 'enfermo'", "claim": "Yo no voté nada. Aquel día ni siquiera estaba.", "accept": ["La votación del consejo"],
+	"ok": "Doce votos a favor, ninguno en contra. Si faltase uno, no sería unanimidad.",
+	"doubt": "Eso no le pone el voto en la mano. ¿Dónde están contados los votos?"},
+"rh19": {"before": "Y aquí está lo que me hiela", "claim": "Adler es solo la imagen; de Somnia se encargan otros, los de ventas.", "accept": ["La directora Adler"],
+	"ok": "Adler defendió Somnia en mi cara como 'progreso necesario'. Una imagen no defiende: repite. Ella lo cree.",
+	"doubt": "Eso no la acerca ni la aleja. ¿Qué me dijo ella misma?"},
+"rh20": {"before": "No compro ninguno.", "claim": "Todo lo hizo un solo directivo, a espaldas de los demás.", "accept": ["La cúpula entera"],
+	"ok": "Son doce, y los tengo a los doce en la misma sala. Nadie monta esto a espaldas de once.",
+	"doubt": "Con eso me quedo con una sola cabeza. ¿Cuántos se sentaron a esa mesa?"},
+}
+
+# ---------------------------------------------------------------------------
+#  ELECCIONES CON MEMORIA (una por temporada)
+#   La opción elegida deja su bandera (`flag` en la opción) y, casos después, alguien la
+#   menciona justo antes de la línea que empieza por `before`. No cambia el final.
+# ---------------------------------------------------------------------------
+const MEMORY := {
+"aviso": {"before": "El escudo del mechero:", "lines": [
+	{"if": "recuerdo_matricula", "who": "nunez", "text": "La matrícula que memorizó en el muelle es del parque municipal, detective Vega. Encontraron la furgoneta vacía, con este mechero bajo el asiento."},
+	{"if": "recuerdo_encapuchado", "who": "nunez", "text": "Correr detrás de un hombre armado, detective Vega... La próxima vez, agáchese. Aunque el mechero que recogió del suelo casi vale el susto."}]},
+"contable": {"before": "Vaultier dice que su dinero es invisible.", "lines": [
+	{"if": "recuerdo_corredor", "who": "contable", "text": "Usted es la que persiguió al Corredor por el almacén. Volvió sin aliento. Nunca le habíamos visto correr."},
+	{"if": "recuerdo_libro", "who": "contable", "text": "Usted es la que dejó escapar al Corredor para quedarse con el libro de envíos. Esa noche, en la casa, tuvieron miedo por primera vez."}]},
+"l19b": {"before": "Te tengo, hermano.", "lines": [
+	{"if": "recuerdo_abrazo", "who": "diego", "text": "En el hospital me prometiste que esta vez no fallabas. Me lo repetía cada noche para no dormirme del todo."},
+	{"if": "recuerdo_rabia", "who": "diego", "text": "En el hospital no gritaste. Te quedaste callada, y supe que ibas a por ellos. Me lo repetía cada noche para no dormirme del todo."}]},
 }
 
 static func interact_data(id: String) -> Dictionary:
@@ -2266,15 +2472,15 @@ const S3 := {
 	{"who": "narrador", "text": "» Además, en el MAPA habrán aparecido lugares NUEVOS. Toca el siguiente punto que PARPADEE para continuar el tutorial."}], "revisit": "Aquí aprendí a leer un escenario. Cada visita deja una pista en la libreta (arriba a la derecha)."},
 "rh0": {"bg": "callejon", "flag": "done_rh0", "clues": [
 	{"title": "El gato del callejón", "text": "Un ruido tras los cubos de basura: solo un gato. No todo lo que asusta es una pista.", "false": true},
-	{"title": "El borracho", "text": "Jura haber visto «algo raro»; ha visto el fondo de la botella.", "false": true},
+	{"title": "El borracho", "text": "Jura que por la plaza no pasó nadie en toda la noche; la pasó mirando el fondo de la botella.", "false": true},
 	{"title": "La sombra en la pared", "text": "Una silueta amenazante que resultó ser la tuya bajo la farola.", "false": true},
 	{"title": "El grafiti", "text": "Un símbolo pintado que parecía una clave y era el anuncio de un bar.", "false": true},
 	{"title": "El coche mal aparcado", "text": "Sospechoso solo de multa; nada que ver con ningún caso.", "false": true}], "beats": [
 	{"who": "narrador", "text": "Estás en un CALLEJÓN. Aquí aprendes algo clave: no todo lo que encuentras es una pista de verdad."},
-	{"who": "detective", "text": "Mira: un gato, un borracho, una sombra, un grafiti, un coche mal aparcado... Sustos que no llevan a nada. Son PISTAS FALSAS."},
-	{"who": "narrador", "text": "» Las pistas FALSAS el juego las DESCARTA solas: las verás salir hacia la libreta pero TACHADAS en ROJO, y NO se guardan. No cuentan para resolver el caso."},
-	{"who": "detective", "text": "No pierdas el tiempo con ellas. Cinco sustos, cero pistas buenas. Volvamos al hilo que sí importa."},
-	{"who": "narrador", "text": "» Vuelve al mapa y toca el siguiente punto que parpadee para seguir el tutorial."}], "revisit": "El callejón de las pistas falsas. El juego las descarta solas (en rojo); no cuentan para el caso."},
+	{"who": "detective", "text": "Un gato, una sombra, un grafiti, un coche mal aparcado... Y un borracho que jura que por la plaza no pasó nadie en toda la noche."},
+	{"who": "narrador", "text": "» Esto es un SEÑUELO. Para descartarlo, elige qué PISTA de tu libreta lo desmiente. Si fallas no pasa nada: Lucía duda y lo vuelves a intentar."},
+	{"who": "detective", "text": "Descartado. Cinco sustos, cero pistas buenas. Volvamos al hilo que sí importa."},
+	{"who": "narrador", "text": "» Las pistas FALSAS quedan TACHADAS en la libreta y no cuentan para el caso. Vuelve al mapa y toca el siguiente punto que parpadee."}], "revisit": "El callejón de las pistas falsas. Se descartan con la pista que las desmiente; no cuentan para el caso."},
 "l0b": {"bg": "tienda", "flag": "done_l0b", "clue": {"title": "Tirar del hilo", "text": "Cada caso necesita TODAS sus pistas de calle antes de abrir el lugar clave. El objetivo de arriba te avisa cuando ya las tienes."}, "beats": [
 	{"who": "narrador", "text": "La TIENDA de la esquina. Aquí sacas tu SEGUNDA pista de verdad."},
 	{"who": "detective", "text": "Con esta ya tengo las dos pistas que pedía este caso de prácticas."},
@@ -2285,12 +2491,12 @@ const S3 := {
 "fin0": {"bg": "archivo", "flag": "cap0_completo", "clue": {"title": "Cerrar el caso", "text": "Con las pistas reunidas se llega al lugar clave y se resuelve el caso. Después, se informa en comisaría para abrir el siguiente."}, "beats": [
 	{"who": "narrador", "text": "El ARCHIVO. Este es el LUGAR CLAVE del caso, y solo se abrió porque ya tenías todas las pistas."},
 	{"who": "detective", "text": "Aquí se junta todo y el caso se resuelve. Esto es siempre lo último de cada caso."},
-	{"who": "narrador", "text": "» Al resolverlo verás el aviso «Caso resuelto». Después SIEMPRE hay que volver a la COMISARÍA a informar: eso abre el caso siguiente."},
+	{"who": "narrador", "text": "» Queda atar cabos. Cada caso se cierra en el TABLERO: une con hilo una PISTA, la PERSONA a la que señala y su LUGAR del mapa."},
 	{"who": "detective", "text": "Caso de prácticas: resuelto. No estaba mal para ser de mentira."},
-	{"who": "narrador", "text": "» Vuelve al mapa por última vez y toca la COMISARÍA para terminar el tutorial."}], "revisit": "El lugar clave del tutorial. Con las pistas reunidas, el caso se cierra. Luego, informar en comisaría."},
+	{"who": "narrador", "text": "» Abre la LIBRETA (arriba a la derecha) y cierra el triángulo. Si un hilo no se sostiene, se cae y pruebas otro. Después, a informar."}], "revisit": "El lugar clave del tutorial. Con las pistas reunidas, el caso se cierra. Luego, informar en comisaría."},
 "cierre0": {"bg": "comisaria", "flag": "done_cierre0", "beats": [
 	{"who": "narrador", "text": "De vuelta en la comisaría. Fin del tutorial."},
-	{"who": "nunez", "text": "Bien hecho. Ese es el oficio: recorre el MAPA, BUSCA y EXAMINA para sacar PISTAS, fuerza lo que se cierre, PRESENTA la prueba que pilla la mentira y DEDUCE para cerrar el caso. Luego, siempre, INFORMA en comisaría."},
+	{"who": "nunez", "text": "Bien hecho. Ese es el oficio: recorre el MAPA, BUSCA y EXAMINA para sacar PISTAS, fuerza lo que se cierre, DESCARTA los señuelos, PRESENTA la prueba que pilla la mentira, DEDUCE y ata los cabos en el TABLERO. Luego, INFORMA."},
 	{"who": "narrador", "text": "» El juego GUARDA solo a cada paso. Puedes cerrar cuando quieras y pulsar «Continuar» en el menú principal para seguir donde lo dejaste."},
 	{"who": "detective", "text": "Lo tengo. Mapa, pistas, libreta, lugar clave, informar. Vamos a lo de verdad."},
 	{"who": "nunez", "text": "Se acabó el ensayo. Tu primer caso real: una desaparición en la iglesia de San José. Suerte ahí fuera, detective Vega."},
@@ -2487,8 +2693,8 @@ const S3 := {
 	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 9 —  La sombra tiene por fin nombre en un logo: Nyxos Pharma. Y es gigante. Lucía acaba de declararle la guerra a media ciudad."}]},
 
 # --- Cap. 10 · El laboratorio ---
-"brief10": {"bg": "comisaria", "flag": "done_brief10", "beats": [
-	{"who": "narrador", "text": "Sobre el mapa de la ciudad, Núñez clava una chincheta en el polígono nuevo, la zona de cristal y hormigón donde el dinero se pone corbata. El laboratorio central de Nyxos brilla ahí como un diente de oro."},
+"brief10": {"bg": "bufete_clara", "flag": "done_brief10", "beats": [
+	{"who": "narrador", "text": "En el bufete de Clara no cabe un expediente más. Sobre el plano de la ciudad, Núñez clava una chincheta en el polígono nuevo, la zona de cristal y hormigón donde el dinero se pone corbata. El laboratorio central de Nyxos brilla ahí como un diente de oro."},
 	{"who": "nunez", "text": "Ahí lo tiene. Laboratorio central de Nyxos. Legal hasta la última baldosa, con visitas guiadas y folletos. Pero un edificio que enseña tanto suele esconder un piso que no enseña."},
 	{"who": "detective", "text": "Los ensayos no se hacen solos. En algún sitio fabrican el Somnia y en algún sitio guardan a los que lo prueban. Voy a colarme con una inspección de rutina y a mirar debajo de las batas blancas."},
 	{"who": "clara", "text": "Inspección administrativa, Lucía, no allanamiento. Tú miras lo que te enseñan y lo que quede a la vista. Nada de forzar. Si ven que buscas el sótano, te sacan y avisan a los de arriba."},
@@ -2583,7 +2789,7 @@ const S3 := {
 	{"who": "detective", "text": "El pez gordo es el que firmó la planta en tiempo récord: el concejal Vela, el de Urbanismo. El resto son ramas; él es el tronco. A por el tronco."}], "revisit": "Cinco corruptelas de barrio alto. La grande es el concejal Vela, que firmó la planta."},
 "l11b": {"bg": "cafe_ruben", "flag": "done_l11b", "clue": {"title": "El concejal comprado", "text": "Rubén, tu viejo mentor, señala al concejal de Urbanismo que aprobó en tiempo récord la planta de Nyxos."}, "beats": [
 	{"who": "narrador", "text": "El café de Rubén es de los que ya casi no quedan: barra de zinc, un futbolín viejo, la cafetera echando vapor como una locomotora cansada. Huele a achicoria y a tabaco de otra época. El inspector Rubén, el hombre que te enseñó el oficio, está jubilado, pero conserva el olfato intacto y media agenda de la ciudad guardada en la cabeza."},
-	{"who": "ruben", "text": "Lucía, chiquilla. Cuánto pelo blanco te veo ya, igual que a mí. Siéntate, que las malas noticias se dan sentado. Sé lo que buscas antes de que abras la boca: se te nota en los ojos, como se me notaba a mí."},
+	{"who": "ruben", "text": "Lucía, chiquilla. Qué cara de no dormir me traes, la misma que gastaba yo. Siéntate, que las malas noticias se dan sentado. Sé lo que buscas antes de que abras la boca: se te nota en los ojos, como se me notaba a mí."},
 	{"who": "detective", "text": "Necesito el nombre, Rubén. El que le abrió la puerta a Nyxos. El que convirtió dos años de expediente en un mes de trámite."},
 	{"who": "ruben", "text": "El que le firmó a Nyxos la planta en cuatro semanas, cuando lo normal son dos años de informes, es Vela, el de Urbanismo. Firmó como quien firma la lista de la compra. Y a la semana siguiente, la Fundación Nyxos le pagaba la campaña. Casualidades que se cobran en euros."},
 	{"who": "detective", "text": "¿Y por qué no salió nunca? ¿Cómo aguanta un tipo así tantos años a la vista de todos?"},
@@ -2747,11 +2953,11 @@ const S3 := {
 	{"who": "detective", "text": "¿Te han usado para llegar a mí? ¿Nyxos te ha vuelto a meter en la máquina solo para tenerme cogida por donde más duele?"},
 	{"who": "diego", "text": "Creo que sí, hermana. Me dieron un mensaje para ti, palabra por palabra, para que no se me olvidara: 'que la detective piense en su familia'. Me hicieron de cartero de mi propia condena. Perdóname. Otra vez soy tu punto débil."},
 	{"choices": [
-		{"text": "Abrazarlo y prometerle que esta vez no falla", "then": [
+		{"text": "Abrazarlo y prometerle que esta vez no falla", "flag": "recuerdo_abrazo", "then": [
 			{"who": "narrador", "text": "Lucía deja la carpeta en la silla y se sienta en el borde de la cama. Le aparta el pelo sudado de la frente, igual que hacía su madre, igual que hizo ella la primera vez que lo sacó de un mal sitio. Diego se agarra a su manga."},
 			{"who": "detective", "text": "No eres mi punto débil, Diego. Escúchame bien esto: eres la razón por la que voy a tirarles la torre encima. Te van a soltar, te van a limpiar la sangre de esa porquería, y ellos van a caer. Esta vez no fallo."},
 			{"who": "diego", "text": "Te creo. Siempre te creo, hermana mayor. Es lo único que me ha sujetado en pie estos años."}]},
-		{"text": "Contener la rabia y jurarles guerra en voz baja", "then": [
+		{"text": "Contener la rabia y jurarles guerra en voz baja", "flag": "recuerdo_rabia", "then": [
 			{"who": "detective", "text": "(Podría gritar. Podría bajar al aparcamiento y romperle la cara al primer traje de Nyxos que encuentre. Y eso es exactamente lo que quieren: que pierda la cabeza y con ella el caso.)", "side": "right"},
 			{"who": "detective", "text": "No van a verme temblar, Diego. Van a verme llegar. Han metido a mi hermano en esto pensando que me paralizaba. Se han equivocado de detective y de familia."},
 			{"who": "diego", "text": "Esa voz. Esa voz baja tuya me daba miedo de pequeño. Ahora me da paz. Que se preparen."}]}]},
@@ -2778,21 +2984,21 @@ const S3 := {
 	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 13 —  La orden nace en el consejo de Nyxos. Y el rastro, ahora, se extiende más allá de la ciudad: hacia un pueblo de la costa donde el mar guarda otro secreto."}]},
 
 # --- Cap. 14 · El pueblo de la costa ---
-"brief14": {"bg": "comisaria", "flag": "done_brief14", "beats": [
-	{"who": "narrador", "text": "La comisaría huele a café quemado y a expedientes que no cierran. Núñez despliega sobre la mesa un folleto satinado: cielo azul, batas blancas, un acantilado sobre el mar. En una esquina, pequeña, la serpiente enroscada en la copa."},
-	{"who": "nunez", "text": "Un pueblo de la costa, tres horas al sur. Un 'balneario de salud' de Nyxos sobre el acantilado. Talasoterapia, dicen, aire de mar, curas de reposo. Y demasiada gente que sube a curarse y no vuelve a bajar."},
+"brief14": {"bg": "costa", "flag": "done_brief14", "beats": [
+	{"who": "narrador", "text": "Tres horas al sur, el aire huele a gasóleo y a sal. Lucía para el coche en el mirador, con un folleto satinado sobre el volante: cielo azul, batas blancas, un acantilado sobre el mar. En una esquina, pequeña, la serpiente enroscada en la copa. Suena el teléfono: es Núñez."},
+	{"who": "nunez", "text": "¿Ya lo ve? El edificio blanco, encima del acantilado. Un 'balneario de salud' de Nyxos. Talasoterapia, dicen, aire de mar, curas de reposo. Y demasiada gente que sube a curarse y no vuelve a bajar."},
 	{"who": "detective", "text": "Del neón al salitre. La misma serpiente, otro clima. ¿Qué le hace pensar que no es solo un balneario caro para viejos con dinero?"},
-	{"who": "nunez", "text": "Que los que suben no tienen dinero. Son jubilados solos, enfermos crónicos del pueblo. Gente que allí llaman 'sin cargas'. Y que en el registro del ayuntamiento constan como 'trasladados' y nunca como 'vueltos'."},
+	{"who": "nunez", "text": "Que los que suben no tienen dinero. Son jubilados solos, enfermos crónicos del pueblo. Gente que ahí llaman 'sin cargas'. Y que en el registro del ayuntamiento constan como 'trasladados' y nunca como 'vueltos'."},
 	{"who": "detective", "text": "Sin cargas. Otra vez la misma palabra bonita para decir: nadie preguntará por ellos."},
-	{"who": "nunez", "text": "Baje a mirar, detective Vega. Pero sin placa por si acaso. Allí abajo Nyxos no es una empresa que patrocina hospitales: es el que da los pocos empleos que quedan. Usted allí no tiene amigos."},
+	{"who": "nunez", "text": "Acérquese a mirar, detective Vega, pero sin placa por si acaso. Ahí Nyxos no es una empresa que patrocina hospitales: es la que da los pocos empleos que quedan. Usted ahí no tiene amigos."},
 	{"choices": [
-		{"text": "«Bajo como turista. Ojos abiertos, boca cerrada.»", "then": [
-			{"who": "detective", "text": "Bajo como una señora cansada que busca aire de mar. Nadie desconfía de una mujer sola con maleta. Miro, escucho y no firmo nada."},
+		{"text": "«Entro como turista. Ojos abiertos, boca cerrada.»", "then": [
+			{"who": "detective", "text": "Entro como una mujer cansada que busca aire de mar. Nadie desconfía de quien viaja sola y con maleta. Miro, escucho y no firmo nada."},
 			{"who": "nunez", "text": "Así me gusta. Sea sombra hasta que tenga algo que aguante en un juzgado. Y llámeme cada noche, que la cobertura ahí baila."}]},
 		{"text": "«Voy con rabia. Esto ya lo he visto en la ciudad.»", "then": [
 			{"who": "detective", "text": "Ya sé lo que voy a encontrar, Núñez. Lo vi en la clínica, lo vi en el laboratorio. Solo cambia el papel de pared. Y me pone enferma saberlo de antemano."},
-			{"who": "nunez", "text": "Precisamente por eso, cabeza fría. Si baja con la rabia por delante, la ven venir a un kilómetro. Rabia guardada, detective Vega. La necesitará entera para el final."}]}]},
-	{"who": "detective", "text": "(Tres horas al sur para convencerme de que esta vez solo es un balneario. Me sobran las tres.)", "side": "right"}], "revisit": "En la costa hay un 'balneario' de Nyxos donde la gente entra y no sale."},
+			{"who": "nunez", "text": "Precisamente por eso, cabeza fría. Si entra con la rabia por delante, la ven venir a un kilómetro. Rabia guardada, detective Vega. La necesitará entera para el final."}]}]},
+	{"who": "detective", "text": "(Tres horas de coche para convencerme de que esta vez solo es un balneario. Me sobran las tres.)", "side": "right"}], "revisit": "En la costa hay un 'balneario' de Nyxos donde la gente entra y no sale."},
 "l14a": {"bg": "costa", "flag": "done_l14a", "clue": {"title": "El balneario", "text": "El 'balneario de salud' de Nyxos en el pueblo costero es otro centro de ensayos encubierto."}, "beats": [
 	{"who": "narrador", "text": "El pueblo de la costa es blanco y azul: casas encaladas, barcas varadas panza arriba, redes secándose. El mar es una lámina de plomo bajo un cielo que no acaba de llover. Y sobre el acantilado, dominándolo todo, un edificio nuevo, luminoso, con el logo de la serpiente recortado contra el gris."},
 	{"who": "detective", "text": "Un balneario. Aire de yodo, batas blancas y precios de folleto. La misma fachada amable de siempre, solo que aquí huele a salitre en vez de a lluvia sucia."},
@@ -2920,8 +3126,8 @@ const S3 := {
 			{"who": "detective", "text": "Lo primero es blindarla. Declaración grabada, forense que certifique que está lúcida, custodia de cada vial y cada bata. Que ningún abogado de mil euros la hora pueda volver a decir la palabra 'delira'."},
 			{"who": "nunez", "text": "Ya está en marcha, detective Vega. Sonia le hará el informe médico y Clara le prepara la declaración blindada. Esta vez la loca del pueblo se sube al estrado con toda la casa de testigos detrás."}]}]},
 	{"who": "detective", "text": "Un testigo humano, vivo y en su sano juicio, contra el proyecto Somnia. Documentos, viales, habitáculos con cerrojo por fuera. La palabra 'delira' ya no funciona contra esto. Ahora funciona la palabra 'Irene'."}], "revisit": "Irene es el testigo vivo que rompe la coartada de Nyxos. Está a salvo."},
-"cierre15": {"bg": "comisaria", "flag": "done_cierre15", "beats": [
-	{"who": "narrador", "text": "En la comisaría, con el radiador a tope y el café humeante, la declaración de Irene descansa sobre la mesa, firmada y grabada. Fuera sigue nevando el norte. Núñez la lee entera, despacio, y al terminar deja el papel como quien deja algo sagrado."},
+"cierre15": {"bg": "montana", "flag": "done_cierre15", "beats": [
+	{"who": "narrador", "text": "A la salida del pueblo, con el motor en marcha y la nieve cuajando en el capó, la declaración de Irene descansa sobre el salpicadero, firmada y grabada. Núñez la lee entera, despacio, y al terminar deja el papel como quien deja algo sagrado."},
 	{"who": "detective", "text": "Tenemos superviviente lúcida, muestras, historiales y un patrón que se repite ciudad tras ciudad. Por fin una voz que aguanta un juicio."},
 	{"who": "nunez", "text": "Y por eso mismo, prepárese. En cuanto esto salga, Nyxos dirá que el sanatorio era cosa de una 'filial rebelde'. Un capataz que se pasó de la raya. Casos aislados. La manzana podrida de siempre."},
 	{"who": "detective", "text": "La franquicia loca que actuó por su cuenta. Lo veo venir. Cortan la rama y salvan el árbol."},
@@ -2929,12 +3135,12 @@ const S3 := {
 	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 15 —  Por fin una voz que sobrevivió a la nieve. Y el mapa de Nyxos, lejos de cerrarse, se abre hacia otras ciudades."}]},
 
 # --- Cap. 16 · La otra ciudad ---
-"brief16": {"bg": "comisaria", "flag": "done_brief16", "beats": [
-	{"who": "narrador", "text": "Cinco de la mañana. Sobre el mapa de la comisaría, Núñez ha clavado una chincheta nueva, cuatrocientos kilómetros al norte. Un hilo rojo la une con la ciudad de Lucía, y el hilo tiembla cada vez que pasa un camión por la calle."},
+"brief16": {"bg": "ruta_clara", "flag": "done_brief16", "beats": [
+	{"who": "narrador", "text": "Cinco de la mañana, autopista del norte. Clara conduce y Lucía lleva el mapa en las rodillas, con una cruz roja cuatrocientos kilómetros más arriba. La voz de Núñez sale del altavoz del coche y se corta cada vez que pasa un camión."},
 	{"who": "nunez", "text": "La filial de Nyxos en la capital del norte, detective Vega. Llevo una semana pidiendo sus registros por lo bajo. Y me da miedo lo que veo: si esa filial opera igual que la de aquí, esto ya no es una ciudad podrida. Es un país."},
 	{"who": "detective", "text": "Otra ciudad, la misma serpiente. Siempre pensé que subíamos por una escalera y resulta que subíamos por un ascensor con muchas plantas idénticas."},
 	{"who": "nunez", "text": "Por eso no va sola. Clara la acompaña, por lo legal. Un paso en falso a cuatrocientos kilómetros de su placa y no la saca de allí ni Dios."},
-	{"who": "detective", "text": "(Clara. Ocho horas de coche con Clara. Preferiría el interrogatorio de Adler.)", "side": "right"},
+	{"who": "detective", "text": "(Cuatrocientos kilómetros de coche con Clara. Preferiría un interrogatorio. Aunque fuera el mío.)", "side": "right"},
 	{"choices": [
 		{"text": "«Voy a por pruebas, no a hacer amigos.»", "then": [
 			{"who": "detective", "text": "Voy a mirar sus papeles, Núñez. Si son los mismos formularios que aquí, los fotografío y me largo. No pienso simpatizar con nadie del norte."},
@@ -2945,7 +3151,7 @@ const S3 := {
 	{"who": "detective", "text": "Otra ciudad, la misma serpiente. Vamos."}], "revisit": "La filial de Nyxos en otra ciudad. Si opera igual, es una trama nacional."},
 "l16a": {"bg": "ciudad2", "flag": "done_l16a", "clue": {"title": "La franquicia", "text": "La filial del norte usa idénticos protocolos, formularios y códigos: es la misma organización."}, "beats": [
 	{"who": "narrador", "text": "La otra ciudad es más gris, más grande, más fría. La lluvia cae aquí más recta, sin viento, como si hasta el clima tuviera prisa. Rascacielos distintos, avenidas más anchas, más solas. Y en el centro, coronando una plaza de granito mojado, otra torre de Nyxos con el mismo neón enfermo latiendo en lo alto: la serpiente en la copa, verde veneno contra el cielo de plomo."},
-	{"who": "clara", "text": "Sabes lo que me revienta de esta ciudad, Lucía? Que no me da miedo. Es demasiado ordenada para dar miedo. Y lo ordenado, en este caso, es lo que asusta de verdad."},
+	{"who": "clara", "text": "¿Sabes lo que me revienta de esta ciudad, Lucía? Que no me da miedo. Es demasiado ordenada para dar miedo. Y lo ordenado, en este caso, es lo que asusta de verdad."},
 	{"who": "detective", "text": "Pedí ver un expediente de admisión en su balneario del norte, con una excusa. Míralo. Mismo formulario. Mismos campos. Mismo código de proyecto arriba, a la derecha, con la misma tipografía diminuta."},
 	{"who": "narrador", "text": "Extiendes junto al papel una foto que sacaste en el sanatorio de tu ciudad. Los dos documentos, uno al lado del otro sobre el capó del coche bajo la llovizna, son gemelos. Cambia la dirección. Nada más."},
 	{"who": "detective", "text": "Mismos formularios, mismos códigos de proyecto, mismo «notario» inexistente firmando abajo. No es una imitación: es la misma empresa copiándose a sí misma. Un calco. Una franquicia del horror."},
@@ -2965,7 +3171,7 @@ const S3 := {
 	{"who": "detective", "text": "Cinco puertas y detrás de cada una, aire. Ruido de ciudad nueva, gente que huele forastera con dinero y acude. Nada sólido."},
 	{"who": "clara", "text": "Lo sólido no charla, Lucía. Lo sólido está impreso. Son los protocolos idénticos que atan esta filial a la casa madre. Un papel no cobra, no exagera, no se raja en el estrado. Persigamos el papel."}], "revisit": "Cinco aliados de pega. Lo sólido son los protocolos que atan la filial a la central."},
 "l16b": {"bg": "ruta_clara", "flag": "done_l16b", "clue": {"title": "El patrón nacional", "text": "Clara ata las filiales a una única sede central: todas dependen del consejo de Nyxos."}, "beats": [
-	{"who": "narrador", "text": "Un juzgado prestado, cedido a Clara por un colega que le debe favores. La sala de vistas está vacía y a media luz, y sobre la mesa alargada Clara despliega un organigrama enorme, dibujado a mano y corregido mil veces, que ha tardado semanas en levantar. Líneas, cajas, flechas. Un árbol de raíces enfermas."},
+	{"who": "narrador", "text": "El coche de Clara, parado en un área de servicio con la lluvia repicando en el techo. A la luz de la guantera, Clara despliega sobre el salpicadero un organigrama enorme, dibujado a mano y corregido mil veces, que ha tardado semanas en levantar. Líneas, cajas, flechas. Un árbol de raíces enfermas."},
 	{"who": "clara", "text": "Mira esto despacio, que me ha costado el sueño de un mes. Cada filial, cada balneario, cada sanatorio, cada clínica fantasma como la de tu hermano: todo cuelga de aquí arriba. De la misma sede central. Las órdenes, el dinero y el «protocolo Somnia» bajan de un único consejo. Doce sillas."},
 	{"who": "detective", "text": "Entonces todo este tiempo he estado dando puñetazos a las ramas. Y la cabeza es una sola, con doce sillas y un logo."},
 	{"who": "narrador", "text": "Sigues con el dedo una de las líneas, de una ciudad cualquiera hasta la caja de arriba. Todas las líneas mueren en el mismo punto. No hay una sola rama suelta. No hay filial rebelde. Es un cuerpo con un solo corazón."},
@@ -3292,8 +3498,8 @@ const S3 := {
 			{"who": "adler", "text": "...Váyase al infierno, detective."},
 			{"who": "detective", "text": "Ya vengo de ahí. Lo he tenido montado en su torre treinta pisos. Buenas noches, doctora."}]}]},
 	{"who": "narrador", "text": "La lluvia arrecia sobre la azotea, limpiando por una vez de verdad. Los agentes de Núñez suben por las escaleras y rodean a la cúpula sin resistencia. Abajo, veinte casos, seis tormentas, un solo hilo tejido desde una campana robada hasta una corporación entera: por fin cortado de raíz, en lo más alto, bajo el agua."}], "revisit": "Cayó la cúpula de Nyxos en su azotea. El culpable no era un hombre: era la corporación."},
-"cierre20": {"bg": "comisaria", "flag": "done_cierre20", "beats": [
-	{"who": "narrador", "text": "Nyxos se desmorona en los tribunales durante meses, sociedad por sociedad, firma por firma, tal como prometió Clara. El proyecto Somnia se cancela y se destruye bajo control judicial. Los supervivientes recuperan su nombre en los registros; las familias, por fin, una tumba con letras de verdad y una verdad que no cabía en ningún parte de desaparición. La comisaría, esta noche, huele a papel cerrado y a algo que hacía años no se olía aquí: a final bueno."},
+"cierre20": {"bg": "plaza", "flag": "done_cierre20", "beats": [
+	{"who": "narrador", "text": "Nyxos se desmorona en los tribunales durante meses, sociedad por sociedad, firma por firma, tal como prometió Clara. El proyecto Somnia se cancela y se destruye bajo control judicial. Los supervivientes recuperan su nombre en los registros; las familias, por fin, una tumba con letras de verdad y una verdad que no cabía en ningún parte de desaparición. La plaza del barrio, esta noche, huele a tierra mojada y a algo que hacía años no se olía aquí: a final bueno."},
 	{"who": "diego", "text": "Estoy limpio, Lucía. De verdad esta vez. Sin pastillas, con noches malas de las normales, de las que se pasan durmiendo poco y viviendo mucho. Y es por ti. Perdón por haber sido tu talón de Aquiles todo este tiempo. Por haberte dado un motivo para que te comieran."},
 	{"who": "detective", "text": "Nunca fuiste mi debilidad, Diego. Métetelo en la cabeza dura que tienes. Fuiste mi motivo. Cada vez que quise soltar el hilo y mirar para otro lado, estabas tú al final de él. Sin ti, quizá me habría comprado hace veinte casos."},
 	{"who": "ruben", "text": "Veinte años me costó a mí no acabar la pregunta, criatura. A ti te ha costado veinte casos acabarla. Bien empleados están. Ahora hazme caso de viejo: no dejes que el trabajo te quite lo que acabas de recuperar."},
@@ -3303,7 +3509,7 @@ const S3 := {
 	{"who": "periodista", "text": "Eso, detective, deja que lo escriba yo. Sin tu nombre en grande, si quieres. Pero que quede escrito."},
 	{"who": "nunez", "text": "Descanse, detective Vega. Se lo ha ganado como pocos. Váyase a casa, apague el móvil, duerma sin nombre de caso en la cabeza. Hasta la próxima tormenta."},
 	{"who": "detective", "text": "Hasta la próxima tormenta, sargento. Pero esta noche, que llueva donde quiera. Yo tengo una copa pendiente."},
-	{"who": "narrador", "text": "— FIN —  Veinte casos. Un solo hilo, desde una campana robada hasta una corporación entera. Lucía Vega apaga la luz de la comisaría y sale con los suyos. Fuera, por primera vez en mucho tiempo, no llueve. Sobre el asfalto seco, las farolas dibujan un camino que, por una noche, no lleva a ningún crimen. sOC Neón y Ceniza."}]},
+	{"who": "narrador", "text": "— FIN —  Veinte casos. Un solo hilo, desde una campana robada hasta una corporación entera. Lucía Vega cruza con los suyos la misma plaza donde empezó todo. Por primera vez en mucho tiempo, no llueve. Sobre los últimos charcos, las farolas dibujan un camino que, por una noche, no lleva a ningún crimen. sOC Neón y Ceniza."}]},
 
 }
 
@@ -3454,7 +3660,7 @@ static func _dlg_l7b(done: bool) -> Dictionary:
 
 static func _dlg_fin7() -> Dictionary:
 	return {
-		"bg": "clinica",
+		"bg": "clinica_kessler",
 		"clue": {"title": "El eslabón Kessler", "text": "Kessler admite que le pagaban por 'seleccionar candidatas' para un ensayo; membrete: una serpiente enroscada en una copa. No sabe de quién."},
 		"flag": "cap7_completo",
 		"beats": [

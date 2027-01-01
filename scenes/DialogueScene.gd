@@ -23,6 +23,8 @@ var _left_key := ""
 var _right_key := ""
 var _active_side := "left"
 var _choosing := false
+var _steps := 0              # beats ya mostrados: con _picks permite reanudar a mitad
+var _picks: Array = []       # opción elegida en cada decisión
 
 # Efecto de escritura
 var _typing := false
@@ -91,7 +93,26 @@ func start(dialogue: Dictionary, id: String = "") -> void:
 	modulate.a = 0.0
 	var t := create_tween()
 	t.tween_property(self, "modulate:a", 1.0, 0.35)
+	_replay()
 	_advance()
+
+
+## Partida cerrada a mitad de esta escena: salta a la línea donde se quedó, tomando
+## las mismas decisiones.
+func _replay() -> void:
+	var r: Dictionary = Global.resume
+	if _id == "" or String(r.get("id", "")) != _id or int(r.get("chapter", -1)) != Global.chapter:
+		return
+	var picks: Array = r.get("picks", [])
+	while _steps < int(r.get("steps", 0)) - 1 and not _queue.is_empty():
+		var beat: Dictionary = _queue.pop_front()
+		_steps += 1
+		if beat.has("bg"):
+			_apply_bg(beat.bg)
+		if beat.has("choices") and _picks.size() < picks.size():
+			var i := clampi(int(picks[_picks.size()]), 0, beat.choices.size() - 1)
+			_picks.append(i)
+			_queue = (beat.choices[i].get("then", []) as Array) + _queue
 
 
 ## Botón discreto (arriba-derecha) para saltar la narración ya vista. Se detiene en la
@@ -290,7 +311,8 @@ func _skip_to_actions() -> void:
 	Global.play_sfx(Global.SFX_CLICK, -6.0)
 	_typing = false
 	# Descarta los beats de narración hasta topar con una decisión (choices) o el final.
-	while not _queue.is_empty() and not (_queue[0] as Dictionary).has("choices"):
+	while not _queue.is_empty() and not (_queue[0] as Dictionary).has("choices") \
+			and not (_queue[0] as Dictionary).has("refute"):
 		var beat: Dictionary = _queue.pop_front()
 		if beat.has("bg"):
 			_apply_bg(beat.bg)
@@ -548,9 +570,14 @@ func _advance() -> void:
 		_finish()
 		return
 	var beat: Dictionary = _queue.pop_front()
+	_steps += 1
+	if _id != "" and not _is_repeat:
+		Global.set_resume(_id, _steps, _picks)
 	if beat.has("bg"):
 		_apply_bg(beat.bg)
-	if beat.has("choices"):
+	if beat.has("refute"):
+		_show_refute(String(beat.refute))
+	elif beat.has("choices"):
 		_show_choices(beat.choices)
 	else:
 		_show_line(beat)
@@ -598,24 +625,42 @@ func _show_line(beat: Dictionary) -> void:
 	_start_typing(shown)
 
 
+## Señuelo: el jugador elige qué pista lo desmiente y la escena sigue.
+func _show_refute(id: String) -> void:
+	_choosing = true          # la pulsación es para los botones, no para avanzar
+	_hint.visible = false
+	Global.stop_voice()
+	var data: Dictionary = Story.REFUTE[id].duplicate()
+	data["bg"] = _dialogue.get("bg", "")
+	var view := RefuteView.new()
+	add_child(view)
+	view.finished.connect(func(_r: Dictionary) -> void:
+		_choosing = false
+		_advance())
+	view.start(data)
+
+
 func _show_choices(choices: Array) -> void:
 	_choosing = true
 	_hint.visible = false
 	for c in _choices.get_children():
 		c.queue_free()
-	for choice in choices:
+	for i in choices.size():
+		var choice: Dictionary = choices[i]
 		var b := _make_choice_button(Global.loc(String(choice.text)))
-		var then: Array = choice.get("then", [])
-		b.pressed.connect(func() -> void: _pick_choice(then))
+		b.pressed.connect(func() -> void: _pick_choice(choice, i))
 		_choices.add_child(b)
 	_choices.visible = true
 
 
-func _pick_choice(then: Array) -> void:
+func _pick_choice(choice: Dictionary, index: int) -> void:
+	_picks.append(index)
+	if choice.has("flag"):
+		Global.set_flag(String(choice.flag), true)   # elección con memoria
 	Global.play_sfx(Global.SFX_CLICK, -4.0)
 	_choices.visible = false
 	# Insertamos las respuestas al principio de la cola y seguimos
-	var merged := then.duplicate()
+	var merged: Array = (choice.get("then", []) as Array).duplicate()
 	merged.append_array(_queue)
 	_queue = merged
 	_choosing = false
