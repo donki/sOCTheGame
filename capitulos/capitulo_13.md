@@ -12,23 +12,23 @@
 
 ## 1. Premisa
 El caso deja de ser una cadena de indicios y se convierte en un **expediente**. En el
-archivo médico del hospital, la forense **Sonia** ayuda a **Nora** a cruzar los
+archivo médico del hospital, la forense **Sonia** ayuda a **Lucía** a cruzar los
 historiales clínicos de los diecinueve desaparecidos: todos pasaron por un mismo
 **"estudio patrocinado" de Nyxos**. Cada número de lote era una persona. En la última
-tanda de reclutados aparece **Diego**, el hermano de Nora: ha recaído y Nyxos lo ha
+tanda de reclutados aparece **Diego**, el hermano de Lucía: ha recaído y Nyxos lo ha
 vuelto a captar para **presionarla** ("que la detective piense en su familia"). Al
 fondo de cada carpeta, un sello: **Proyecto SOMNIA — Nivel Consejo**. La orden no la
 da un directivo suelto: nace del **consejo de administración**.
 
 ## 2. Tono
 Noir íntimo y frío. Del papel viejo y el formol del archivo al blanco clínico de una
-habitación de hospital. Es el capítulo en el que el caso **toca a la familia** de Nora
+habitación de hospital. Es el capítulo en el que el caso **toca a la familia** de Lucía
 y, a la vez, revela por fin la altura del enemigo: no un monstruo, sino doce firmas en
 una sala con moqueta buena. Rabia contenida, ternura de hermana mayor, vértigo ante la
 escala del mal burocrático.
 
 ## 3. Personajes
-- **Nora Vega** (jugadora) — cruza el expediente con la cabeza fría hasta que un nombre
+- **Lucía Vega** (jugadora) — cruza el expediente con la cabeza fría hasta que un nombre
   se la rompe. "Nunca resolví nada sola."
 - **Sonia** — forense y mejor amiga; llave del archivo, ojo clínico, hombro humano. Es
   quien encuentra el nombre que nadie quería leer.
@@ -45,7 +45,7 @@ ciudad** → gancho del centro de la costa (cap. 14).
 
 ## 5. Estructura (cadena de localizaciones)
 1. **Comisaría (brief13)** — Núñez propone poner cara a cada lote con los historiales del
-   hospital; Nora recurre a Sonia para acceder al archivo. *(2 ramas: cabeza fría vs.
+   hospital; Lucía recurre a Sonia para acceder al archivo. *(2 ramas: cabeza fría vs.
    mal presentimiento.)*
 2. **Archivo médico (l13a)** → PISTA *"Los sujetos de prueba"* (los diecinueve
    desaparecidos comparten un mismo "estudio patrocinado" de Nyxos; los historiales se
@@ -53,7 +53,7 @@ ciudad** → gancho del centro de la costa (cap. 14).
 3. **Morgue / pasillo (rh13, red herring)** → cinco empleados con acceso, **todos
    inocentes**: el mal no está en quien toca los papeles, sino en quien ordenó crearlos.
 4. **Hospital — habitación (l13b)** → PISTA *"Diego en la lista"* (Diego ha recaído y
-   Nyxos lo ha vuelto a reclutar para presionar a Nora: "que la detective piense en su
+   Nyxos lo ha vuelto a reclutar para presionar a Lucía: "que la detective piense en su
    familia"). *(2 ramas: ternura vs. rabia contenida.)*
 5. **Hospital — archivo final (fin13)** → PISTA *"El código del proyecto"* (todos los
    historiales llevan el sello **"Proyecto SOMNIA — Nivel Consejo"**; la orden nace del
@@ -65,7 +65,7 @@ ciudad** → gancho del centro de la costa (cap. 14).
 | # | Título | Cómo se obtiene | Texto |
 |---|--------|-----------------|-------|
 | 1 | Los sujetos de prueba | Archivo médico | "Los historiales cruzan a los desaparecidos con un mismo 'estudio patrocinado' de Nyxos." |
-| 2 | Diego en la lista | Hospital | "Diego ha recaído y aparece de nuevo reclutado por Nyxos: lo usan para presionar a Nora." |
+| 2 | Diego en la lista | Hospital | "Diego ha recaído y aparece de nuevo reclutado por Nyxos: lo usan para presionar a Lucía." |
 | — | El código del proyecto | Hospital (fin) | "Todos los historiales llevan un código: 'Proyecto SOMNIA — Nivel Consejo'. La orden viene del consejo de Nyxos." |
 
 ## 7. Pistas falsas (red herring — la morgue)

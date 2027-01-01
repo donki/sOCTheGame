@@ -9,7 +9,7 @@ La protagonista + los **4 vecinos** con los que hablar + el sargento del gancho:
 
 | # | Archivo | Personaje | Rol |
 |---|---------|-----------|-----|
-| 0 | `00_detective.md`    | **Detective Nora Vega** | Protagonista (jugadora) |
+| 0 | `00_detective.md`    | **Detective Lucía Vega** | Protagonista (jugadora) |
 | 1 | `01_don_emilio.md`   | Don Emilio    | Vecino anciano; oyó el grito junto al altar |
 | 2 | `02_rosa.md`         | Rosa          | Vecina de verde; vigilaba la puerta principal |
 | 3 | `03_tomas.md`        | Tomás         | Tendero; vio a Marta discutir con un encapuchado |

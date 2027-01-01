@@ -11,7 +11,7 @@
 ---
 
 ## 1. Premisa
-Con la tarjeta de acceso que le entregó **Marco**, Nora entra de madrugada en la sede
+Con la tarjeta de acceso que le entregó **Marco**, Lucía entra de madrugada en la sede
 central desierta de **Nyxos Pharma** y fotografía un **acta reservada** que aprueba el
 **Proyecto Somnia** con una partida presupuestaria para *gestión y depuración de sujetos*,
 firmada con nombre y apellido por el consejo de administración. El **contable** —testigo
@@ -27,7 +27,7 @@ conciencias. Doce firmas en una sala de caoba deciden matar a personas y luego p
 pastas. El horror está en la naturalidad del trámite. Noir de despacho, frío y pulcro.
 
 ## 3. Personajes
-- **Nora** (jugadora) — entra sola y limpia; busca un papel, no un monstruo.
+- **Lucía** (jugadora) — entra sola y limpia; busca un papel, no un monstruo.
 - **Sgto. Núñez** — la lanza y la frena; siembra la duda final ("una presidenta no es
   una dueña").
 - **El contable** — testigo gris y lúcido de la vieja trama; aporta el registro de la
@@ -42,11 +42,11 @@ cerrar reconstruyendo que **el consejo entero decidió junto**, con un nombre al
 Adler.
 
 ## 5. Estructura (cadena de localizaciones)
-1. **Comisaría (brief18)** — Núñez manda a Nora a por el acta, no a por testigos: "ese papel
+1. **Comisaría (brief18)** — Núñez manda a Lucía a por el acta, no a por testigos: "ese papel
    es piedra". *Rama*: entrar limpia a fotografiar / dudar de que el acta exista.
 2. **Sede de Nyxos, planta noble (l18a)** → PISTA *"El acta secreta"* (acta reservada que
    aprueba Somnia con partida para "gestión y depuración de sujetos", firmada por el
-   consejo; Nora fotografía cada página) → revela el despacho del consejero.
+   consejo; Lucía fotografía cada página) → revela el despacho del consejero.
 3. **Despacho del consejero (rh18, red herring)** → cinco coartadas de consejeros (el que
    dimite, el "enfermo", el "ausente", el "técnico sin voto", la "víctima"), todas se
    estrellan contra el acta unánime. Sin ramas.

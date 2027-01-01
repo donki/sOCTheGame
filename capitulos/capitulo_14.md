@@ -14,7 +14,7 @@
 Después de destapar la fábrica de la serpiente en la ciudad, el hilo baja al sur. Un
 **pueblo de la costa**, blanco y azul, con un **balneario de salud** de Nyxos plantado
 sobre el acantilado. Un balneario que promete talasoterapia y reposo, y del que los
-vecinos suben a curarse y no vuelven a bajar. **Nora** baja sin placa, como una turista
+vecinos suben a curarse y no vuelven a bajar. **Lucía** baja sin placa, como una turista
 más, y descubre que aquí Nyxos no recluta mujeres del Barrio Viejo: recluta a **jubilados
 solos y enfermos crónicos** del propio pueblo, gente que en los folletos llaman "sin
 cargas". La misma cantera, otro paisaje. El **libro de bajas del ayuntamiento** esconde a
@@ -31,7 +31,7 @@ que Nyxos no puede comprar ni callar. Nada sobrenatural: solo una eficiencia emp
 aplicada al olvido de las personas.
 
 ## 3. Personajes
-- **Nora** (jugadora) — baja de incógnito, con la rabia ya guardada de quien reconoce el
+- **Lucía** (jugadora) — baja de incógnito, con la rabia ya guardada de quien reconoce el
   patrón antes de verlo.
 - **Sgto. Núñez** — la brief y el cierre; su ancla, la cubre en la distancia y le trae el
   gancho de la montaña.
@@ -51,7 +51,7 @@ primera vez, quizá **un superviviente** (cap. 15).
 
 ## 5. Estructura (cadena de localizaciones)
 1. **Comisaría (brief14)** — Núñez muestra el folleto del balneario y el patrón de "traslados
-   sin vuelta" → Nora baja sin placa. *(Rama: entrar como turista discreta / bajar con la
+   sin vuelta" → Lucía baja sin placa. *(Rama: entrar como turista discreta / bajar con la
    rabia por delante.)*
 2. **La costa / balneario (l14a)** → PISTA *"El balneario"* (otro centro de ensayos
    encubierto; aquí la cantera son jubilados y enfermos "sin recursos ni familia") → revela

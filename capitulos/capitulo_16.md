@@ -10,7 +10,7 @@
 ---
 
 ## 1. Premisa
-El hilo deja de ser local: sube y se extiende. Nora y **Clara** viajan a la filial de
+El hilo deja de ser local: sube y se extiende. Lucía y **Clara** viajan a la filial de
 Nyxos en la capital del norte, una ciudad más gris, más grande y más fría. Allí descubren
 que los protocolos, formularios y códigos de proyecto son **idénticos** a los de casa: no
 es una imitación, es la misma empresa copiándose a sí misma, una franquicia del horror.
@@ -25,9 +25,9 @@ silenciosos, membretes escaneados. El villano ya no es una persona ni una ciudad
 estructura que se replica igual en todas partes. Mismo neón enfermo sobre otra torre.
 
 ## 3. Personajes
-- **Nora** (jugadora) — fuera de su jurisdicción; turista con demasiadas preguntas.
+- **Lucía** (jugadora) — fuera de su jurisdicción; turista con demasiadas preguntas.
 - **Sgto. Núñez** — la cubre desde casa; consigue los registros por lo bajo y la avisa.
-- **Clara** — ex pareja de Nora, abogada; la acompaña por lo legal y **levanta el
+- **Clara** — ex pareja de Lucía, abogada; la acompaña por lo legal y **levanta el
   organigrama** que une las filiales. Se protege con ironía profesional ("No lo hago
   por ti"), pero lleva un mes sin dormir por los expedientes de admisión.
 - Sospechosos de pega del capítulo: un policía local perdido, un taxista fantasioso,
@@ -41,7 +41,7 @@ la prueba de que Somnia es una trama nacional centralizada.
 
 ## 5. Estructura (cadena de localizaciones)
 1. **Comisaría (brief16)** — Núñez identifica la filial del norte; Clara la acompaña.
-   *Rama:* cómo encara Nora el viaje (fría y rápida / tumbarlos a todos) → Otra ciudad.
+   *Rama:* cómo encara Lucía el viaje (fría y rápida / tumbarlos a todos) → Otra ciudad.
 2. **Otra ciudad (l16a)** → PISTA *"La franquicia"* (formularios y códigos idénticos a los
    de casa: la misma empresa copiándose) → revela el Puesto de policía.
 3. **Puesto de policía (rh16)** — cinco falsos aliados de ciudad nueva; Clara los descarta.
@@ -74,7 +74,7 @@ acude. Lo sólido no charla: son los protocolos que atan la filial a la central.
 
 ## 9. Estado de implementación
 - ✅ 6 localizaciones encadenadas; beats expandidos a densidad canon con 3 ramas de
-  elección (brief16, l16b, fin16) y monólogos internos de Nora (`side: right`).
+  elección (brief16, l16b, fin16) y monólogos internos de Lucía (`side: right`).
 - ✅ Campos de cableado preservados (`bg`, `flag`, `clue`, `clues`, `revisit`).
 - ✅ Arte 4K: `ciudad2`, `sede_regional`, `puesto_policia`, `ruta_clara`; retrato `clara`;
   mapa `mapa_ciudad2`.

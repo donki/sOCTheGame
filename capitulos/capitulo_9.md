@@ -3,12 +3,12 @@
 > Implementado en `S3` (prefijo `*9`). Se entra al cerrar el Cap. 8.
 
 ## 1. Premisa
-Para tocar a la empresa detrás de los ensayos, Nora necesita blindaje legal y recurre a
+Para tocar a la empresa detrás de los ensayos, Lucía necesita blindaje legal y recurre a
 su ex, la abogada **Clara**. Siguiendo el "promotor" de los consentimientos (falsos, con
 un notario inexistente) llega por fin al nombre tras la serpiente: **N.P. = Nyxos Pharma**.
 
 ## 2. Personajes
-- **Clara** — ex pareja de Nora, abogada; da el blindaje legal y la idea de seguir al
+- **Clara** — ex pareja de Lucía, abogada; da el blindaje legal y la idea de seguir al
   "promotor". Suspecto del capítulo: la doctora que dirigía la clínica.
 
 ## 3. Cadena de localizaciones

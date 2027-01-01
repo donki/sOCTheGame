@@ -1,5 +1,5 @@
 extends Node
-## Motor de MÚSICA GENERATIVA de "sOC the Game" (autoload `Music`).
+## Motor de MÚSICA GENERATIVA de "sOC Neón y Ceniza" (autoload `Music`).
 ##
 ## Sintetiza música de ambiente y misterio en tiempo real (AudioStreamGenerator),
 ## sin ficheros de audio: pads noir en registro grave, un sub-bajo, una melodía/motivo

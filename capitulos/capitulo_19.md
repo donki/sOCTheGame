@@ -13,11 +13,11 @@
 ## 1. Premisa
 El ascenso capa a capa toca por fin la cima visible: la **Dra. Adler**, presidenta y
 directora científica de Nyxos. Con la orden judicial y la tarjeta de acceso de **Marco**,
-Nora entra en la planta noble a arrancarle una confesión y, sobre todo, a **rescatar a
+Lucía entra en la planta noble a arrancarle una confesión y, sobre todo, a **rescatar a
 Diego**, sedado en una sala anexa. Pero la cima no es la cumbre: la carpeta azul que Diego
 ha escondido revela que **sobre la firma de Adler hay otra** —"Aprobado por el Consejo, en
 representación de los accionistas"—. El villano no es una mujer con premios: es una
-**estructura**. Nora decide no llevarse un chivo expiatorio, sino la bestia entera.
+**estructura**. Lucía decide no llevarse un chivo expiatorio, sino la bestia entera.
 
 ## 2. Tono
 Noir de despacho blanco. Frío quirúrgico, soberbia glacial, cortesía como arma. Adler es un
@@ -27,10 +27,10 @@ lo aporta el **reencuentro con Diego**; el escalofrío intelectual, la revelaci�
 culpable es un logo, no un rostro.
 
 ## 3. Personajes
-- **Nora** (jugadora) — sube el último peldaño; pasa de buscar una cabeza a querer la bestia entera.
+- **Lucía** (jugadora) — sube el último peldaño; pasa de buscar una cabeza a querer la bestia entera.
 - **Sgto. Núñez** — la prepara y la recibe; propone el golpe único y coral del cap. 20.
 - **Dra. Adler** — presidenta y directora científica de Nyxos; soberbia glacial, se cree progreso necesario; clave: **habla como quien ejecuta** ("llevo la contabilidad", no "yo decido").
-- **Diego** — hermano de Nora, sedado pero vivo; escondió la carpeta azul; su lucidez guía la escena.
+- **Diego** — hermano de Lucía, sedado pero vivo; escondió la carpeta azul; su lucidez guía la escena.
 - **Marco** — off/silente: su tarjeta abre la sala anexa (lealtad vieja que ya despertó).
 
 ## 4. Objetivo del capítulo
@@ -41,16 +41,16 @@ y comprender que sobre Adler está el **consejo en nombre de los accionistas**: 
 
 ## 5. Estructura (cadena de localizaciones)
 1. **Comisaría (brief19)** — Núñez entrega la orden y advierte: Adler encanta, no amenaza →
-   Nora entra a por ella y a por Diego. *(rama: cómo encara la visita / miedo por Diego)*
+   Lucía entra a por ella y a por Diego. *(rama: cómo encara la visita / miedo por Diego)*
 2. **Despacho de Adler (l19a)** → PISTA *"La directora Adler"*: defiende Somnia como progreso
-   necesario, soberbia tipo Vaultier; Nora capta que **habla como quien ejecuta**.
+   necesario, soberbia tipo Vaultier; Lucía capta que **habla como quien ejecuta**.
 3. **Planta noble / RR. PP. (rh19, red herring)** → cinco satélites que parecen mandar
    (prensa, secretario, médico estrella, ventas, accionista visible); todos brillan por reflejo.
 4. **Sala anexa / piso franco (l19b)** → PISTA *"El proyecto Somnia"*: con la tarjeta de Marco,
    **rescate de Diego** y hallazgo de la carpeta azul con el plan completo y **una firma sobre
    la de Adler**. *(rama: sacar a Diego primero / prometerle que se acabó)*
 5. **Despacho de Adler (fin19)** → PISTA *"Adler no está sola"*: Adler admite "el proyecto no
-   soy yo, es Nyxos"; Nora decide llevarse la corporación entera. `cap19_completo`.
+   soy yo, es Nyxos"; Lucía decide llevarse la corporación entera. `cap19_completo`.
 6. **Comisaría (cierre)** — Núñez propone el golpe único y coral: mañana, en su propia casa,
    con todos los aliados. `done_cierre19` → gancho del Capítulo 20.
 

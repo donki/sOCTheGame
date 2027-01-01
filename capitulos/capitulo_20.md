@@ -12,11 +12,11 @@
 ---
 
 ## 1. Premisa
-El golpe final. Nora ya no persigue a un villano: persigue a una **MÁQUINA**. Tras veinte
+El golpe final. Lucía ya no persigue a un villano: persigue a una **MÁQUINA**. Tras veinte
 casos y seis tormentas, reúne a todos sus aliados —cada uno con su prueba— y, con el acceso
 interno de **Marco** y una citación de **Clara**, cita al **consejo de administración de
 Nyxos AL COMPLETO** (los doce) en su propia sala. Nyxos ofrece cinco chivos expiatorios;
-Nora los rechaza todos: el acusado es la **corporación entera**. La confrontación final es
+Lucía los rechaza todos: el acusado es la **corporación entera**. La confrontación final es
 en la **azotea de la torre de Nyxos**, bajo la última tormenta, ante la **Dra. Adler**. Cae
 la cúpula. Somnia se cancela, las víctimas recuperan su nombre y Diego queda limpio.
 
@@ -28,7 +28,7 @@ es una detención sino un desmoronamiento. Por primera vez, al final, no llueve.
 del arco, por fin cumplida: **nunca resolví nada sola**.
 
 ## 3. Personajes
-- **Nora** (jugadora) — cierra el hilo que abrió sola, ahora rodeada de los suyos.
+- **Lucía** (jugadora) — cierra el hilo que abrió sola, ahora rodeada de los suyos.
 - **Sgto. Núñez** — su ancla; la cubre hasta el final y la manda a descansar.
 - **Sonia** (forense) — Somnia en cada víctima, cadena de custodia impecable.
 - **Clara** (legal) — el acta, la votación unánime, los consentimientos falsos, la trama nacional.
@@ -46,13 +46,13 @@ imagen irrefutable y **derribar a la corporación** en la azotea, ante Adler. Ce
 casos y el único hilo.
 
 ## 5. Estructura (cadena de localizaciones)
-1. **Comisaría (brief)** — todos los aliados reunidos; Nora agradece y fija la estrategia
+1. **Comisaría (brief)** — todos los aliados reunidos; Lucía agradece y fija la estrategia
    ("entramos todos"). Rama: hacerlo por el libro / que uno de los doce despierte.
 2. **Sala del consejo (l20a)** → PISTA *"La cúpula entera"* (con Marco dentro y Clara con la
    orden, los doce citados y localizados por primera vez). Rama: entrar de usted / mirarlos
    a los ojos uno a uno.
 3. **Antesala (rh20)** — los cinco chivos expiatorios (mártir, científico loco, filial rebelde,
-   error de sistema, difunto Vaultier); Nora los rechaza todos. **Sin ramas** (red herring).
+   error de sistema, difunto Vaultier); Lucía los rechaza todos. **Sin ramas** (red herring).
 4. **Comisaría (l20b)** → PISTA *"Todas las piezas"* (coral de aliados: forense, legal, prensa,
    testigo, interna). Rama: agradecer a Marco / prometer a Irene que su nombre sale primero.
 5. **Azotea de la torre de Nyxos (fin20)** (requiere las pistas) → clímax bajo la tormenta;
@@ -60,7 +60,7 @@ casos y el único hilo.
    un sumario y en la ruina"); las pruebas proyectadas sobre la fachada; cae la cúpula.
    `cap20_completo`. Rama: dejar que hable la lluvia / dar la última palabra a las víctimas.
 6. **Comisaría (cierre)** — Nyxos se desmorona en los tribunales, Somnia se cancela, las
-   víctimas recuperan su nombre; Diego está limpio; Nora brinda con todos; Núñez la manda a
+   víctimas recuperan su nombre; Diego está limpio; Lucía brinda con todos; Núñez la manda a
    descansar "hasta la próxima tormenta". `done_cierre20` → **FIN DE LA SERIE**.
 
 ## 6. Pistas (Libreta)
@@ -68,7 +68,7 @@ casos y el único hilo.
 |---|--------|-----------------|-------|
 | 1 | La cúpula entera | Consejo | "Con Marco dentro y Clara con la orden, se cita al consejo AL COMPLETO: por primera vez, los doce en una sala controlada." |
 | 2 | Todas las piezas | Comisaría | "Cada aliado aporta su prueba: forense (Sonia), legal (Clara), prensa (Vera), testigo (Irene), interna (Marco). Juntas, son irrefutables." |
-| — | La prueba definitiva | Azotea | "En la azotea de Nyxos, ante la cúpula, Nora expone que el culpable es la corporación entera; con las pruebas de todos, cae Nyxos." |
+| — | La prueba definitiva | Azotea | "En la azotea de Nyxos, ante la cúpula, Lucía expone que el culpable es la corporación entera; con las pruebas de todos, cae Nyxos." |
 
 ## 7. Pistas falsas (los cinco chivos expiatorios, en rh20)
 | Título | Por qué es falsa |

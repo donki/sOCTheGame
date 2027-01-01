@@ -1,5 +1,5 @@
 extends Node
-## Singleton global de "sOC the Game".
+## Singleton global de "sOC Neón y Ceniza".
 ## Gestiona: transiciones de escena con fundido, mapa de entrada
 ## multiplataforma (teclado + preparado para tactil), ajustes y guardado.
 
@@ -33,7 +33,7 @@ var settings := {
 	"sfx_volume": 0.9,
 	"voice_volume": 1.0,   # voz TTS por personaje (0 = sin voz)
 	"fullscreen": false,
-	"language": "es",   # es | en
+	"language": "es",   # es | en | fr | it | pt_BR
 	"dialogue_size": 1.0,   # multiplicador del tamaño de letra de los diálogos (0.8–1.6)
 }
 
@@ -51,10 +51,6 @@ var screen_context := ""
 var input_locked := false
 
 var _voice: AudioStreamPlayer   # voz TTS de la línea actual (ver play_voice)
-# Manifiesto clave_sha1 -> nombre de fichero legible (assets/voices/voice_index.json). Permite
-# que los OGG tengan nombres inteligibles en vez del hash. Si falta, se usa el nombre por hash.
-var _voice_index := {}
-var _voice_index_loaded := false
 
 func set_context(c: String) -> void:
 	screen_context = c
@@ -63,20 +59,32 @@ const _DE_SEP := "\u0001"
 
 # --- Localización (i18n) -------------------------------------------------------
 # El TEXTO original está en español; la traducción se busca por el propio texto es
-# en tablas cargadas de assets/i18n/. Si falta, cae a español. Idiomas oficiales del
-# proyecto: castellano (es) e inglés (en). Ver constitución (idiomas oficiales).
-const LANGUAGES := ["es", "en"]
-const LANG_NAMES := {"es": "Español", "en": "English"}
+# en tablas cargadas de assets/i18n/. Si falta, cae a español. Solo hay idiomas con voz
+# propia: los cinco de Kokoro. Ningún otro entra en el juego.
+const LANGUAGES := ["es", "en", "fr", "it", "pt_BR"]
+const LANG_NAMES := {"es": "Español", "en": "English", "fr": "Français", "it": "Italiano", "pt_BR": "Português"}
 # Banderas del selector de idioma (imagenes; los emoji de bandera no se renderizan
 # como banderas en Windows/Godot). Dominio publico (banderas nacionales) -> ADR-040.
 const LANG_FLAGS := {
 	"es": "res://assets/ui/flag_es.png",
 	"en": "res://assets/ui/flag_en.png",
+	"fr": "res://assets/ui/flag_fr.png",
+	"it": "res://assets/ui/flag_it.png",
+	"pt_BR": "res://assets/ui/flag_pt_BR.png",
 }
-var _tr := {"en": {}}   # lang -> {texto_es: traducción}
+var _tr := {}   # lang -> {texto_es: traducción}
+
+## Nombre del juego en el idioma actual.
+func game_title() -> String:
+	return loc("sOC Neón y Ceniza")
+
+## Idiomas que se ofrecen: el español y los que ya tienen traducidos los diálogos.
+func available_languages() -> Array:
+	return LANGUAGES.filter(func(l): return l == "es" or FileAccess.file_exists("res://assets/i18n/dlg_%s.json" % l))
 
 func language() -> String:
-	return String(settings.get("language", "es"))
+	var l := String(settings.get("language", "es"))
+	return l if l in available_languages() else "es"
 
 func set_language(lang: String) -> void:
 	settings["language"] = lang
@@ -90,7 +98,7 @@ func loc(s: String) -> String:
 	return String(_tr[lang].get(s, s))
 
 func _load_translations() -> void:
-	for lang in ["en"]:
+	for lang in LANGUAGES.slice(1):
 		_tr[lang] = {}
 		for fname in ["ui_%s.json" % lang, "dlg_%s.json" % lang]:
 			var path: String = "res://assets/i18n/" + fname
@@ -300,27 +308,12 @@ func author_mode() -> bool:
 	return FileAccess.file_exists("user://author.flag")
 
 
-# --- Voz TTS por línea (Piper, ADR-059) ---------------------------------------
-# Cada línea tiene un .wav generado, nombrado por sha1("who|texto original")[:16] en
-# assets/voices/<idioma>/. Se reproduce al mostrar la línea; si falta el fichero, silencio.
+# --- Voz por línea (Kokoro, ver licenses/voces.md) ----------------------------
+# Cada línea tiene un OGG en assets/voz/<idioma>/, con la clave sha1("who|texto original")[:16]
+# por nombre. Se reproduce al mostrar la línea; si falta el fichero, silencio.
 # La clave usa el texto ORIGINAL (no el editado por ✎), que es lo que se locutó.
 func _voice_key(who: String, text: String) -> String:
 	return (who + "|" + text.strip_edges()).sha1_text().substr(0, 16)
-
-## Nombre de fichero (legible) de la voz para una clave. Carga el manifiesto la primera vez;
-## si no existe o la clave no está, cae al nombre por hash (compatibilidad con builds antiguos).
-func _voice_file(key: String) -> String:
-	if not _voice_index_loaded:
-		_voice_index_loaded = true
-		var p := "res://assets/voices/voice_index.json"
-		if FileAccess.file_exists(p):
-			var f := FileAccess.open(p, FileAccess.READ)
-			if f != null:
-				var d: Variant = JSON.parse_string(f.get_as_text())
-				f.close()
-				if typeof(d) == TYPE_DICTIONARY:
-					_voice_index = d
-	return String(_voice_index.get(key, key + ".ogg"))
 
 func play_voice(who: String, text: String) -> void:
 	if _voice == null:
@@ -329,11 +322,10 @@ func play_voice(who: String, text: String) -> void:
 	if vol <= 0.001 or text.strip_edges() == "":
 		stop_voice()
 		return
-	var key := _voice_key(who, text)
-	var fname := _voice_file(key)                       # nombre legible vía manifiesto
-	var path := "res://assets/voices/%s/%s" % [language(), fname]
+	var fname := _voice_key(who, text) + ".ogg"
+	var path := "res://assets/voz/%s/%s" % [language(), fname]
 	if not ResourceLoader.exists(path):
-		path = "res://assets/voices/es/%s" % fname     # respaldo: voz en español
+		path = "res://assets/voz/es/" + fname          # respaldo: voz en español
 	if not ResourceLoader.exists(path):
 		stop_voice()
 		return
@@ -368,15 +360,6 @@ func _ready() -> void:
 	_load_translations()
 	_apply_settings()
 	_load_dialogue_edits()
-
-
-## Idioma inicial según el dispositivo: es si coincide (cualquier variante),
-## en para todo lo demás. El usuario puede cambiarlo luego en Opciones.
-func _detect_language() -> String:
-	var loc := OS.get_locale().to_lower()   # p.ej. "es_es", "es_mx", "en_us", "fr_fr"
-	if loc.begins_with("es"):
-		return "es"   # español cubre todas sus variantes
-	return "en"       # cualquier otro idioma -> inglés
 
 
 # --- Estilos de texto (iconografia tipografica) ---

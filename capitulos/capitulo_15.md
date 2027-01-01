@@ -15,7 +15,7 @@ y de allí solo bajan cajas cerradas. La clave es humana: **Irene**, la primera 
 escapó con vida —descalza, de noche— y a la que nadie creyó ("está enferma, delira").
 Escondida en una buhardilla del pueblo desde hace meses, cuenta el método **desde dentro**:
 los numeraban, los dormían con **Somnia** y a los que no respondían "bien" se los llevaban
-de noche. Nora la pone a salvo bajo protección de Núñez. Por primera vez hay un **testigo
+de noche. Lucía la pone a salvo bajo protección de Núñez. Por primera vez hay un **testigo
 humano vivo y lúcido** contra el proyecto: la coartada "delira" deja de funcionar.
 
 ## 2. Tono
@@ -25,7 +25,7 @@ urbano, sino que ocurre a plena luz sobre la cumbre, protegido por la distancia 
 descrédito de sus víctimas.
 
 ## 3. Personajes
-- **Nora** (jugadora) — sube a escuchar, no a acusar; aprende que a un testigo roto la
+- **Lucía** (jugadora) — sube a escuchar, no a acusar; aprende que a un testigo roto la
   verdad no se le arranca, se le merece.
 - **Sgto. Núñez** — la briefa y la ancla; recoge a Irene abajo y le organiza el blindaje.
 - **Irene** (`testigo`) — superviviente número 31 del sanatorio; frágil, lúcida, a la que
@@ -41,7 +41,7 @@ etiqueta de "delirio" ya no pueda enterrar el caso.
 
 ## 5. Estructura (cadena de localizaciones)
 1. **Comisaría (brief15)** — Núñez describe el sanatorio y el parte antiguo de la mujer que
-   bajó gritando; Nora reconoce en ella a un testigo, no a un rumor. *(2 ramas: subir con
+   bajó gritando; Lucía reconoce en ella a un testigo, no a un rumor. *(2 ramas: subir con
    guantes / no esperar al deshielo.)* → revela la Montaña.
 2. **Pueblo de montaña (l15a)** → PISTA *"El sanatorio de montaña"* (suben sanos con maleta,
    bajan cajas; a un hospicio de terminales no llega gente que carga su equipaje) → revela
@@ -77,7 +77,7 @@ nulo. La única prueba que aguanta un juicio es Irene.
 
 ## 9. Estado de implementación
 ✅ Seis entradas encadenadas (`brief15`, `l15a`, `rh15`, `l15b`, `fin15`, `cierre15`) a
-densidad canon (§7-bis), con 4 puntos de rama y monólogos internos de Nora.
+densidad canon (§7-bis), con 4 puntos de rama y monólogos internos de Lucía.
 ✅ Cableado intacto: `bg`, `flag`, `clue`/`clues` y `revisit` preservados carácter por carácter.
 ✅ Arte 4K: `montana`, `sanatorio_montana`, `cabana_ermitano`; mapa `mapa_montana`; retrato `testigo`.
 

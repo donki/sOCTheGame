@@ -2,7 +2,7 @@
 # 1080p temporalmente, exporta el APK y REVIERTE a 4K. Así el APK pesa/consume
 # poco en móvil mientras Windows y el editor conservan el 4K nativo.
 # Uso:  pwsh tools/build_android.ps1
-param([string]$Out = "build/sOC.apk")
+param([string]$Out = "build/sOCNeonYCeniza.apk")
 $ErrorActionPreference = "Stop"
 $root  = Split-Path -Parent $PSScriptRoot
 $godot = "D:\dev\godot47\Godot_v4.7-stable_win64_console.exe"

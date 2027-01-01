@@ -11,10 +11,10 @@
 ---
 
 ## 1. Premisa
-Con la carpeta gris del sargento Núñez en la mano, la detective **Nora** ya no
+Con la carpeta gris del sargento Núñez en la mano, la detective **Lucía** ya no
 investiga una desaparición: investiga una **serie**. Tres mujeres —Elena Ruiz,
 Nadia Kovač y Marta Soler— desaparecidas en tres iglesias distintas, tres noches
-de tormenta. Alguien de arriba cierra los casos en 48 horas. Nora tira del hilo y
+de tormenta. Alguien de arriba cierra los casos en 48 horas. Lucía tira del hilo y
 descubre que las tres pasaron por la misma puerta antes de esfumarse: la
 **Fundación Amparo**, un refugio benéfico demasiado lujoso para lo que dice ser.
 
@@ -24,7 +24,7 @@ el dinero, los despachos y la placa. La caridad como tapadera; la amabilidad com
 anzuelo. Nada sobrenatural: solo poder impune.
 
 ## 3. Personajes
-- **Nora** (jugadora) — ahora fuera del paraguas oficial; sola.
+- **Lucía** (jugadora) — ahora fuera del paraguas oficial; sola.
 - **Sgto. Núñez** — su único aliado dentro; se juega la jubilación.
 - **Laura Soler** — hermana de Marta; el duelo y la primera pista personal.
 - **Sr. Vidal** — administrador de la Fundación Amparo; sonrisa de dentífrico, evasivo.
@@ -51,7 +51,7 @@ Cada localización se revela porque en la anterior se habla de ella:
 6. **Muelle viejo** (requiere las 4 pistas) → confrontación: el benefactor escapa, pero
    su chófer lleva **placa**; queda su mechero con el escudo. Marca `cap2_completo`.
 7. **Comisaría (cierre)** — Núñez identifica el vehículo: despacho del **comisario Bru**.
-   Retiran a Nora del caso desde arriba. `done_cierre2` → pasa al Capítulo 3.
+   Retiran a Lucía del caso desde arriba. `done_cierre2` → pasa al Capítulo 3.
 
 ## 6. Pistas (Libreta)
 | # | Título | Cómo se obtiene | Texto |

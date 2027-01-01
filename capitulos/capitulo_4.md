@@ -5,13 +5,13 @@
 
 ## 1. Premisa
 Meses después de encerrar a Bru, otra mujer (Sara Beltrán) se esfuma en la iglesia
-de la Merced, con el mismo método exacto. Pero Bru sigue preso. Nora descubre que
+de la Merced, con el mismo método exacto. Pero Bru sigue preso. Lucía descubre que
 el "método" no era la locura de un hombre: era el **procedimiento de un negocio**
 —el **Cónclave del Bronce**— con sello propio (una balanza con dos campanas), un
 intermediario llamado **el Corredor** y contabilidad. Bru solo era un cliente.
 
 ## 2. Personajes nuevos
-- **Vera Lang** — periodista de investigación; aliada de Nora.
+- **Vera Lang** — periodista de investigación; aliada de Lucía.
 - **El Corredor** — intermediario que "transporta" a las víctimas.
 - **El chivato** — informador de calle.
 

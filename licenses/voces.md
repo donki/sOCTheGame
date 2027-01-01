@@ -6,7 +6,7 @@ Lo escribe `python tools/gen_voces.py --reparto`; los datos están en `tools/gen
 | Personaje | es | en | fr | it | pt_BR | Tono (semitonos) | Velocidad |
 |---|---|---|---|---|---|---|---|
 | Narrador | `em_alex` | `am_michael` | `ff_siwis` | `im_nicola` | `pm_alex` | -1 | 0.95 |
-| Nora | `ef_dora` | `af_heart` | `ff_siwis` | `if_sara` | `pf_dora` | +0 | 1.00 |
+| Lucía | `ef_dora` | `af_heart` | `ff_siwis` | `if_sara` | `pf_dora` | +0 | 1.00 |
 | Rosa | `ef_dora` | `af_heart` | `ff_siwis` | `if_sara` | `pf_dora` | -1 | 1.04 |
 | Doña Carmen | `ef_dora` | `af_heart` | `ff_siwis` | `if_sara` | `pf_dora` | -2 | 0.92 |
 | Marta Soler | `ef_dora` | `af_heart` | `ff_siwis` | `if_sara` | `pf_dora` | +1 | 0.96 |

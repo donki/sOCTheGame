@@ -12,7 +12,7 @@ import hashlib, json, os, subprocess, sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, r"D:\dev\pytools\pyloudnorm")
 MODELS = os.environ.get("KOKORO_MODELS", r"D:\dev\kokoro_models")
-LINES = os.environ.get("VOICE_JSON", os.path.join(os.environ["APPDATA"], "Godot", "app_userdata", "sOC", "voice_lines.json"))
+LINES = os.environ.get("VOICE_JSON", os.path.join(os.environ["APPDATA"], "Godot", "app_userdata", "sOC Neón y Ceniza", "voice_lines.json"))
 LUFS, SR = -16.0, 24000
 KLANG = {"es": "es", "en": "en-us", "fr": "fr-fr", "it": "it", "pt_BR": "pt-br"}
 # Voz base según el tipo: f femenina, m masculina, g masculina mayor o grave.

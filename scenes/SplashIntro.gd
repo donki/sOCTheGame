@@ -1,10 +1,10 @@
 extends Node2D
-## Splash intro cinematica de "sOC the Game".
+## Splash intro cinematica de "sOC Neón y Ceniza".
 ## Usa la ilustracion pictorica noir de la iglesia (assets/backgrounds/splash.png,
 ## generada con Pollinations, mismo estilo que el resto de fondos): una noche de
 ## tormenta con la puerta iluminada como refugio.
 ## Lluvia, viento, campanas y truenos son audio sintetizado en tiempo real.
-## Cierre: resplandor calido en la puerta + campana grave + titulo "sOC the Game"
+## Cierre: resplandor calido en la puerta + campana grave + titulo "sOC Neón y Ceniza"
 ## y fundido a negro. NO se puede saltar: se reproduce entera y encadena al menu.
 
 const DESIGN := Vector2(1152, 648)
@@ -29,7 +29,7 @@ var _rain: CPUParticles2D
 var _flash: ColorRect
 var _caption: Label
 var _door_light: Sprite2D        # resplandor calido de refugio en la puerta (glow aditivo)
-var _title: Label                # titulo del cierre "sOC the Game"
+var _title: Label                # titulo del cierre "sOC Neón y Ceniza"
 var _endfade: ColorRect          # fundido final a negro
 var _deep_done := false          # campana grave de cierre lanzada
 var _end_thunder_done := false   # trueno final antes del fundido
@@ -203,7 +203,7 @@ func _build_fx() -> void:
 
 	# Titulo del cierre (aparece a ~8s)
 	_title = Label.new()
-	_title.text = "sOC"
+	_title.text = Global.game_title()
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_title.anchor_left = 0.0

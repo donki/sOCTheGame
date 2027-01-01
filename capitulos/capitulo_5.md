@@ -4,7 +4,7 @@
 > (`CHAPTERS[5]` + `_ch5_dialogue`). Se entra al cerrar el Cap. 4 (`done_cierre4`).
 
 ## 1. Premisa
-Con el libro de envíos, Nora sigue al **Corredor** hasta el corazón del negocio: una
+Con el libro de envíos, Lucía sigue al **Corredor** hasta el corazón del negocio: una
 **subasta** mensual donde el Cónclave del Bronce "vende" a las víctimas a clientes con
 apellido. Para entrar necesita el favor de la anfitriona, **Madame Ourense**, y la
 lista de clientes. La noche de la puja, revienta la subasta y el Corredor jefe, para

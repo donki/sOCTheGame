@@ -1,11 +1,11 @@
-# Build de sOC the Game — versiona como yyyy.MM.dd.<build> y exporta.
-# Uso:   pwsh tools/build.ps1              (Windows Desktop -> build/sOC.exe)
-#        pwsh tools/build.ps1 -Preset "Android" -Out "build/sOC.apk"
+# Build de sOC Neón y Ceniza — versiona como yyyy.MM.dd.<build> y exporta.
+# Uso:   pwsh tools/build.ps1              (Windows Desktop -> build/sOCNeonYCeniza.exe)
+#        pwsh tools/build.ps1 -Preset "Android" -Out "build/sOCNeonYCeniza.apk"
 # Cumple ADR-025 (rev.): la versión es yyyy.MM.dd.N; cada compilación incrementa N.
 # El número de compilación N se reinicia a 1 cuando cambia el día (la fecha ya identifica el día).
 param(
     [string]$Preset = "Windows Desktop",
-    [string]$Out = "build/sOC.exe",
+    [string]$Out = "build/sOCNeonYCeniza.exe",
     [switch]$Debug
 )
 $ErrorActionPreference = "Stop"

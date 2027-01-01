@@ -14,8 +14,8 @@
 El caso deja de subir por el papel y empieza a costar sangre. Un **directivo intermedio
 de Nyxos**, arrepentido, contacta con la periodista **Vera Lang** y promete el **protocolo
 Somnia** entero: qué hacen, a quién, y quién lo ordena. En la entrega, en el aparcamiento
-subterráneo de las oficinas, alcanza a pasarle a Nora un **memorándum** que ordena
-*depurar sujetos no viables*… y lo **ejecutan de un disparo** delante de ella. Nora rastrea
+subterráneo de las oficinas, alcanza a pasarle a Lucía un **memorándum** que ordena
+*depurar sujetos no viables*… y lo **ejecutan de un disparo** delante de ella. Lucía rastrea
 al sicario hasta la **seguridad corporativa de Nyxos**: no un mafioso, un empleado con
 nómina. Matan como quien archiva.
 
@@ -27,13 +27,13 @@ esconderse y empieza a defenderse matando. Se cierra con luto contenido y un gan
 las víctimas tienen expediente.
 
 ## 3. Personajes
-- **Nora** (jugadora) — llega a proteger a un testigo y sale habiéndolo visto morir a un
+- **Lucía** (jugadora) — llega a proteger a un testigo y sale habiéndolo visto morir a un
   brazo de distancia; culpa nueva sobre la vieja.
 - **Sgto. Núñez** — la manda rápido pero la frena: un documento no vale un cadáver.
 - **Vera Lang** (periodista) — tiende el puente con el informante; se juega el puesto y
   algo peor al decidir publicar el memo.
 - **El informante** — directivo intermedio de Nyxos, arrepentido (voz en off / narrador,
-  sin retrato propio). Muere pasando la prueba; su gesto final salva a Nora.
+  sin retrato propio). Muere pasando la prueba; su gesto final salva a Lucía.
 - **Suspecto de fondo:** la seguridad corporativa de Nyxos, brazo ejecutor de la dirección.
 
 ## 4. Objetivo del capítulo
@@ -50,7 +50,7 @@ Acudir a la cita del informante, **conseguir el protocolo/memorándum**, y tras 
 4. **Oficinas de Nyxos · aparcamiento (l12b)** → PISTA *"El memorándum interno"*
    (memo que ordena *depurar sujetos no viables*, firmado por la dirección). *Rama:* sacar
    al hombre primero vs. asegurar la prueba. El informante es **ejecutado**; la hoja
-   queda en manos de Nora → desbloquea el rastreo.
+   queda en manos de Lucía → desbloquea el rastreo.
 5. **Oficinas de Nyxos (fin12)** (requiere las pistas) → PISTA *"Matan para tapar"*: el
    sicario es **seguridad corporativa de Nyxos**. *Rama:* cargar con la culpa vs. tornar el
    luto en rabia. `cap12_completo`.
@@ -75,7 +75,7 @@ verdad. El bueno no presume: tiene pánico y un despacho dentro.
 - El cierre (**cierre12**) fija `done_cierre12` y encadena con el Cap. 13 (archivo médico).
 
 ## 9. Estado de implementación
-✅ Expandido a densidad canon: 6 entradas con prosa noir, monólogos internos de Nora
+✅ Expandido a densidad canon: 6 entradas con prosa noir, monólogos internos de Lucía
 (`side: right`) y **3 ramas de elección** (brief12, l12b, fin12).
 ✅ Campos de cableado (`bg`, `flag`, `clue`, `clues`, `revisit`) preservados carácter a
 carácter. Arte 4K: `redaccion`, `oficina`; retrato `periodista`.

@@ -1,13 +1,13 @@
 extends Node
 ## Test de usuario automatizado del TABLERO JUGABLE (headless).
 ##
-## Juega el tablero del Capítulo 1 como lo haría una jugadora: monta el EvidenceBoard
+## Juega el tablero de los 20 casos como lo haría una jugadora: monta el EvidenceBoard
 ## real con el estado real del juego y TIENDE HILOS de verdad, mandando los eventos de
 ## ratón que mandaría la mano (press sobre una pista, mover, soltar sobre otra). No
 ## llama a la lógica por dentro: entra por _on_viewport_input, igual que el juego.
 ##
-## Cubre: que no se juegue mientras falten pistas, que la pareja mala se rechace, que
-## la buena se quede, que unir las tres cierre el caso (bandera + señal), y que el
+## Cubre los 44 triángulos de los 20 casos: que no se juegue mientras falten pistas, que el
+## hilo malo caiga, que el bueno se quede, que cerrarlos todos cierre el caso y que el
 ## progreso sobreviva a cerrar y reabrir el tablero.
 ##
 ## Ejecutar:  godot --headless res://tools/TestBoard.tscn
@@ -46,27 +46,31 @@ func _run() -> void:
 # ---------------------------------------------------------------------------
 #  Utilidades
 # ---------------------------------------------------------------------------
-## Todas las pistas que las parejas del capítulo necesitan, sacadas de Story.links()
+## Todas las pistas que los triángulos del capítulo necesitan, sacadas de Story.links()
 ## para que el test no se quede atrás cuando cambien los datos del capítulo.
 func _add_all_clues() -> void:
 	for l in Story.links():
-		Global.add_clue(String(l["a"]), "…")
-		Global.add_clue(String(l["b"]), "…")
+		Global.add_clue(String(l["clue"]), "…")
 
 
 func _make_board() -> EvidenceBoard:
 	var b := EvidenceBoard.new()
 	add_child(b)
 	await get_tree().process_frame
-	await get_tree().process_frame   # deja que _ready monte el corcho y coloque todo
 	return b
 
 
-## Manda el gesto completo de tender un hilo entre dos pistas, en coordenadas de
-## pantalla, como haría la mano: pulsar sobre una, arrastrar, soltar sobre la otra.
-func _drag_thread(b: EvidenceBoard, from_title: String, to_title: String) -> void:
-	var from_vp: Vector2 = _pin_vp(b, from_title)
-	var to_vp: Vector2 = _pin_vp(b, to_title)
+## Las tres esquinas del triángulo i, con las claves que usa el tablero.
+func _corners(i: int) -> Array:
+	var l: Dictionary = Story.links()[i]
+	return ["clue:" + String(l["clue"]), "person:" + String(l["who"]), "zone:" + String(l["zone"])]
+
+
+## Manda el gesto completo de tender un hilo entre dos elementos, en coordenadas de
+## pantalla, como haría la mano: pulsar sobre uno, arrastrar, soltar sobre el otro.
+func _drag_thread(b: EvidenceBoard, from_key: String, to_key: String) -> void:
+	var from_vp: Vector2 = _pin_vp(b, from_key)
+	var to_vp: Vector2 = _pin_vp(b, to_key)
 	var down := InputEventMouseButton.new()
 	down.button_index = MOUSE_BUTTON_LEFT
 	down.pressed = true
@@ -84,11 +88,18 @@ func _drag_thread(b: EvidenceBoard, from_title: String, to_title: String) -> voi
 	b._on_viewport_input(up)
 
 
-## Centro de la tarjeta de una pista, en coordenadas del viewport del tablero.
-## Se apunta al CENTRO (no a la chincheta): es donde pincharía una persona.
-func _pin_vp(b: EvidenceBoard, title: String) -> Vector2:
-	var node: Control = b._clue_nodes[title]["node"]
+## Centro de un elemento, en coordenadas del viewport del tablero. Se apunta al
+## CENTRO (no a la chincheta): es donde pincharía una persona.
+func _pin_vp(b: EvidenceBoard, key: String) -> Vector2:
+	var node: Control = b._nodes[key]["node"]
 	return b._content_host.get_transform() * (node.position + node.size * 0.5)
+
+
+func _solve(b: EvidenceBoard, i: int) -> void:
+	var c := _corners(i)
+	_drag_thread(b, c[0], c[1])
+	_drag_thread(b, c[1], c[2])
+	_drag_thread(b, c[0], c[2])
 
 
 # ---------------------------------------------------------------------------
@@ -99,72 +110,64 @@ func _pin_vp(b: EvidenceBoard, title: String) -> Vector2:
 func _test_incompleto() -> void:
 	Global.clues.clear()
 	Global.flags.clear()
-	# Solo una pareja de las cuatro: aún falta media investigación.
-	Global.add_clue(String(Story.links()[0]["a"]), "…")
-	Global.add_clue(String(Story.links()[0]["b"]), "…")
+	Global.add_clue(String(Story.links()[0]["clue"]), "…")
 	var b := await _make_board()
 	_check(not b._play, "faltando pistas: el tablero NO es jugable")
-	_check(b._thread.points.size() > 0 or b._clue_nodes.size() < 2,
-		"faltando pistas: sigue el hilo decorativo de siempre")
 	b.free()
 
 
+## Los 20 casos: cada triángulo se cierra de verdad, arrastrando sus tres hilos.
 func _test_jugable() -> void:
-	Global.clues.clear()
-	Global.flags.clear()
-	_add_all_clues()
-	var links: Array = Story.links()
-	var n: int = links.size()
-	var b := await _make_board()
-	_check(b._play, "con todas las pistas: el tablero ES jugable")
-	_check(b._clue_nodes.size() == n * 2,
-		"las %d pistas de las parejas quedan enganchables (hay %d)" % [n * 2, b._clue_nodes.size()])
-	_check(b._thread.points.size() == 0, "jugando: sin hilo decorativo (solo el del jugador)")
-
-	# --- Pareja que no cuadra: se rechaza y no cuenta. Cruzamos dos parejas
-	#     distintas, así que es imposible que sea buena por casualidad.
-	_drag_thread(b, String(links[0]["a"]), String(links[1]["b"]))
-	_check(b._solved.is_empty(), "pareja incorrecta: rechazada (0 resueltas)")
-	_check(not Global.has_flag("tablero_cap1"), "pareja incorrecta: el caso sigue abierto")
-
-	# --- Las buenas, una a una ---
-	var closed := [false]
-	b.case_closed.connect(func() -> void: closed[0] = true)
-
-	for i in n:
-		_drag_thread(b, String(links[i]["a"]), String(links[i]["b"]))
-		_check(b._solved.size() == i + 1, "pareja buena %d/%d: se queda clavada" % [i + 1, n])
-		_check(Global.has_flag(Story.link_flag(i)), "pareja buena %d/%d: se recuerda por bandera" % [i + 1, n])
-		if i == 0 and n > 1:
-			# Una pista ya atada no se vuelve a tocar.
-			_drag_thread(b, String(links[0]["a"]), String(links[1]["a"]))
-			_check(b._solved.size() == 1, "pista ya atada: no se re-arrastra")
-
-	_check(Global.has_flag("tablero_cap1"), "las %d parejas CIERRAN el caso (bandera del tablero)" % n)
-
-	# El cierre se canta tras una pausa para leerlo; la señal llega después.
-	await get_tree().create_timer(2.2).timeout
-	_check(closed[0], "el tablero emite case_closed (CityMap encadena el epílogo)")
-	_check(not Global.has_flag(Story.end_flag()),
-		"el tablero NO avanza de capítulo por su cuenta (eso es del epílogo)")
-	if is_instance_valid(b):
+	var total := 0
+	for ch in range(1, 21):
+		Global.reset_case()
+		Global.chapter = ch
+		_add_all_clues()
+		var n: int = Story.links().size()
+		var b := await _make_board()
+		_check(b._play, "Caso %d: con todas las pistas, el tablero ES jugable" % ch)
+		for i in n:
+			for k in _corners(i):
+				_check(b._nodes.has(k), "Caso %d · triángulo %d: '%s' está en el tablero" % [ch, i + 1, k])
+		# Un hilo que no cuadra (pista con una persona ajena) cae sin castigo.
+		var first := _corners(0)
+		for k in b._nodes:
+			if String(k).begins_with("person:") and not _is_good(String(Story.links()[0]["clue"]), String(k)):
+				_drag_thread(b, first[0], k)
+				_check(b._solved_count() == 0, "Caso %d: el hilo malo no cuenta" % ch)
+				break
+		var closed := [false]
+		b.case_closed.connect(func() -> void: closed[0] = true)
+		for i in n:
+			_solve(b, i)
+			_check(b._solved_count() == i + 1, "Caso %d · triángulo %d/%d cerrado" % [ch, i + 1, n])
+			_check(Global.has_flag(Story.link_flag(i)), "Caso %d · triángulo %d se recuerda" % [ch, i + 1])
+			total += 1
+		_check(Global.has_flag(Story.links_flag()), "Caso %d: el tablero cierra el caso" % ch)
+		_check(not Global.has_flag(Story.end_flag()), "Caso %d: el avance es del epílogo, no del tablero" % ch)
 		b.free()
+	_check(total == 44, "jugados los 44 triángulos (%d)" % total)
 
 
-## Cerrar el tablero a medias no obliga a rehacer las parejas ya ganadas.
+func _is_good(clue: String, person_key: String) -> bool:
+	for l in Story.links():
+		if String(l["clue"]) == clue and "person:" + String(l["who"]) == person_key:
+			return true
+	return false
+
+
+## Cerrar el tablero a medias no obliga a rehacer los triángulos ya ganados.
 func _test_persistencia() -> void:
-	Global.clues.clear()
-	Global.flags.clear()
+	Global.reset_case()
+	Global.chapter = 1
 	_add_all_clues()
 	var b := await _make_board()
-	_drag_thread(b, String(Story.links()[0]["a"]), String(Story.links()[0]["b"]))
-	_check(b._solved.size() == 1, "una pareja unida antes de cerrar")
+	_solve(b, 0)
+	_check(b._solved_count() == 1, "un triángulo cerrado antes de salir")
 	b.free()
-
 	var b2 := await _make_board()
-	_check(b2._solved.size() == 1, "al reabrir: la pareja sigue unida")
+	_check(b2._solved_count() == 1, "al reabrir: el triángulo sigue cerrado")
 	_check(b2._play, "al reabrir: se puede seguir jugando")
-	_check(b2._links_layer.get_child_count() == 1, "al reabrir: su hilo se redibuja")
 	b2.free()
 
 

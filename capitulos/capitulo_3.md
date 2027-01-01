@@ -14,7 +14,7 @@
 El hilo ya no se hunde en el barrio: sube. El escudo del mechero —**tres campanas y
 una corona**— es el blasón de los **Bru**, y el último de la estirpe es el **comisario
 Bru**, el hombre que cerraba los casos. Sin placa que la respalde y con una tormenta
-subiendo por el río, **Nora** entra sola en la mansión del mecenas para encontrar a la
+subiendo por el río, **Lucía** entra sola en la mansión del mecenas para encontrar a la
 cuarta mujer viva y parar la "función final".
 
 ## 2. Tono
@@ -23,7 +23,7 @@ El villano no es un monstruo de callejón: es un hombre refinado que se cree por
 de la ley porque la escribe. La lluvia, por una vez, termina limpiando.
 
 ## 3. Personajes
-- **Nora** (jugadora) — a la caza, sin red.
+- **Lucía** (jugadora) — a la caza, sin red.
 - **Sgto. Núñez** — la cubre desde fuera; ha quemado su carrera en esto.
 - **Elena Ruiz y Nadia Kovač** — las cautivas vivas; testigos.
 - **Padre Ismael** — párroco de San José; **chantajeado**, entregaba a las mujeres.

@@ -13,7 +13,7 @@ qué nombres hay) y yo los muevo a `assets/`, los recorto e integro en el juego.
 ## 1) Personajes  (prioridad ALTA — dan vida al barrio)
 | Personaje | Prompt (archivo) | Guardar como |
 |---|---|---|
-| Detective Nora Vega | `npc_capitulo1/00_detective.md` | `nora.png` |
+| Detective Lucía Vega | `npc_capitulo1/00_detective.md` | `detective.png` |
 | Don Emilio | `npc_capitulo1/01_don_emilio.md` | `emilio.png` |
 | Rosa | `npc_capitulo1/02_rosa.md` | `rosa.png` |
 | Tomás | `npc_capitulo1/03_tomas.md` | `tomas.png` |
@@ -58,5 +58,5 @@ Archivo: `escenario_capitulo1/06_objetos.md`
    intro con iglesia nueva. Dime "listo" y lo integro TODO de golpe.
 2. Luego edificios, luego coches/props/objetos (a tu ritmo).
 
-> Los que ya generaste (Nora, Emilio, Rosa, Tomás, Carmen, Núñez) solo hay que
+> Los que ya generaste (Lucía, Emilio, Rosa, Tomás, Carmen, Núñez) solo hay que
 > **descargarlos** a `Downloads` con esos nombres y avisarme.

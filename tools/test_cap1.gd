@@ -168,7 +168,8 @@ func _validate_links() -> void:
 			_check(not usadas.has(clue), "Cap %d · pista '%s' no se reutiliza en otro triángulo" % [ch, clue])
 			usadas[clue] = true
 			_check(who != "", "Cap %d · el triángulo de '%s' implica a una persona" % [ch, clue])
-			_check(zone != "", "Cap %d · el triángulo de '%s' apunta a una zona" % [ch, clue])
+			_check(Story.CHARS.has(who), "Cap %d · '%s': la persona '%s' existe" % [ch, clue, who])
+			_check(zonas.has(zone), "Cap %d · '%s': la zona '%s' está en el mapa" % [ch, clue, zone])
 			_check(String(l.get("text", "")) != "", "Cap %d · el triángulo de '%s' canta su deducción" % [ch, clue])
 		# El cierre del capítulo debe exigir el tablero, o la mecánica sería opcional.
 		var epi := Story.epilogue_id()

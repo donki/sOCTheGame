@@ -9,9 +9,9 @@
 ---
 
 ## 1. Premisa
-Cuando no pueden matar a Nora sin hacer ruido, la **compran**. En el reservado del bar de
+Cuando no pueden matar a Lucía sin hacer ruido, la **compran**. En el reservado del bar de
 Clara, un abogado de Nyxos le desliza una carpeta: una **jefatura nacional** a cambio de
-"reorientar" la investigación hacia culpables manejables. Nora lo **graba todo** y lo
+"reorientar" la investigación hacia culpables manejables. Lucía lo **graba todo** y lo
 rechaza. Ante la negativa, Nyxos amenaza a **Diego** ("la salud es frágil"). Es la gota que
 colma a **Marco** —excompañero, ahora en la seguridad de Nyxos—: asqueado, elige bando y le
 entrega su tarjeta de acceso y los turnos de la sede central. La integridad no se vende; y
@@ -24,11 +24,11 @@ puño dentro del guante. Frente a esa maquinaria, la decencia sobrevive donde me
 espera: en un guardia de seguridad harto de sí mismo. Lluvia que, al final, afloja.
 
 ## 3. Personajes
-- **Nora** (jugadora) — la compran y no se deja; fría por fuera, con Diego como única grieta.
+- **Lucía** (jugadora) — la compran y no se deja; fría por fuera, con Diego como única grieta.
 - **Sgto. Núñez** — le da el micro y el aviso; la cubre desde fuera, prudente.
 - **Sospechoso (abogado de Nyxos)** — emisario de guante blanco; sonríe, ofrece y, al fallar,
   amenaza. Lee un guion ajeno: no decide, transmite.
-- **Marco** — excompañero, ahora en seguridad de Nyxos; **elige bando**. Le da a Nora acceso
+- **Marco** — excompañero, ahora en seguridad de Nyxos; **elige bando**. Le da a Lucía acceso
   a la sede central "por los viejos tiempos". La vieja lealtad que despierta.
 - **Diego** (mencionado) — el talón de Aquiles; la palanca del chantaje.
 
@@ -41,10 +41,10 @@ y con acceso, listos para subir al consejo.
 1. **Comisaría (brief17)** — Núñez entrega el micro y avisa: la recibe una cara conocida →
    revela el Bar de Clara.
 2. **Bar de Clara (l17a)** → PISTA *"La oferta"* (jefatura nacional a cambio de reorientar el
-   caso; Nora lo graba con el micro) → revela el Despacho.
+   caso; Lucía lo graba con el micro) → revela el Despacho.
 3. **Despacho del abogado / red herring (rh17)** → cinco emisarios de guante blanco, cinco
    máscaras; ninguno decide. La puerta la abre Marco.
-4. **Oficina · pasillo (l17b)** → PISTA *"El chantaje a Nora"* (amenaza a Diego; Marco,
+4. **Oficina · pasillo (l17b)** → PISTA *"El chantaje a Lucía"* (amenaza a Diego; Marco,
    asqueado, entrega tarjeta y turnos de la sede) → desbloquea el cierre de escena.
 5. **Oficina (fin17)** → grabación de la oferta + de la amenaza + acceso de Marco: una llave
    de su propia casa. `cap17_completo`.
@@ -53,8 +53,8 @@ y con acceso, listos para subir al consejo.
 ## 6. Pistas (Libreta)
 | # | Título | Cómo se obtiene | Texto |
 |---|--------|-----------------|-------|
-| 1 | La oferta | Bar de Clara | "Nyxos ofrece a Nora dinero y un ascenso a cambio de 'reorientar' la investigación." |
-| 2 | El chantaje a Nora | Oficina (Marco) | "Ante tu negativa, Nyxos amenaza a Diego; Marco, asqueado, decide ayudarte desde dentro." |
+| 1 | La oferta | Bar de Clara | "Nyxos ofrece a Lucía dinero y un ascenso a cambio de 'reorientar' la investigación." |
+| 2 | El chantaje a Lucía | Oficina (Marco) | "Ante tu negativa, Nyxos amenaza a Diego; Marco, asqueado, decide ayudarte desde dentro." |
 | — | No se venden todos | Oficina (fin) | "La grabación de la oferta y el chantaje, más el acceso de Marco, abren la puerta a la sede central." |
 
 ## 7. Pistas falsas (5)

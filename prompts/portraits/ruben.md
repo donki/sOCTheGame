@@ -1,6 +1,6 @@
-# Retrato — Inspector Rubén (mentor de Nora)  →  `assets/portraits/ruben.png`
+# Retrato — Inspector Rubén (mentor de Lucía)  →  `assets/portraits/ruben.png`
 
-**Rol:** viejo inspector jubilado, mentor de Nora. Cansado, sabio, íntegro.
+**Rol:** viejo inspector jubilado, mentor de Lucía. Cansado, sabio, íntegro.
 
 ### Prompt
 ```

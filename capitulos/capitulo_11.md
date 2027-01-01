@@ -12,11 +12,11 @@
 
 ## 1. Premisa
 Tras filmar el sótano de las peceras, el hilo deja de bajar y empieza a subir.
-La detective **Nora** ya no persigue a quien fabrica el Somnia, sino a quien lo
+La detective **Lucía** ya no persigue a quien fabrica el Somnia, sino a quien lo
 **protege desde los despachos**. Nyxos no compra a tiros: monta una **Fundación
 Nyxos** que paga campañas, palcos y viajes de los mismos cargos que firman sus
 licencias de ensayo. En el barrio alto, la empresa no secuestra a nadie: invita a
-cenar. Con la ayuda de su viejo mentor jubilado, el inspector **Rubén**, Nora llega
+cenar. Con la ayuda de su viejo mentor jubilado, el inspector **Rubén**, Lucía llega
 al hombre que abrió la puerta: el concejal de Urbanismo **Vela**, que aprobó la
 planta de Nyxos en tiempo récord. Vela confiesa a medias y, cobarde, señala más
 arriba: al **consejo**.
@@ -29,10 +29,10 @@ una persona sino una **estructura** de firmas repartidas en trozos tan pequeños
 ninguno cabe en una condena. Nada de sangre a la vista; todo tinta.
 
 ## 3. Personajes
-- **Nora** (jugadora) — subiendo escaleras, con la placa cada vez menos visible.
+- **Lucía** (jugadora) — subiendo escaleras, con la placa cada vez menos visible.
 - **Sgto. Núñez** — su ancla; le enseña que arriba el barro ensucia distinto.
 - **Insp. Rubén** — viejo mentor jubilado "por preguntar"; castizo, cansado, lúcido.
-  Conoce a cada figura del barrio alto por su nombre y su precio. Le da a Nora el
+  Conoce a cada figura del barrio alto por su nombre y su precio. Le da a Lucía el
   nombre clave y una advertencia: Vela es un cobarde y los cobardes señalan hacia arriba.
 - **Concejal Vela** (clave `sospechoso`) — Urbanismo; firmó la planta en cuatro semanas
   y a la semana cobró la campaña. Escurridizo, cobarde; confiesa a medias y apunta al consejo.

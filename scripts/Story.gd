@@ -1,6 +1,6 @@
 extends RefCounted
 class_name Story
-## Contenido narrativo de "sOC the Game" (formato novela visual + mapa).
+## Contenido narrativo de "sOC Neón y Ceniza" (formato novela visual + mapa).
 ##
 ## Aqui vive TODO el guion jugable: el reparto (retratos), los fondos de las
 ## escenas, las localizaciones del mapa y los dialogos de cada una. Editar este
@@ -25,7 +25,7 @@ class_name Story
 #  REPARTO (retratos de novela visual)
 # ---------------------------------------------------------------------------
 const CHARS := {
-	"detective":   {"name": "Nora",           "color": Color(0.45, 0.78, 0.80), "portrait": "res://assets/portraits/detective.png"},
+	"detective":   {"name": "Lucía",           "color": Color(0.45, 0.78, 0.80), "portrait": "res://assets/portraits/detective.png"},
 	"emilio":      {"name": "Don Emilio",     "color": Color(0.80, 0.58, 0.35), "portrait": "res://assets/portraits/emilio.png"},
 	"rosa":        {"name": "Rosa",           "color": Color(0.45, 0.75, 0.45), "portrait": "res://assets/portraits/rosa.png"},
 	"tomas":       {"name": "Tomás",          "color": Color(0.90, 0.60, 0.30), "portrait": "res://assets/portraits/tomas.png"},
@@ -46,7 +46,7 @@ const CHARS := {
 	"voluntario":  {"name": "Voluntario",     "color": Color(0.65, 0.70, 0.60), "portrait": "res://assets/portraits/voluntario.png"},
 	"contable":    {"name": "El contable",    "color": Color(0.60, 0.64, 0.70), "portrait": "res://assets/portraits/contable.png"},
 	"anonimo":     {"name": "¿?",             "color": Color(0.55, 0.57, 0.62), "portrait": "res://assets/portraits/anonimo.png"},
-	# --- Reparto personal de Nora (Temporada 3, caps. 7-20) ---
+	# --- Reparto personal de Lucía (Temporada 3, caps. 7-20) ---
 	"diego":       {"name": "Diego Vega",     "color": Color(0.55, 0.72, 0.88), "portrait": "res://assets/portraits/diego.png"},
 	"sonia":       {"name": "Sonia",          "color": Color(0.50, 0.82, 0.70), "portrait": "res://assets/portraits/sonia.png"},
 	"clara":       {"name": "Clara",          "color": Color(0.88, 0.62, 0.72), "portrait": "res://assets/portraits/clara.png"},
@@ -238,7 +238,7 @@ const CH6_STREET := ["El nombre de arriba", "Los pagos", "La coartada rota"]
 # ===== TEMPORADA 3 (Caps. 7-20) · un solo caso que escala hasta Nyxos Pharma =====
 # Plantilla por capítulo: briefN -> lNa (pista1) -> lNb (pista2) -> [rhN red herring]
 #   -> finN (clímax, gated por las 2 pistas) -> cierreN (end_flag al siguiente).
-# Escenarios variados por la ciudad y más allá; reparto personal de Nora intercalado.
+# Escenarios variados por la ciudad y más allá; reparto personal de Lucía intercalado.
 const CH7_LOCATIONS := [
 	{"id": "brief7","name": "Comisaría",         "sub": "Una autopsia rara",      "pos": Vector2(0.84, 0.44), "req": "always"},
 	{"id": "l7a",   "name": "Morgue municipal",  "sub": "Sonia, la forense",      "pos": Vector2(0.30, 0.40), "req": "done_brief7"},
@@ -344,10 +344,10 @@ const CH17_LOCATIONS := [
 	{"id": "l17a",  "name": "El bar de Clara",   "sub": "Una copa y una oferta",  "pos": Vector2(0.26, 0.36), "req": "done_brief17"},
 	{"id": "rh17",  "name": "Un abogado",        "sub": "Ofrece un pacto",        "pos": Vector2(0.62, 0.66), "req": "done_brief17", "red_herring": true},
 	{"id": "l17b",  "name": "Marco, otra vez",   "sub": "Entre dos lealtades",    "pos": Vector2(0.24, 0.60), "req": "done_l17a"},
-	{"id": "fin17", "name": "Oficinas de Nyxos", "sub": "El chantaje a Nora",     "pos": Vector2(0.50, 0.30), "req": "clues4"},
+	{"id": "fin17", "name": "Oficinas de Nyxos", "sub": "El chantaje a Lucía",     "pos": Vector2(0.50, 0.30), "req": "clues4"},
 	{"id": "cierre17","name": "Comisaría",       "sub": "No se venden todos",     "pos": Vector2(0.86, 0.24), "req": "tablero_cap17"},
 ]
-const CH17_STREET := ["La oferta", "El chantaje a Nora"]
+const CH17_STREET := ["La oferta", "El chantaje a Lucía"]
 
 const CH18_LOCATIONS := [
 	{"id": "brief18","name": "Comisaría",        "sub": "Sube al consejo",        "pos": Vector2(0.84, 0.44), "req": "always"},
@@ -389,135 +389,135 @@ const CH20_STREET := ["La cúpula entera", "La prueba definitiva"]
 ## donde apunta (id de CHx_LOCATIONS). El jugador cierra el TRIÁNGULO tendiendo los
 ## tres hilos (pista-persona, persona-zona, pista-zona) y `text` es la deducción que
 ## se canta al resolverla.
-## OJO: las asignaciones who/zone se generaron automáticamente y están pendientes de
-## repaso narrativo (algunas son aproximadas; p.ej. CH14 usa al propio detective).
+## Regla: cada triángulo se explica en una frase (`text`) que nombra o señala a la persona
+## y el lugar. Repasados a mano el 2027-01-01; no se generan automáticamente.
 const CH1_LINKS := [
 	{"clue": "El campanario", "who": "encapuchado", "zone": "iglesia",
-	 "text": "Por la puerta no salió nadie y el campanario estaba abierto: la sacaron por arriba."},
+	 "text": "Por la puerta no salió nadie y el campanario estaba abierto: el encapuchado la sacó por arriba."},
 	{"clue": "El pañuelo", "who": "marta", "zone": "iglesia",
-	 "text": "El grito fue junto al altar; su pañuelo, al pie de la escalera. Ese es el camino que hizo."},
+	 "text": "El grito fue junto al altar; su pañuelo, al pie de la escalera. Ese es el camino que hizo Marta."},
 	{"clue": "La cita sin nombre", "who": "encapuchado", "zone": "casa_marta",
-	 "text": "La cita de las 23:00 no llevaba nombre porque era él: con quien discutió la víspera."},
-	{"clue": "La taza a medias", "who": "rosa", "zone": "plaza",
-	 "text": "Dejó el café sin terminar y alguien cruzó la plaza con prisa esa noche: era ella."},
+	 "text": "La cita de las 23:00 no llevaba nombre en su agenda porque era con él: el hombre con quien discutió la víspera."},
+	{"clue": "La taza a medias", "who": "marta", "zone": "casa_marta",
+	 "text": "Dejó el té a medias y la cama sin hacer: Marta salió de casa con prisa y pensando en volver."},
 ]
 const CH2_LINKS := [
-	{"clue": "El voluntariado", "who": "comisario", "zone": "refugio",
-	 "text": "Las tres pasaron por la Fundación, y allí un 'benefactor' se fijó en Marta: Amparo es el cazadero."},
-	{"clue": "El registro tachado", "who": "comisario", "zone": "refugio",
-	 "text": "El mecenas elige entre las acogidas y sus nombres desaparecen del libro: de esos 'retiros' no vuelve nadie."},
-	{"clue": "La agenda de misas", "who": "comisario", "zone": "brief",
-	 "text": "Un memo policial guardado con los horarios de misa y un chófer con placa: hay un policía dentro."},
+	{"clue": "El voluntariado", "who": "encapuchado", "zone": "refugio",
+	 "text": "Las tres pasaron por la Fundación, y allí el 'benefactor' del anillo se fijó en Marta: Amparo es el cazadero."},
+	{"clue": "El registro tachado", "who": "vidal", "zone": "refugio",
+	 "text": "Vidal lleva el libro de acogidas y de ahí desaparecen los nombres: sabe perfectamente a quién borra."},
+	{"clue": "La agenda de misas", "who": "encapuchado", "zone": "capilla",
+	 "text": "En su capilla privada guarda los horarios de misa y una orden policial: él elige la noche y una placa le despeja la calle."},
 ]
 const CH3_LINKS := [
 	{"clue": "El cuadro torcido", "who": "comisario", "zone": "mansion",
-	 "text": "Tres campanas con su placa y un hueco sin polvo en la pared: a la colección le falta una pieza."},
-	{"clue": "Aranazos en la reja", "who": "marta", "zone": "sotano",
-	 "text": "Arañazos por dentro de los barrotes y dos mujeres vivas ahí abajo: el sótano es la jaula."},
-	{"clue": "El chantaje", "who": "padre", "zone": "torre",
-	 "text": "El párroco entregaba porque lo tenían cogido, y el que coleccionaba esperaba en la torre."},
+	 "text": "Tres campanas con su placa y un hueco sin polvo en la pared: a la colección de Bru le falta una pieza."},
+	{"clue": "Arañazos en la reja", "who": "comisario", "zone": "sotano",
+	 "text": "Arañazos por dentro de los barrotes y dos mujeres vivas ahí abajo: el sótano es la jaula de Bru."},
+	{"clue": "El chantaje", "who": "padre", "zone": "padre",
+	 "text": "Bru tenía sus cartas y el párroco le abría la puerta: en San José, el miedo entregaba a las mujeres."},
 ]
 const CH4_LINKS := [
 	{"clue": "El lacre en el suelo", "who": "corredor", "zone": "escena4",
-	 "text": "El método es de Bru, pero el lacre es de otro: alguien heredó el oficio y lo firma."},
+	 "text": "El método es de Bru, pero el lacre es de otro: el Corredor heredó el oficio y lo firma."},
 	{"clue": "El libro de envíos", "who": "corredor", "zone": "almacen",
-	 "text": "Un sello de gremio y un registro de envíos con fechas: esto no es un imitador, es una empresa."},
+	 "text": "Jaulas, fechas y destinos apuntados en el almacén: el Corredor no es un imitador, lleva una empresa."},
 ]
 const CH5_LINKS := [
-	{"clue": "La lista de clientes", "who": "madame", "zone": "trastienda",
-	 "text": "Una lista cifrada y un cuaderno de apodos: los que pujan tienen nombre."},
-	{"clue": "El sello de la casa", "who": "corredor", "zone": "redada",
-	 "text": "Sin sello no se entra, y quien reparte los sellos es quien manda la puja."},
+	{"clue": "La lista de clientes", "who": "corredor", "zone": "trastienda",
+	 "text": "El Corredor jefe sale con nombre en la lista que escondía la trastienda: ya sabemos a quién esposar en la puja."},
+	{"clue": "El sello de la casa", "who": "madame", "zone": "salon",
+	 "text": "Sin sello no se entra en la subasta, y quien los reparte desde su salón es Madame Ourense."},
 ]
 const CH6_LINKS := [
 	{"clue": "La escalera a la azotea", "who": "magnate", "zone": "azotea",
-	 "text": "Dice estar en sus galas, pero el polvo de la escalera privada está pisado justo esas noches."},
-	{"clue": "Los pagos", "who": "magnate", "zone": "contable",
-	 "text": "El que dirige el Cónclave y la cuenta que paga al Corredor son el mismo hombre."},
+	 "text": "Dice estar en sus galas, pero la escalera privada está pisada justo esas noches: Vaultier subía a la azotea."},
+	{"clue": "Los pagos", "who": "contable", "zone": "contable",
+	 "text": "El contable movía la cuenta fantasma, y de ahí cobraba el Corredor: el dinero sí lleva la firma de Vaultier."},
 ]
 const CH7_LINKS := [
 	{"clue": "El informe corregido", "who": "sonia", "zone": "l7a",
-	 "text": "El fármaco salió en la sangre y alguien reescribió la autopsia: no querían que constara."},
+	 "text": "Sonia encontró el Somnia en la sangre y otra mano reescribió su autopsia: en la morgue sobraba esa línea."},
 	{"clue": "El médico que receta", "who": "kessler", "zone": "fin7",
-	 "text": "El que firmaba las recetas cobraba por elegir a quién: Kessler no trataba, seleccionaba."},
+	 "text": "Las recetas llevan su firma y su clínica no lleva letrero: Kessler no trataba, seleccionaba."},
 ]
 const CH8_LINKS := [
-	{"clue": "Los blisters vacios", "who": "diego", "zone": "l8a",
-	 "text": "Le dieron el Somnia 'gratis' y esconde más blísters de los que un tratamiento explica: no lo tratan, lo dosifican."},
-	{"clue": "La clínica fantasma", "who": "voluntario", "zone": "l8b",
-	 "text": "Una clínica que no consta en ningún registro y decenas de voluntarios que sí: el ensayo se hizo donde nadie mira."},
+	{"clue": "Los blísters vacíos", "who": "diego", "zone": "l8a",
+	 "text": "En su piso esconde más blísters de los que un tratamiento explica: a Diego no lo curan, lo dosifican."},
+	{"clue": "La clínica fantasma", "who": "diego", "zone": "l8b",
+	 "text": "La dirección que le dieron a Diego lleva a una clínica que no consta en ningún registro: ahí lo reclutaron."},
 ]
 const CH9_LINKS := [
-	{"clue": "El expediente sellado", "who": "clara", "zone": "fin9",
-	 "text": "Un notario que no existe y una firma que no es la del paciente: el consentimiento es papel mojado."},
-	{"clue": "N.P. = Nyxos Pharma", "who": "adler", "zone": "l9b",
-	 "text": "Si el ensayo ilegal se rastrea hasta el promotor, esas siglas ya tienen dueño."},
+	{"clue": "El expediente sellado", "who": "clara", "zone": "l9a",
+	 "text": "Clara compara las firmas en su bufete: la del paciente está falsificada y el consentimiento es papel mojado."},
+	{"clue": "N.P. = Nyxos Pharma", "who": "clara", "zone": "fin9",
+	 "text": "Clara pidió buscar a quien paga, y en las cajas de la clínica clausurada está escrito entero: Nyxos Pharma."},
 ]
 const CH10_LINKS := [
-	{"clue": "El albaran interno", "who": "adler", "zone": "l10a",
-	 "text": "Fabrican en serie y el albarán lo firma: para Nyxos esto es un producto con logo."},
+	{"clue": "El albarán interno", "who": "marco", "zone": "l10a",
+	 "text": "El albarán del laboratorio lleva iniciales de personas, y Marco vigilaba sabiendo que aquello no eran cajas."},
 	{"clue": "Cobayas con número", "who": "marco", "zone": "fin10",
-	 "text": "Los lotes llevan números de persona y abajo hay celdas: el lote son las personas."},
+	 "text": "Los números que Marco tenía en la pantalla respiran en la planta baja: el lote son las personas."},
 ]
 const CH11_LINKS := [
-	{"clue": "Los sobornos", "who": "ruben", "zone": "l11a",
-	 "text": "La fundación paga las campañas y el permiso salió en tiempo récord: el trámite estaba comprado."},
-	{"clue": "El coche sin matricula", "who": "sospechoso", "zone": "fin11",
-	 "text": "Agradecen con dinero y con silencio; el coche sin matrícula y con el capó tibio es cómo se entrega."},
+	{"clue": "Los sobornos", "who": "sospechoso", "zone": "fin11",
+	 "text": "La Fundación le pagó la campaña la misma semana en que firmó la planta: el concejal Vela estaba comprado."},
+	{"clue": "El concejal comprado", "who": "ruben", "zone": "l11b",
+	 "text": "Rubén guardó ese nombre en un cajón durante años y hoy lo suelta en su café: el que firmó fue Urbanismo."},
 ]
 const CH12_LINKS := [
 	{"clue": "El post-it garabateado", "who": "periodista", "zone": "l12a",
-	 "text": "Una hora y un muelle escritos a mano bajo el monitor: ahí era la cita a ciegas."},
-	{"clue": "El memorándum interno", "who": "chivato", "zone": "l12b",
-	 "text": "'Depurar sujetos no viables' lo firma la dirección, y el informante aparece muerto: la orden se cumple."},
+	 "text": "Una hora y un muelle a mano bajo el monitor de Vera: en la redacción se preparaba la cita a ciegas."},
+	{"clue": "El memorándum interno", "who": "anonimo", "zone": "l12b",
+	 "text": "El informante sin nombre sacó la hoja de las oficinas de Nyxos: 'depurar sujetos no viables', y lo depuraron a él."},
 ]
 const CH13_LINKS := [
 	{"clue": "La ficha sin nombre", "who": "sonia", "zone": "l13a",
-	 "text": "Los desaparecidos son sujetos de un estudio y sus fichas no llevan nombre: los borran antes de usarlos."},
+	 "text": "Sonia abre el archivo médico y la ficha tiene número, pero no nombre: los borran antes de usarlos."},
 	{"clue": "Diego en la lista", "who": "diego", "zone": "l13b",
-	 "text": "Reclutar a tu hermano no es casualidad: lleva el sello del consejo. Es presión, y viene de arriba."},
+	 "text": "Reclutar otra vez a Diego en el hospital no es casualidad: lo usan para llegar a su hermana."},
 ]
 const CH14_LINKS := [
-	{"clue": "Los desaparecidos del sur", "who": "sospechoso", "zone": "l14b",
-	 "text": "Un balneario que es un centro de ensayos y una lista de vecinos que nunca volvieron del 'tratamiento'."},
-	{"clue": "La barca de mas", "who": "sospechoso", "zone": "l14a",
-	 "text": "Correas y lonas nuevas en una barca que no pesca: así se mueve la gente. La red es nacional."},
+	{"clue": "Los desaparecidos del sur", "who": "nunez", "zone": "l14b",
+	 "text": "Núñez llevaba la cuenta de los que faltan, y el balneario le suma veinte vecinos que nunca volvieron."},
+	{"clue": "La barca de más", "who": "nunez", "zone": "l14a",
+	 "text": "Núñez olió la misma serpiente en la costa: correas nuevas en una barca que no pesca. Del pueblo sacan gente."},
 ]
 const CH15_LINKS := [
-	{"clue": "El sanatorio de montaña", "who": "testigo", "zone": "l15a",
-	 "text": "Ingresan sanos y la chimenea no para en toda la noche: de ahí nadie sale con el alta."},
+	{"clue": "El sanatorio de montaña", "who": "testigo", "zone": "fin15",
+	 "text": "Irene reconoce cada puerta con el cerrojo por fuera: al sanatorio suben sanos y de allí bajan cajas."},
 	{"clue": "La superviviente", "who": "testigo", "zone": "l15b",
-	 "text": "La que escapó acepta hablar: por primera vez el proyecto tiene un testigo con cara."},
+	 "text": "La número treinta y uno escapó y acepta hablar: por primera vez el proyecto tiene una testigo con cara."},
 ]
 const CH16_LINKS := [
 	{"clue": "El mismo cartel", "who": "clara", "zone": "l16a",
-	 "text": "Los mismos protocolos y el mismo logotipo a cientos de kilómetros: no es una imitación, es una cadena."},
-	{"clue": "El patrón nacional", "who": "anonimo", "zone": "fin16",
-	 "text": "Todas las filiales cuelgan de una única sede: el proyecto tiene una sola cabeza."},
+	 "text": "Clara coteja el logotipo y los formularios a cientos de kilómetros: no es una imitación, es una cadena."},
+	{"clue": "El patrón nacional", "who": "clara", "zone": "fin16",
+	 "text": "Clara sigue los papeles de la sede regional hasta una única firma: el proyecto tiene una sola cabeza."},
 ]
 const CH17_LINKS := [
-	{"clue": "La tarjeta olvidada", "who": "clara", "zone": "l17a",
-	 "text": "Primero la tarjeta del bufete que arregla problemas y después la oferta: el aviso venía con precio."},
-	{"clue": "El chantaje a Nora", "who": "marco", "zone": "fin17",
-	 "text": "Cuando el dinero falla, amenazan a Diego. Y es justo entonces cuando Marco se planta."},
+	{"clue": "La tarjeta olvidada", "who": "sospechoso", "zone": "l17a",
+	 "text": "Primero la tarjeta bajo la barra y después el letrado con la oferta: el aviso venía con precio."},
+	{"clue": "El chantaje a Lucía", "who": "marco", "zone": "l17b",
+	 "text": "Cuando el dinero falla, amenazan a Diego. Y es ahí, entre dos lealtades, donde Marco se planta."},
 ]
 const CH18_LINKS := [
 	{"clue": "El acta incompleta", "who": "contable", "zone": "l18a",
-	 "text": "El punto arrancado del orden del día es justo el que aprueba la 'gestión de sujetos'."},
+	 "text": "El contable sabe qué punto le arrancaron al acta de la sede: el que aprueba la 'gestión de sujetos'."},
 	{"clue": "La votación del consejo", "who": "adler", "zone": "fin18",
-	 "text": "Por unanimidad: no hay una mano suelta que se saliera del guion. Están los doce."},
+	 "text": "Doce votos a favor y una firma presidiendo la sala del consejo: la de la doctora Adler."},
 ]
 const CH19_LINKS := [
-	{"clue": "La foto recortada", "who": "kessler", "zone": "l19a",
-	 "text": "Una firma por encima de Adler y una cara recortada de la foto del consejo: alguien no quiere estar."},
-	{"clue": "La directora Adler", "who": "adler", "zone": "fin19",
-	 "text": "Habla del 'progreso necesario' como quien repite un guion. No lo escribió ella."},
+	{"clue": "La foto recortada", "who": "adler", "zone": "l19a",
+	 "text": "Adler recortó una cara en la foto de su propio despacho: alguien por encima de ella no quiere verse ahí."},
+	{"clue": "El proyecto Somnia", "who": "diego", "zone": "l19b",
+	 "text": "Diego escuchaba desde la camilla y entre sus papeles venía el plan entero, con una firma por encima de Adler."},
 ]
 const CH20_LINKS := [
-	{"clue": "La grabadora oculta", "who": "testigo", "zone": "l20a",
-	 "text": "Los doce en una sala y una grabadora corriendo bajo la mesa: que lo digan ellos mismos."},
-	{"clue": "La prueba definitiva", "who": "periodista", "zone": "fin20",
-	 "text": "Forense, legal, prensa, testigo y una voz dentro: por separado no son nada; juntas, son Nyxos entero."},
+	{"clue": "La grabadora oculta", "who": "marco", "zone": "l20a",
+	 "text": "Marco abre la sala desde dentro y la grabadora corre bajo la mesa: que lo digan los doce con su voz."},
+	{"clue": "La prueba definitiva", "who": "adler", "zone": "fin20",
+	 "text": "En la azotea ni Adler puede señalar a otro: por separado las pruebas no son nada; juntas, son Nyxos entero."},
 ]
 
 
@@ -1307,7 +1307,7 @@ static func _dlg_sotano(done: bool) -> Dictionary:
 			{"who": "narrador", "text": "La llave abre una puerta de hierro. Detrás, una escalera húmeda baja a un sótano abovedado. Al fondo, tras una reja, dos figuras se encogen al oír tus pasos."},
 			{"who": "detective", "text": "Tranquilas. Soy policía. No voy a haceros daño. Estoy aquí para sacaros."},
 			{"who": "narrador", "text": "Dos mujeres demacradas pero vivas. Una de ellas se aferra a la reja con manos temblorosas."},
-			{"who": "detective", "text": "¿Elena? ¿Nadia? Estáis vivas... Gracias a Dios. ¿Dónde está Marta? ¿Dónde está la tercera?"},
+			{"who": "detective", "text": "¿Elena? ¿Nadia? Estáis vivas. Bien. Eso ya no os lo quita nadie. ¿Dónde está Marta? ¿Dónde está la tercera?"},
 			{"choices": [
 				{"text": "\"¿Qué le pasó a Marta?\"", "then": [
 					{"who": "narrador", "text": "Elena rompe a llorar. Nadia contesta con un hilo de voz, con acento del este."},
@@ -1397,7 +1397,7 @@ static func _dlg_cierre3() -> Dictionary:
 			{"who": "detective", "text": "Dígales que las gracias, cuando encuentre a la persona, no a la detective. Hoy solo quiero dormir una semana."},
 			{"who": "narrador", "text": "Recoges tus cosas. En el tablón, alguien ha colgado ya un mapa nuevo, con otro barrio, otras luces, otra lluvia esperando."},
 			{"who": "nunez", "text": "Habrá más noches como esta, detective. Siempre las hay. Pero por hoy... el barrio es suyo. Y las campanas, por fin, callan en paz."},
-			{"who": "narrador", "text": "— FIN DE LA TEMPORADA 1 —  Tres casos, tres tormentas, tres campanas que vuelven a su sitio. sOC."},
+			{"who": "narrador", "text": "— FIN DE LA TEMPORADA 1 —  Tres casos, tres tormentas, tres campanas que vuelven a su sitio. sOC Neón y Ceniza."},
 		],
 	}
 
@@ -1510,7 +1510,7 @@ static func _dlg_brief4(done: bool) -> Dictionary:
 			{"who": "nunez", "text": "Bru sigue en su celda. Y aun así ha vuelto a pasar. Vaya a la iglesia de la Merced, detective."},
 		]}
 	return {"bg": "comisaria", "flag": "done_brief4", "beats": [
-		{"who": "narrador", "text": "Meses después. Nora ya no es una intrusa: tiene mesa propia en la comisaría y a Núñez de jefe. Pero esta madrugada la cara de Núñez es la de siempre: la de las malas noticias."},
+		{"who": "narrador", "text": "Meses después. Lucía ya no es una intrusa: tiene mesa propia en la comisaría y a Núñez de jefe. Pero esta madrugada la cara de Núñez es la de siempre: la de las malas noticias."},
 		{"who": "nunez", "text": "Otra. Anoche, tormenta, misa concurrida en la iglesia de la Merced. Una mujer, Sara Beltrán, se esfumó del banco. Mismo modus. Idéntico."},
 		{"who": "detective", "text": "Imposible. Bru está encerrado. Lo metí yo en esa celda."},
 		{"who": "nunez", "text": "Y ahí sigue, lo he comprobado tres veces. O tenemos un imitador... o el método de Bru no se ha ido con él."},
@@ -1762,7 +1762,7 @@ static func _dlg_trastienda(done: bool) -> Dictionary:
 static func _dlg_redada() -> Dictionary:
 	return {"bg": "subasta", "clue": {"title": "El eslabón que canta", "text": "Cae la subasta y el Corredor jefe; para salvarse, delata a quien manda: las iniciales A.V."}, "flag": "cap5_completo", "beats": [
 		{"who": "narrador", "text": "Noche de luna llena. La casa de subastas reluce como un teatro. Desde dentro, con un sello robado en la solapa, ves subir al estrado el horror disfrazado de puja elegante."},
-		{"who": "detective", "text": "(Aguanta, Nora. Que suban todos a la vez. Que se confíen. Y entonces...)", "side": "right"},
+		{"who": "detective", "text": "(Aguanta, Lucía. Que suban todos a la vez. Que se confíen. Y entonces...)", "side": "right"},
 		{"who": "narrador", "text": "Cuando el martillo canta el primer 'lote', das la señal. Las puertas revientan. Núñez y treinta agentes limpios inundan el salón entre gritos y copas rotas."},
 		{"who": "detective", "text": "¡Cónclave del Bronce! ¡Quietos todos! Esta noche el lote que se subasta son ustedes."},
 		{"who": "narrador", "text": "En la confusión, liberas a tres mujeres entre bambalinas. Una de ellas, temblando, susurra su nombre: Sara Beltrán. Viva."},
@@ -1936,10 +1936,10 @@ static func _dlg_cierre6() -> Dictionary:
 		{"who": "nunez", "text": "No hemos limpiado la ciudad, detective Vega. Eso no pasa nunca. Pero le hemos quitado la cúspide. Y las que estaban 'en catálogo' están en casa."},
 		{"who": "periodista", "text": "Sara, Elena, Nadia, y otras nueve. Nombres, no lotes. En mi periódico, en primera, con foto y apellido. Se lo debía a las que no llegamos a tiempo."},
 		{"who": "detective", "text": "A esas también. Sobre todo a esas."},
-		{"who": "narrador", "text": "Nora sale a la calle. Ha dejado de llover. Sobre el Barrio Viejo, por primera vez en mucho tiempo, las campanas suenan a las horas, y solo a las horas."},
+		{"who": "narrador", "text": "Lucía sale a la calle. Ha dejado de llover. Sobre el Barrio Viejo, por primera vez en mucho tiempo, las campanas suenan a las horas, y solo a las horas."},
 		{"who": "nunez", "text": "Descanse, detective. Se lo ha ganado. Aunque los dos sabemos que en esta ciudad el descanso dura lo que tarda en formarse la próxima tormenta."},
 		{"who": "detective", "text": "Que se forme. Cuando caiga, aquí estaré. El barrio es mío las noches que hagan falta."},
-		{"who": "narrador", "text": "— FIN DE LA TEMPORADA 2 —  Seis casos. Seis tormentas. De una campana robada a una ciudad entera puesta del revés. sOC."},
+		{"who": "narrador", "text": "— FIN DE LA TEMPORADA 2 —  Seis casos. Seis tormentas. De una campana robada a una ciudad entera puesta del revés. sOC Neón y Ceniza."},
 	]}
 
 
@@ -1971,14 +1971,14 @@ static func _ch_data_dialogue(id: String, done: bool) -> Dictionary:
 # ---------------------------------------------------------------------------
 const INTERACT := {
 "l0a": {"type": "search", "bg": "plaza", "flag": "done_l0a", "show_marks": true,
-	"intro": "MECANICA - BUSQUEDA: examina la PLAZA. Toca lo que te llame la atencion.",
+	"intro": "MECÁNICA - BÚSQUEDA: examina la PLAZA. Toca lo que te llame la atención.",
 	"clue": {"title": "Leer el escenario", "text": "Un charco reflejaba a alguien huyendo: se aprende a leer la escena."},
-	"reveal": "Una pista! Se guarda sola en tu libreta (arriba a la derecha).",
+	"reveal": "¡Una pista! Se guarda sola en tu libreta (arriba a la derecha).",
 	"hotspots": [
-		{"pos": Vector2(0.47, 0.85), "r": 34, "target": true, "text": "En el gran charco se recorta una figura que se aleja. AQUI hay algo."},
+		{"pos": Vector2(0.47, 0.85), "r": 34, "target": true, "text": "En el gran charco se recorta una figura que se aleja. AQUÍ hay algo."},
 		{"pos": Vector2(0.70, 0.53), "r": 28, "text": "Un farol de gas encendido. Luz, no pistas."},
 		{"pos": Vector2(0.22, 0.66), "r": 28, "text": "Puestos con la persiana echada. Cerrado."},
-		{"pos": Vector2(0.66, 0.63), "r": 26, "text": "Una ventana con luz roja. Nada util."}]},
+		{"pos": Vector2(0.66, 0.63), "r": 26, "text": "Una ventana con luz roja. Nada útil."}]},
 "rh0": {"type": "examine", "bg": "callejon", "flag": "done_rh0",
 	"intro": "MECÁNICA · EXAMINAR: usa +/− (o la rueda) para acercarte y arrastra. Busca el detalle.",
 	"clue": {"title": "El detalle del callejón", "text": "Una marca grabada en la pared: el sello de una serpiente. Fácil de pasar por alto.", "false": false},
@@ -2015,164 +2015,164 @@ const INTERACT := {
 # ENCADENA el diálogo de la localización (then_dialogue) para no perder la narrativa.
 # El diálogo pone su done_<id>; la búsqueda pone su searched_<id> (no repite en revisitas).
 "plaza": {"type": "search", "bg": "plaza", "flag": "searched_plaza", "then_dialogue": true,
-	"intro": "Acabas de llegar. Lee la PLAZA antes de moverte: que desentona?",
-	"clue": {"title": "El reflejo en el charco", "text": "En el gran charco del centro se recorta, borrosa, una figura que se aleja hacia el fondo: alguien cruzo la plaza con prisa esa noche."},
-	"reveal": "Anotado. Alguien cruzo la plaza deprisa esa noche.",
+	"intro": "Acabas de llegar. Lee la PLAZA antes de moverte: ¿qué desentona?",
+	"clue": {"title": "El reflejo en el charco", "text": "En el gran charco del centro se recorta, borrosa, una figura que se aleja hacia el fondo: alguien cruzó la plaza con prisa esa noche."},
+	"reveal": "Anotado. Alguien cruzó la plaza deprisa esa noche.",
 	"hotspots": [
-		{"pos": Vector2(0.47, 0.85), "r": 34, "target": true, "text": "En el charco, borrosa, una figura que se aleja. Alguien cruzo deprisa."},
+		{"pos": Vector2(0.47, 0.85), "r": 34, "target": true, "text": "En el charco, borrosa, una figura que se aleja. Alguien cruzó deprisa."},
 		{"pos": Vector2(0.70, 0.53), "r": 28, "text": "Un farol de gas encendido. Luz, no pistas."},
 		{"pos": Vector2(0.22, 0.66), "r": 28, "text": "Puestos con la persiana echada. Cerrado a esta hora."},
-		{"pos": Vector2(0.66, 0.63), "r": 26, "text": "Una ventana con luz roja. Alguien en vela, nada mas."}]},
+		{"pos": Vector2(0.66, 0.63), "r": 26, "text": "Una ventana con luz roja. Alguien en vela, nada más."}]},
 "casa_marta": {"type": "search", "bg": "casa_marta", "flag": "searched_casa_marta", "then_dialogue": true,
-	"intro": "Estas en la CASA DE MARTA. Registrala con calma: algo se salio de la rutina.",
-	"clue": {"title": "La taza a medias", "text": "Sobre la mesita, una taza de cafe a medias y ya fria, con papeles al lado. Marta salio sin terminarla, con prisa."},
-	"reveal": "Anotado. Marta salio de casa con prisa y sin plan.",
+	"intro": "Estás en la CASA DE MARTA. Regístrala con calma: algo se salió de la rutina.",
+	"clue": {"title": "La taza a medias", "text": "Sobre la mesita, una taza de té a medias y ya fría, con papeles al lado. Marta salió sin terminarla, con prisa."},
+	"reveal": "Anotado. Marta salió de casa con prisa y sin plan.",
 	"hotspots": [
-		{"pos": Vector2(0.47, 0.74), "r": 32, "target": true, "text": "Una taza a medias y fria sobre la mesita. Salio con prisa."},
-		{"pos": Vector2(0.16, 0.30), "r": 28, "text": "Fotos enmarcadas en la pared. Emotivas, nada util."},
-		{"pos": Vector2(0.85, 0.66), "r": 28, "text": "Un sillon junto a la ventana. Vacio."},
-		{"pos": Vector2(0.10, 0.62), "r": 26, "text": "Una lampara de mesa. Apagada."}]},
+		{"pos": Vector2(0.47, 0.74), "r": 32, "target": true, "text": "Una taza de té a medias, fría, sobre la mesita. Salió con prisa."},
+		{"pos": Vector2(0.16, 0.30), "r": 28, "text": "Fotos enmarcadas en la pared. Emotivas, nada útil."},
+		{"pos": Vector2(0.85, 0.66), "r": 28, "text": "Un sillón junto a la ventana. Vacío."},
+		{"pos": Vector2(0.10, 0.62), "r": 26, "text": "Una lámpara de mesa. Apagada."}]},
 "refugio": {"type": "search", "bg": "refugio", "flag": "searched_refugio", "then_dialogue": true,
-	"intro": "FUNDACION AMPARO. Antes de que te acompanen, mira alrededor: no todo cuadra.",
+	"intro": "FUNDACIÓN AMPARO. Antes de que te acompañen, mira alrededor: no todo cuadra.",
 	"clue": {"title": "El registro tachado", "text": "En el mostrador, un libro de acogidas abierto con varios nombres tachados con la misma tinta. Como si nunca hubieran estado."},
 	"reveal": "Anotado. Alguien borra a personas del registro del refugio.",
 	"hotspots": [
 		{"pos": Vector2(0.62, 0.47), "r": 30, "target": true, "text": "Un libro de acogidas con nombres tachados, sobre el mostrador."},
-		{"pos": Vector2(0.20, 0.33), "r": 28, "text": "Un tablon de carteles de caridad. Sonrisas de catalogo."},
-		{"pos": Vector2(0.14, 0.60), "r": 28, "text": "Un sofa de espera, gastado. Vacio."},
+		{"pos": Vector2(0.20, 0.33), "r": 28, "text": "Un tablón de carteles de caridad. Sonrisas de catálogo."},
+		{"pos": Vector2(0.14, 0.60), "r": 28, "text": "Un sofá de espera, gastado. Vacío."},
 		{"pos": Vector2(0.43, 0.62), "r": 26, "text": "Un atril con folletos. Propaganda."}]},
 "capilla": {"type": "search", "bg": "capilla", "flag": "searched_capilla", "then_dialogue": true,
-	"intro": "La CAPILLA PRIVADA bajo la Fundacion. Examinala: alguien ha estado aqui hace poco.",
-	"clue": {"title": "Cera fresca", "text": "Los cirios de la pared aun gotean cera tibia. Esta capilla que dicen cerrada se usa a diario."},
+	"intro": "La CAPILLA PRIVADA bajo la Fundación. Examínala: alguien ha estado aquí hace poco.",
+	"clue": {"title": "Cera fresca", "text": "Los cirios de la pared aún gotean cera tibia. Esta capilla que dicen cerrada se usa a diario."},
 	"reveal": "Anotado. La capilla cerrada se usa en secreto.",
 	"hotspots": [
-		{"pos": Vector2(0.14, 0.36), "r": 30, "target": true, "text": "Cirios en la pared con la cera aun tibia. Se han usado hoy."},
+		{"pos": Vector2(0.14, 0.36), "r": 30, "target": true, "text": "Cirios en la pared con la cera aún tibia. Se han usado hoy."},
 		{"pos": Vector2(0.50, 0.60), "r": 28, "text": "El altar de madera. Solemne y despejado."},
-		{"pos": Vector2(0.86, 0.66), "r": 28, "text": "Bancos de terciopelo. Vacios."},
+		{"pos": Vector2(0.86, 0.66), "r": 28, "text": "Bancos de terciopelo. Vacíos."},
 		{"pos": Vector2(0.45, 0.88), "r": 26, "text": "La alfombra roja, gastada. Nada debajo."}]},
 "mansion": {"type": "search", "bg": "mansion", "flag": "searched_mansion", "then_dialogue": true,
-	"intro": "La MANSION del mecenas. Fijate bien antes de que aparezca nadie.",
-	"clue": {"title": "El cuadro torcido", "text": "Un cuadro cuelga torcido; detras asoma el rectangulo limpio, sin polvo, de otro que ya no esta. Falta una pieza de la coleccion."},
-	"reveal": "Anotado. De la coleccion falta algo, y hace poco.",
+	"intro": "La MANSIÓN del mecenas. Fíjate bien antes de que aparezca nadie.",
+	"clue": {"title": "El cuadro torcido", "text": "Un cuadro cuelga torcido; detrás asoma el rectángulo limpio, sin polvo, de otro que ya no está. Falta una pieza de la colección."},
+	"reveal": "Anotado. De la colección falta algo, y hace poco.",
 	"hotspots": [
-		{"pos": Vector2(0.11, 0.54), "r": 30, "target": true, "text": "Un cuadro torcido; detras, el hueco sin polvo de otro que falta."},
-		{"pos": Vector2(0.50, 0.16), "r": 28, "text": "Una lampara de arana. Ostentacion pura."},
+		{"pos": Vector2(0.11, 0.54), "r": 30, "target": true, "text": "Un cuadro torcido; detrás, el hueco sin polvo de otro que falta."},
+		{"pos": Vector2(0.50, 0.16), "r": 28, "text": "Una lámpara de araña. Ostentación pura."},
 		{"pos": Vector2(0.34, 0.80), "r": 28, "text": "La escalinata principal, encerada. Impecable."},
-		{"pos": Vector2(0.92, 0.55), "r": 26, "text": "Una lampara de sobremesa. Cara, inutil."}]},
+		{"pos": Vector2(0.92, 0.55), "r": 26, "text": "Una lámpara de sobremesa. Cara, inútil."}]},
 "sotano": {"type": "search", "bg": "sotano", "flag": "searched_sotano", "then_dialogue": true,
-	"intro": "EL SOTANO de la mansion. Con cuidado: aqui paso algo.",
-	"clue": {"title": "Aranazos en la reja", "text": "En los barrotes de la reja, aranazos a la altura de unas manos por dentro. Aqui encerraron a alguien."},
-	"reveal": "Anotado. Aqui retuvieron a alguien contra su voluntad.",
+	"intro": "EL SÓTANO de la mansión. Con cuidado: aquí pasó algo.",
+	"clue": {"title": "Arañazos en la reja", "text": "En los barrotes de la reja, arañazos a la altura de unas manos por dentro. Aquí encerraron a alguien."},
+	"reveal": "Anotado. Aquí retuvieron a alguien contra su voluntad.",
 	"hotspots": [
-		{"pos": Vector2(0.50, 0.62), "r": 32, "target": true, "text": "Aranazos por dentro de la reja, a la altura de unas manos."},
-		{"pos": Vector2(0.25, 0.76), "r": 28, "text": "Cajas de embalaje. Vacias y podridas."},
-		{"pos": Vector2(0.20, 0.55), "r": 28, "text": "Una reja pequena al muro. Oxidada, fija."},
+		{"pos": Vector2(0.50, 0.62), "r": 32, "target": true, "text": "Arañazos por dentro de la reja, a la altura de unas manos."},
+		{"pos": Vector2(0.25, 0.76), "r": 28, "text": "Cajas de embalaje. Vacías y podridas."},
+		{"pos": Vector2(0.20, 0.55), "r": 28, "text": "Una reja pequeña al muro. Oxidada, fija."},
 		{"pos": Vector2(0.55, 0.90), "r": 26, "text": "Agua estancada. Solo refleja los barrotes."}]},
 
 # ===== BUSQUEDA EN CASOS REALES - Temporada 2 y 3 (mismo patron: atmosfera + then_dialogue) =====
 "escena4": {"type": "search", "bg": "iglesia_int", "flag": "searched_escena4", "then_dialogue": true,
-	"intro": "La IGLESIA DE LA MERCED, aun acordonada. Recorrela: el metodo se repite, pero hay algo nuevo.",
-	"clue": {"title": "El lacre en el suelo", "text": "En el suelo, al pie de la escalera, una gota de lacre rojo endurecido. Una firma nueva sobre un metodo viejo."},
+	"intro": "La IGLESIA DE LA MERCED, aún acordonada. Recórrela: el método se repite, pero hay algo nuevo.",
+	"clue": {"title": "El lacre en el suelo", "text": "En el suelo, al pie de la escalera, una gota de lacre rojo endurecido. Una firma nueva sobre un método viejo."},
 	"reveal": "Anotado. El secuestrador ha dejado su sello propio.",
 	"hotspots": [
 		{"pos": Vector2(0.46, 0.91), "r": 34, "target": true, "text": "En el suelo, al pie de la escalera, lacre rojo endurecido. Reciente."},
-		{"pos": Vector2(0.17, 0.62), "r": 28, "text": "Una hornacina con una vela. Devocion, nada mas."},
+		{"pos": Vector2(0.17, 0.62), "r": 28, "text": "Una hornacina con una vela. Devoción, nada más."},
 		{"pos": Vector2(0.72, 0.81), "r": 28, "text": "Una ventana enrejada. Cerrada por dentro."},
-		{"pos": Vector2(0.42, 0.61), "r": 26, "text": "Una lampara que se balancea. Corriente de aire."}]},
+		{"pos": Vector2(0.42, 0.61), "r": 26, "text": "Una lámpara que se balancea. Corriente de aire."}]},
 "trastienda": {"type": "search", "bg": "trastienda", "flag": "searched_trastienda", "then_dialogue": true,
-	"intro": "La TRASTIENDA del salon. Rapido, antes de que vuelvan: aqui se guarda lo que no se ensena.",
+	"intro": "La TRASTIENDA del salón. Rápido, antes de que vuelvan: aquí se guarda lo que no se enseña.",
 	"clue": {"title": "El cuaderno de pujas", "text": "Sobre el escritorio, medio tapado, un cuaderno con pujas y apodos. Nadie apunta esto por gusto."},
 	"reveal": "Anotado. Hay un registro de la subasta y de quien puja.",
 	"hotspots": [
 		{"pos": Vector2(0.72, 0.58), "r": 30, "target": true, "text": "Un cuaderno de pujas medio tapado, sobre el escritorio."},
-		{"pos": Vector2(0.22, 0.35), "r": 28, "text": "Estanterias de cajas archivadas. Facturas viejas."},
-		{"pos": Vector2(0.85, 0.30), "r": 28, "text": "Mas cajas apiladas. Genero y embalajes."},
-		{"pos": Vector2(0.45, 0.62), "r": 26, "text": "Un mueble de cajones. Vacios o atascados."}]},
+		{"pos": Vector2(0.22, 0.35), "r": 28, "text": "Estanterías de cajas archivadas. Facturas viejas."},
+		{"pos": Vector2(0.85, 0.30), "r": 28, "text": "Más cajas apiladas. Género y embalajes."},
+		{"pos": Vector2(0.45, 0.62), "r": 26, "text": "Un mueble de cajones. Vacíos o atascados."}]},
 "coartada": {"type": "search", "bg": "mansion", "flag": "searched_coartada", "then_dialogue": true,
-	"intro": "La MANSION VAULTIER. Su coartada dice una cosa; la casa, quiza otra.",
-	"clue": {"title": "La escalera a la azotea", "text": "La escalera privada que sube a la azotea tiene el polvo pisado: alguien sube ahi las noches senaladas, cuando dice estar en sus galas."},
+	"intro": "La MANSIÓN VAULTIER. Su coartada dice una cosa; la casa, quizá otra.",
+	"clue": {"title": "La escalera a la azotea", "text": "La escalera privada que sube a la azotea tiene el polvo pisado: alguien sube ahí las noches señaladas, cuando dice estar en sus galas."},
 	"reveal": "Anotado. Vaultier no estaba donde dice esas noches.",
 	"hotspots": [
-		{"pos": Vector2(0.34, 0.72), "r": 30, "target": true, "text": "La escalera privada a la azotea, con el polvo recien pisado."},
-		{"pos": Vector2(0.11, 0.54), "r": 28, "text": "Un cuadro enmarcado. Ostentacion, nada mas."},
-		{"pos": Vector2(0.50, 0.16), "r": 28, "text": "Una lampara de arana. Cristal y oro."},
-		{"pos": Vector2(0.92, 0.55), "r": 26, "text": "Una lampara de sobremesa. Cara, inutil."}]},
+		{"pos": Vector2(0.34, 0.72), "r": 30, "target": true, "text": "La escalera privada a la azotea, con el polvo recién pisado."},
+		{"pos": Vector2(0.11, 0.54), "r": 28, "text": "Un cuadro enmarcado. Ostentación, nada más."},
+		{"pos": Vector2(0.50, 0.16), "r": 28, "text": "Una lámpara de araña. Cristal y oro."},
+		{"pos": Vector2(0.92, 0.55), "r": 26, "text": "Una lámpara de sobremesa. Cara, inútil."}]},
 "l7a": {"type": "search", "bg": "morgue", "flag": "searched_l7a", "then_dialogue": true,
 	"intro": "La MORGUE. Mientras Sonia prepara el cuerpo, mira alrededor: algo no cuadra en el papeleo.",
-	"clue": {"title": "El informe corregido", "text": "En el mostrador central, un informe de autopsia con una linea tachada y reescrita por otra mano."},
-	"reveal": "Anotado. Alguien altero el informe forense.",
+	"clue": {"title": "El informe corregido", "text": "En el mostrador central, un informe de autopsia con una línea tachada y reescrita por otra mano."},
+	"reveal": "Anotado. Alguien alteró el informe forense.",
 	"hotspots": [
-		{"pos": Vector2(0.52, 0.60), "r": 30, "target": true, "text": "En el mostrador, un informe con una linea tachada y reescrita."},
-		{"pos": Vector2(0.20, 0.62), "r": 28, "text": "Una mesa de autopsias. Limpia, vacia."},
+		{"pos": Vector2(0.52, 0.60), "r": 30, "target": true, "text": "En el mostrador, un informe con una línea tachada y reescrita."},
+		{"pos": Vector2(0.20, 0.62), "r": 28, "text": "Una mesa de autopsias. Limpia, vacía."},
 		{"pos": Vector2(0.60, 0.45), "r": 28, "text": "Cajones de acero para cuerpos. Cerrados."},
-		{"pos": Vector2(0.82, 0.68), "r": 26, "text": "Otra mesa, con una sabana. No la levantes aun."}]},
+		{"pos": Vector2(0.82, 0.68), "r": 26, "text": "Otra mesa, con una sábana. No la levantes aún."}]},
 "l8a": {"type": "search", "bg": "piso_diego", "flag": "searched_l8a", "then_dialogue": true,
-	"intro": "El PISO DE DIEGO. Con el corazon encogido, registra: necesitas saber hasta donde llega.",
-	"clue": {"title": "Los blisters vacios", "text": "En el cajon de la mesilla, blisters de Somnia vacios, escondidos. Mas de los que un tratamiento explica."},
-	"reveal": "Anotado. Diego consume mucho mas de lo recetado.",
+	"intro": "El PISO DE DIEGO. Con el corazón encogido, registra: necesitas saber hasta dónde llega.",
+	"clue": {"title": "Los blísters vacíos", "text": "En el cajón de la mesilla, blísters de Somnia vacíos, escondidos. Más de los que un tratamiento explica."},
+	"reveal": "Anotado. Diego consume mucho más de lo recetado.",
 	"hotspots": [
-		{"pos": Vector2(0.73, 0.80), "r": 30, "target": true, "text": "El cajon de la mesilla: blisters de Somnia vacios, escondidos."},
+		{"pos": Vector2(0.73, 0.80), "r": 30, "target": true, "text": "El cajón de la mesilla: blísters de Somnia vacíos, escondidos."},
 		{"pos": Vector2(0.12, 0.68), "r": 28, "text": "Un televisor viejo encendido. Ruido de fondo."},
-		{"pos": Vector2(0.14, 0.28), "r": 28, "text": "Recortes y posters. Cosas de siempre."},
-		{"pos": Vector2(0.45, 0.82), "r": 26, "text": "La cama deshecha. Vive al dia."}]},
+		{"pos": Vector2(0.14, 0.28), "r": 28, "text": "Recortes y pósteres. Cosas de siempre."},
+		{"pos": Vector2(0.45, 0.82), "r": 26, "text": "La cama deshecha. Vive al día."}]},
 "l9a": {"type": "search", "bg": "bufete_clara", "flag": "searched_l9a", "then_dialogue": true,
 	"intro": "El BUFETE DE CLARA. Entre sus papeles hay algo que ni ella sabe que guarda.",
 	"clue": {"title": "El expediente sellado", "text": "Sobre el escritorio, un expediente abierto con el sello de consentimiento y una firma que no coincide con la del paciente."},
-	"reveal": "Anotado. Los consentimientos estan falsificados.",
+	"reveal": "Anotado. Los consentimientos están falsificados.",
 	"hotspots": [
 		{"pos": Vector2(0.38, 0.84), "r": 28, "target": true, "text": "Un expediente abierto con una firma que no cuadra."},
-		{"pos": Vector2(0.12, 0.50), "r": 28, "text": "Una lampara de banquero. Solo da luz."},
-		{"pos": Vector2(0.72, 0.42), "r": 28, "text": "Diplomas enmarcados. Legitimos, suyos."},
-		{"pos": Vector2(0.74, 0.72), "r": 26, "text": "El sillon de Clara. Vacio."}]},
+		{"pos": Vector2(0.12, 0.50), "r": 28, "text": "Una lámpara de banquero. Solo da luz."},
+		{"pos": Vector2(0.72, 0.42), "r": 28, "text": "Diplomas enmarcados. Legítimos, suyos."},
+		{"pos": Vector2(0.74, 0.72), "r": 26, "text": "El sillón de Clara. Vacío."}]},
 "l10a": {"type": "examine", "bg": "laboratorio", "flag": "searched_l10a", "then_dialogue": true,
 	"intro": "MECÁNICA · EXAMINAR: en el LABORATORIO NYXOS, usa +/− (o la rueda) para acercarte y arrastra. La limpieza no lo borró todo.",
-	"clue": {"title": "El albaran interno", "text": "Sobre una mesa, un albaran con el logo de Nyxos: numera lotes... y uno lleva iniciales de personas."},
+	"clue": {"title": "El albarán interno", "text": "Sobre una mesa, un albarán con el logo de Nyxos: numera lotes... y uno lleva iniciales de personas."},
 	"detail_pos": Vector2(0.30, 0.62), "detail_r": 60,
 	"hint": "Sobre la mesa central hay un papel con el logo de Nyxos. Acércate a leer la letra pequeña.",
 	"found": "Ahí, en la letra pequeña del albarán: un lote numerado con iniciales de personas."},
 "l11a": {"type": "search", "bg": "barrio_alto", "flag": "searched_l11a", "then_dialogue": true,
 	"intro": "El BARRIO ALTO. Tras las verjas, el dinero se mueve en silencio. Busca su rastro.",
-	"clue": {"title": "El coche sin matricula", "text": "Un coche de gama alta parado en la calle sin matricula y con el capo tibio: alguien acaba de entregar algo en mano aqui."},
+	"clue": {"title": "El coche sin matrícula", "text": "Un coche de gama alta parado en la calle sin matrícula y con el capó tibio: alguien acaba de entregar algo en mano aquí."},
 	"reveal": "Anotado. Reparten dinero a domicilio, sin nombres.",
 	"hotspots": [
-		{"pos": Vector2(0.53, 0.73), "r": 30, "target": true, "text": "Un coche de gama alta sin matricula, con el capo aun tibio."},
+		{"pos": Vector2(0.53, 0.73), "r": 30, "target": true, "text": "Un coche de gama alta sin matrícula, con el capó aún tibio."},
 		{"pos": Vector2(0.25, 0.32), "r": 28, "text": "Ventanas encendidas de una villa. Cenas tardias."},
 		{"pos": Vector2(0.80, 0.68), "r": 28, "text": "Una farola. Ilumina el asfalto mojado."},
-		{"pos": Vector2(0.30, 0.60), "r": 26, "text": "Setos recortados. Jardineria cara."}]},
+		{"pos": Vector2(0.30, 0.60), "r": 26, "text": "Setos recortados. Jardinería cara."}]},
 "l12a": {"type": "search", "bg": "redaccion", "flag": "searched_l12a", "then_dialogue": true,
-	"intro": "La REDACCION. Vera confia en ti; su mesa, sin querer, cuenta mas.",
+	"intro": "La REDACCIÓN. Vera confía en ti; su mesa, sin querer, cuenta más.",
 	"clue": {"title": "El post-it garabateado", "text": "Pegado bajo el monitor de Vera, un post-it con una hora y un muelle. Una cita a ciegas."},
 	"reveal": "Anotado. Hay una cita secreta anotada al vuelo.",
 	"hotspots": [
 		{"pos": Vector2(0.80, 0.72), "r": 28, "target": true, "text": "Bajo el monitor de Vera, un post-it con una hora y un muelle."},
-		{"pos": Vector2(0.18, 0.72), "r": 28, "text": "Ordenadores de la redaccion. Titulares a medias."},
+		{"pos": Vector2(0.18, 0.72), "r": 28, "text": "Ordenadores de la redacción. Titulares a medias."},
 		{"pos": Vector2(0.06, 0.42), "r": 28, "text": "Archivadores de recortes. Hemeroteca."},
-		{"pos": Vector2(0.40, 0.80), "r": 26, "text": "Pilas de periodicos por el suelo. Caos habitual."}]},
+		{"pos": Vector2(0.40, 0.80), "r": 26, "text": "Pilas de periódicos por el suelo. Caos habitual."}]},
 "l13a": {"type": "search", "bg": "archivo_medico", "flag": "searched_l13a", "then_dialogue": true,
-	"intro": "El ARCHIVO MEDICO. Filas de expedientes. Uno desentona por lo que le falta.",
-	"clue": {"title": "La ficha sin nombre", "text": "En una caja del estante, una ficha clinica con numero de sujeto pero sin nombre. Alguien prefirio que no lo tuviera."},
-	"reveal": "Anotado. Hay pacientes reducidos a un numero.",
+	"intro": "El ARCHIVO MÉDICO. Filas de expedientes. Uno desentona por lo que le falta.",
+	"clue": {"title": "La ficha sin nombre", "text": "En una caja del estante, una ficha clínica con número de sujeto pero sin nombre. Alguien prefirió que no lo tuviera."},
+	"reveal": "Anotado. Hay pacientes reducidos a un número.",
 	"hotspots": [
-		{"pos": Vector2(0.20, 0.45), "r": 28, "target": true, "text": "Una caja con una ficha: numero de sujeto y sin nombre."},
+		{"pos": Vector2(0.20, 0.45), "r": 28, "target": true, "text": "Una caja con una ficha: número de sujeto y sin nombre."},
 		{"pos": Vector2(0.82, 0.40), "r": 28, "text": "Cajas de expedientes archivados. En orden."},
 		{"pos": Vector2(0.15, 0.75), "r": 28, "text": "Cajas en el estante bajo. Polvo."},
 		{"pos": Vector2(0.55, 0.45), "r": 26, "text": "Filas de archivadores. Interminables."}]},
 "l14a": {"type": "search", "bg": "costa", "flag": "searched_l14a", "then_dialogue": true,
-	"intro": "El PUEBLO DE LA COSTA. Aire salado y silencio de mas. Mira lo que nadie mira.",
-	"clue": {"title": "La barca de mas", "text": "Una barca amarrada junto al muelle con correas y lonas nuevas, impropias de un pescador: aqui no se pesca, se transporta."},
-	"reveal": "Anotado. Mueven carga -o personas- por mar.",
+	"intro": "El PUEBLO DE LA COSTA. Aire salado y silencio de más. Mira lo que nadie mira.",
+	"clue": {"title": "La barca de más", "text": "Una barca amarrada junto al muelle con correas y lonas nuevas, impropias de un pescador: aquí no se pesca, se transporta."},
+	"reveal": "Anotado. Mueven carga —o personas— por mar.",
 	"hotspots": [
 		{"pos": Vector2(0.78, 0.83), "r": 30, "target": true, "text": "Una barca con amarres y lonas nuevas junto al muelle. No es de pesca."},
-		{"pos": Vector2(0.68, 0.40), "r": 28, "text": "El caseron sobre la loma. Luces apagadas."},
-		{"pos": Vector2(0.29, 0.42), "r": 28, "text": "Un mastil viejo. Cruje con el viento."},
-		{"pos": Vector2(0.25, 0.88), "r": 26, "text": "Una barca de pesca varada. Vacia."}]},
+		{"pos": Vector2(0.68, 0.40), "r": 28, "text": "El caserón sobre la loma. Luces apagadas."},
+		{"pos": Vector2(0.29, 0.42), "r": 28, "text": "Un mástil viejo. Cruje con el viento."},
+		{"pos": Vector2(0.25, 0.88), "r": 26, "text": "Una barca de pesca varada. Vacía."}]},
 "l15a": {"type": "search", "bg": "montana", "flag": "searched_l15a", "then_dialogue": true,
-	"intro": "El PUEBLO DE MONTANA. Frio y aislado, perfecto para esconder. Registra con calma.",
+	"intro": "El PUEBLO DE MONTAÑA. Frío y aislado, perfecto para esconder. Registra con calma.",
 	"clue": {"title": "El sanatorio de lo alto", "text": "En lo alto de la loma, un edificio aislado con una chimenea humeando toda la noche. De ese sanatorio nadie sale con el alta de verdad."},
 	"reveal": "Anotado. El sanatorio esconde a quienes no salen.",
 	"hotspots": [
 		{"pos": Vector2(0.62, 0.25), "r": 32, "target": true, "text": "En lo alto, un edificio aislado con la chimenea humeando de noche."},
-		{"pos": Vector2(0.30, 0.68), "r": 28, "text": "Cabanas con la luz encendida. Vida de pueblo."},
+		{"pos": Vector2(0.30, 0.68), "r": 28, "text": "Cabañas con la luz encendida. Vida de pueblo."},
 		{"pos": Vector2(0.55, 0.85), "r": 28, "text": "El camino nevado. Pisadas de siempre."},
 		{"pos": Vector2(0.85, 0.45), "r": 26, "text": "Bosque de abetos. Solo nieve y silencio."}]},
 "l16a": {"type": "search", "bg": "ciudad2", "flag": "searched_l16a", "then_dialogue": true,
@@ -2180,22 +2180,22 @@ const INTERACT := {
 	"clue": {"title": "El mismo cartel", "text": "En una fachada, el mismo logotipo de Nyxos que en tu ciudad, con la serpiente. No es casualidad: es una cadena."},
 	"reveal": "Anotado. Nyxos replica el mismo montaje en otras ciudades.",
 	"hotspots": [
-		{"pos": Vector2(0.68, 0.55), "r": 30, "target": true, "text": "Un rotulo con el logo de Nyxos, identico al de tu ciudad."},
-		{"pos": Vector2(0.20, 0.72), "r": 28, "text": "Escaparates y maquinas. Comercio de barrio."},
+		{"pos": Vector2(0.68, 0.55), "r": 30, "target": true, "text": "Un rótulo con el logo de Nyxos, idéntico al de tu ciudad."},
+		{"pos": Vector2(0.20, 0.72), "r": 28, "text": "Escaparates y máquinas. Comercio de barrio."},
 		{"pos": Vector2(0.30, 0.35), "r": 28, "text": "Rascacielos con oficinas encendidas. Rutina."},
 		{"pos": Vector2(0.90, 0.85), "r": 26, "text": "Un coche aparcado. Mojado, vacio."}]},
 "l17a": {"type": "search", "bg": "bar_clara", "flag": "searched_l17a", "then_dialogue": true,
-	"intro": "EL BAR DE CLARA. Una copa tranquila... o eso parece. Fijate en lo que sobra.",
-	"clue": {"title": "La tarjeta olvidada", "text": "Bajo la barra, junto a las botellas, la tarjeta de un bufete que arregla problemas. Alguien la dejo para ti."},
-	"reveal": "Anotado. Te estan tanteando con un intermediario.",
+	"intro": "EL BAR DE CLARA. Una copa tranquila... o eso parece. Fíjate en lo que sobra.",
+	"clue": {"title": "La tarjeta olvidada", "text": "Bajo la barra, junto a las botellas, la tarjeta de un bufete que arregla problemas. Alguien la dejó para ti."},
+	"reveal": "Anotado. Te están tanteando con un intermediario.",
 	"hotspots": [
 		{"pos": Vector2(0.12, 0.80), "r": 28, "target": true, "text": "Bajo la barra, entre las botellas, una tarjeta de un bufete."},
 		{"pos": Vector2(0.25, 0.62), "r": 28, "text": "Botellas alineadas al contraluz. Inventario."},
-		{"pos": Vector2(0.85, 0.90), "r": 28, "text": "Reservados de cuero rojo. Vacios."},
-		{"pos": Vector2(0.17, 0.16), "r": 26, "text": "Un farolillo rojo. Ambiente, nada mas."}]},
+		{"pos": Vector2(0.85, 0.90), "r": 28, "text": "Reservados de cuero rojo. Vacíos."},
+		{"pos": Vector2(0.17, 0.16), "r": 26, "text": "Un farolillo rojo. Ambiente, nada más."}]},
 "l18a": {"type": "puzzle", "bg": "oficina", "flag": "searched_l18a", "then_dialogue": true,
 	"intro": "MECÁNICA · PUZZLE: el archivo del consejo está blindado con teclado. Marca el código de seis dígitos que te dio Marco.",
-	"clue": {"title": "El acta incompleta", "text": "Sobre un escritorio, un acta del consejo con un punto del orden del dia arrancado. Justo el que importaba."},
+	"clue": {"title": "El acta incompleta", "text": "Sobre un escritorio, un acta del consejo con un punto del orden del día arrancado. Justo el que importaba."},
 	"kind": "keypad", "code": "042719",
 	"hint": "Marco te lo apuntó en la tarjeta: la fecha del acta, 04·27·19.",
 	"solved": "¡Archivo abierto! Dentro, el acta del consejo con el punto del orden del día arrancado."},
@@ -2225,16 +2225,16 @@ const INTERACT := {
 		{"pos": Vector2(0.15, 0.70), "r": 28, "target": true, "text": "En el escritorio de Adler, una foto de grupo con una cara recortada."},
 		{"pos": Vector2(0.85, 0.68), "r": 28, "text": "Un monitor encendido. Salvapantallas corporativo."},
 		{"pos": Vector2(0.35, 0.66), "r": 28, "text": "Mamparas de oficina. Despejadas."},
-		{"pos": Vector2(0.50, 0.45), "r": 26, "text": "El ventanal panoramico. La ciudad a sus pies."}]},
+		{"pos": Vector2(0.50, 0.45), "r": 26, "text": "El ventanal panorámico. La ciudad a sus pies."}]},
 "l20a": {"type": "search", "bg": "consejo", "flag": "searched_l20a", "then_dialogue": true,
-	"intro": "LA SALA DEL CONSEJO. La cupula al completo. Esta vez, que quede grabado.",
-	"clue": {"title": "La grabadora oculta", "text": "Encajada bajo el borde de la mesa del consejo, una grabadora que alguien dejo corriendo. La prueba definitiva puede estar aqui."},
-	"reveal": "Anotado. Puede que la prueba definitiva ya se este grabando.",
+	"intro": "LA SALA DEL CONSEJO. La cúpula al completo. Esta vez, que quede grabado.",
+	"clue": {"title": "La grabadora oculta", "text": "Encajada bajo el borde de la mesa del consejo, una grabadora que alguien dejó corriendo. La prueba definitiva puede estar aquí."},
+	"reveal": "Anotado. Puede que la prueba definitiva ya se esté grabando.",
 	"hotspots": [
 		{"pos": Vector2(0.45, 0.88), "r": 30, "target": true, "text": "Bajo el borde de la mesa, una grabadora dejada corriendo."},
-		{"pos": Vector2(0.50, 0.70), "r": 28, "text": "Carpetas repartidas por la mesa. Orden del dia."},
+		{"pos": Vector2(0.50, 0.70), "r": 28, "text": "Carpetas repartidas por la mesa. Orden del día."},
 		{"pos": Vector2(0.65, 0.82), "r": 28, "text": "Una tablet encendida. Salvapantallas corporativo."},
-		{"pos": Vector2(0.15, 0.72), "r": 26, "text": "Butacas de cuero. Vacias, por ahora."}]},
+		{"pos": Vector2(0.15, 0.72), "r": 26, "text": "Butacas de cuero. Vacías, por ahora."}]},
 }
 
 static func interact_data(id: String) -> Dictionary:
@@ -2247,12 +2247,12 @@ static func has_interact(id: String) -> bool:
 const S3 := {
 # --- Cap. 0 · TUTORIAL (enseña el bucle de juego) ---
 "brief0": {"bg": "comisaria", "flag": "done_brief0", "beats": [
-	{"who": "narrador", "text": "Bienvenido a sOC. Esto es el CAPÍTULO 0: el tutorial. Aquí vas a aprender a jugar paso a paso. Toca la pantalla (o haz clic) para pasar cada línea de texto."},
+	{"who": "narrador", "text": "Bienvenido a sOC Neón y Ceniza. Esto es el CAPÍTULO 0: el tutorial. Aquí vas a aprender a jugar paso a paso. Toca la pantalla (o haz clic) para pasar cada línea de texto."},
 	{"who": "narrador", "text": "Estás en la COMISARÍA, tu base de operaciones. Alguien va a hablarte..."},
 	{"who": "nunez", "text": "Buenas noches. Soy el sargento Núñez. Trabajo aquí, en la comisaría, y voy a ser tu apoyo durante todo el juego."},
 	{"who": "narrador", "text": "» Ese es el SARGENTO NÚÑEZ. Cuando un personaje habla, ves su RETRATO a un lado de la pantalla y su NOMBRE encima del texto."},
-	{"who": "detective", "text": "Y yo soy Nora Vega. Detective. La que se va a patear cada caso hasta el fondo, caiga quien caiga."},
-	{"who": "narrador", "text": "» Ella es NORA VEGA, la PROTAGONISTA: a la que acompañas durante todo el juego. Su retrato aparece al OTRO lado cuando habla ella."},
+	{"who": "detective", "text": "Y yo soy Lucía Vega. Detective. La que se va a patear cada caso hasta el fondo, caiga quien caiga."},
+	{"who": "narrador", "text": "» Ella es LUCÍA VEGA, la PROTAGONISTA: a la que acompañas durante todo el juego. Su retrato aparece al OTRO lado cuando habla ella."},
 	{"who": "nunez", "text": "El trabajo es fácil de entender: la ciudad es un MAPA con lugares marcados. Vas a un lugar, hablas con la gente y sacas PISTAS. Con las pistas, resuelves el caso."},
 	{"who": "detective", "text": "Empecemos por lo básico. En cuanto cerremos esta charla, volverás al mapa. Yo te voy guiando."},
 	{"who": "nunez", "text": "Y no te limitarás a leer: en cada sitio BUSCARÁS pistas en el escenario, EXAMINARÁS detalles de cerca, forzarás algún CANDADO, presentarás PRUEBAS para pillar una mentira y ATARÁS CABOS para deducir. Yo te guío en cada paso."},
@@ -2303,7 +2303,7 @@ const S3 := {
 	{"who": "detective", "text": "Sonia nunca me llama por una sobredosis normal. Voy a la morgue."}]},
 "l7a": {"bg": "morgue", "flag": "done_l7a", "clue": {"title": "El fármaco Somnia", "text": "En la sangre de la víctima, un fármaco experimental sin nombre comercial: 'Somnia'."}, "beats": [
 	{"who": "narrador", "text": "La morgue municipal es fría y blanca. Sonia, tu mejor amiga desde la academia, te espera con dos cafés y una carpeta."},
-	{"who": "sonia", "text": "Nora. Mira esto. Un compuesto que no está en ningún vademécum. Lo he llamado 'Somnia' porque literalmente apaga el cerebro sin apagar el cuerpo."},
+	{"who": "sonia", "text": "Lucía. Mira esto. Un compuesto que no está en ningún vademécum. Lo he llamado 'Somnia' porque literalmente apaga el cerebro sin apagar el cuerpo."},
 	{"who": "sonia", "text": "Es lo que las tenía dóciles durante los secuestros. Y es carísimo de fabricar. Esto no lo cocina un camello en un garaje: esto sale de un laboratorio de verdad."},
 	{"who": "detective", "text": "Un fármaco de diseño. Alguien con bata y presupuesto. El caso no se cerró con Vaultier: solo le vimos la punta."}], "revisit": "Somnia. Lo que las dormía. Sonia dice que sale de un laboratorio, no de un garaje."},
 "rh7": {"bg": "comisaria", "flag": "done_rh7", "clues": [
@@ -2312,7 +2312,7 @@ const S3 := {
 	{"title": "La enfermera despedida", "text": "Una enfermera con rencor al hospital; sisaba gasas, no fármacos de diseño.", "false": true},
 	{"title": "El químico jubilado", "text": "Un viejo químico con laboratorio casero: solo destila orujo de contrabando.", "false": true},
 	{"title": "El curandero", "text": "Un curandero que 'cura el sueño' con valeriana. Nada químico ni criminal.", "false": true}], "beats": [
-	{"who": "narrador", "text": "La pizarra se llena de sospechosos fáciles para una droga rara. Nora los va tachando uno a uno en una tarde larga de teléfono."},
+	{"who": "narrador", "text": "La pizarra se llena de sospechosos fáciles para una droga rara. Lucía los va tachando uno a uno en una tarde larga de teléfono."},
 	{"who": "detective", "text": "El camello no llega, el veterinario está limpio, la enfermera roba gasas, el químico hace orujo y el curandero, valeriana."},
 	{"who": "detective", "text": "Cinco callejones sin salida. Somnia no la fabrica un aficionado. Vuelvo al hilo bueno: el laboratorio."}], "revisit": "Cinco pistas fáciles, cinco callejones. Somnia sale de un laboratorio, no de un garaje."},
 "l7b": {"bg": "hospital", "flag": "done_l7b", "clue": {"title": "El médico que receta", "text": "Un tal Dr. Kessler firmó recetas de un 'ansiolítico en pruebas' a varias de las víctimas."}, "beats": [
@@ -2329,11 +2329,11 @@ const S3 := {
 	{"who": "nunez", "text": "Así que las desapariciones eran... ¿una cantera? ¿Se las llevaban para probar un fármaco?"},
 	{"who": "detective", "text": "Eso parece. Vaultier vendía la 'materia prima'. Pero quien fabrica Somnia está por encima de todos ellos."},
 	{"who": "detective", "text": "Y hay algo que no le he contado, Núñez. Ese fármaco... lo he visto antes. En casa de mi hermano Diego."},
-	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 7 —  El caso ya no son unas mujeres: es una droga. Y el hilo acaba de meterse en la propia familia de Nora."}]},
+	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 7 —  El caso ya no son unas mujeres: es una droga. Y el hilo acaba de meterse en la propia familia de Lucía."}]},
 
 # --- Cap. 8 · El hermano ---
 "brief8": {"bg": "comisaria", "flag": "done_brief8", "beats": [
-	{"who": "narrador", "text": "La comisaría a las tres de la mañana es un pasillo de fluorescentes que zumban y cafés olvidados. Nora tiene sobre la mesa el folleto que sacó del sótano: 'Proyecto Somnia'. La misma palabra que su hermano lleva meses repitiendo sin darse cuenta."},
+	{"who": "narrador", "text": "La comisaría a las tres de la mañana es un pasillo de fluorescentes que zumban y cafés olvidados. Lucía tiene sobre la mesa el folleto que sacó del sótano: 'Proyecto Somnia'. La misma palabra que su hermano lleva meses repitiendo sin darse cuenta."},
 	{"who": "detective", "text": "Somnia. Lo he oído en mi propia familia. Diego, mi hermano pequeño, toma 'algo para dormir' desde el invierno. 'Unas pastillas nuevas, gratis', decía. Yo no escuché. Estaba en el caso."},
 	{"who": "nunez", "text": "Detective Vega, párese un segundo. Si el nombre de su caso ha entrado en la casa de su hermano, esto ya no es una investigación: es una herida. Y con una herida abierta se cometen errores."},
 	{"who": "detective", "text": "Lo sé. Por eso quiero hacerlo bien. Necesito ver a Diego, ver esas pastillas, y necesito que quede fuera de mi informe hasta que sepa qué es. Si esto es lo que temo, es un testigo. Y si es peor, es una víctima."},
@@ -2348,33 +2348,33 @@ const S3 := {
 	{"who": "detective", "text": "(Cuarenta minutos en coche hasta su piso. Cuarenta minutos para decidir si voy a llamar a su puerta como policía o como su hermana mayor. No lo tengo claro, y eso ya me da miedo.)", "side": "right"}], "revisit": "Tengo que ver a Diego. Su 'medicación' tiene el nombre del caso: Somnia."},
 "l8a": {"bg": "piso_diego", "flag": "done_l8a", "clue": {"title": "El paciente cero", "text": "Diego consume Somnia; se la dieron 'gratis' en un ensayo clínico para insomnes."}, "beats": [
 	{"who": "narrador", "text": "El piso de Diego huele a cerrado y a café recalentado. Las persianas bajadas a mediodía, ropa por el suelo, un cerco de tazas en la mesa. Tu hermano pequeño tarda en abrir, y cuando lo hace, no es él: es una versión con diez años de más y las ojeras hasta el mentón."},
-	{"who": "diego", "text": "¿Nora? Joder, ¿qué hora es? No... no es buen momento. Llevo una racha mala otra vez. Bueno, mala menos, desde las pastillas nuevas. Esas sí funcionan, hermana. Esas me apagan como a una lámpara."},
+	{"who": "diego", "text": "¿Lucía? Joder, ¿qué hora es? No... no es buen momento. Llevo una racha mala otra vez. Bueno, mala menos, desde las pastillas nuevas. Esas sí funcionan, hermana. Esas me apagan como a una lámpara."},
 	{"who": "detective", "text": "Diego, mírame. ¿Cuándo dormiste de verdad por última vez sin ellas?"},
 	{"who": "diego", "text": "No sé. ¿Septiembre? Da igual, ya no hace falta. Me metí en un ensayo para el insomnio. Gratis. Encima te pagan por ir a las revisiones. A mí, que no me llega el mes. Me pareció un regalo."},
 	{"who": "detective", "text": "Enséñame el bote. Y el folleto. Todo lo que te dieran. Ahora, Diego."},
 	{"who": "narrador", "text": "Rebusca en un cajón y te tiende un frasco ámbar sin etiqueta de farmacia, solo un código y un logo diminuto: una serpiente enroscada en una copa. El mismo que viste bordado en el terciopelo de la capilla."},
 	{"who": "detective", "text": "(La serpiente en la copa. Aquí, en la mesilla de mi hermano. El caso ha estado durmiendo en esta casa todo el invierno y yo sin verlo.)", "side": "right"},
-	{"who": "diego", "text": "Pones la cara de policía, Nora. No la de hermana. Me estás asustando. Son solo pastillas para dormir."},
+	{"who": "diego", "text": "Pones la cara de policía, Lucía. No la de hermana. Me estás asustando. Son solo pastillas para dormir."},
 	{"choices": [
 		{"text": "Decírselo de golpe, sin adornos", "then": [
 			{"who": "detective", "text": "Diego, esa droga es la que usaban para dormir a las mujeres que secuestraban. La misma. Te has metido en la boca del lobo y te han pagado por entrar."},
-			{"who": "diego", "text": "No... no me jodas, Nora. Yo solo quería dormir. Fui a una clínica limpia, con batas blancas, con papeles. Firmé cosas. ¿Cómo iba a...?"},
-			{"who": "detective", "text": "No es culpa tuya. Los eligieron así: gente cansada, sola, que firmaría lo que fuera por una noche de sueño. Escúchame: se acabaron las pastillas desde este segundo."}]},
+			{"who": "diego", "text": "No... no me jodas, Lucía. Yo solo quería dormir. Fui a una clínica limpia, con batas blancas, con papeles. Firmé cosas. ¿Cómo iba a...?"},
+			{"who": "detective", "text": "La culpa no es tuya. Los eligieron así: gente cansada, sola, que firmaría lo que fuera por una noche de sueño. Escúchame: se acabaron las pastillas desde este segundo."}]},
 		{"text": "Protegerlo primero, explicarle después", "then": [
 			{"who": "detective", "text": "Necesito que confíes en mí y tires ese bote a la basura ahora mismo. Luego te lo explico entero. Pero no tomas una más."},
-			{"who": "diego", "text": "¿Y si vuelven las noches en blanco? Tú no sabes lo que es, Nora. Es estar muerto pero despierto."},
+			{"who": "diego", "text": "¿Y si vuelven las noches en blanco? Tú no sabes lo que es, Lucía. Es estar muerto pero despierto."},
 			{"who": "detective", "text": "Lo sé mejor de lo que crees. Y aun así: ni una más. Prefiero verte sin dormir que no verte."}]}]},
 	{"who": "diego", "text": "Vale. Vale. Me das miedo, pero te hago caso. Siempre te hago caso, hermana mayor."},
 	{"who": "detective", "text": "Una cosa más. La dirección de esa clínica. La necesito. Y necesito que no vuelvas por allí ni para devolver el frasco."},
 	{"who": "narrador", "text": "Diego copia una dirección en un papel con mano temblorosa. Al dártelo, te agarra la muñeca un segundo, como cuando era niño y había tormenta."},
-	{"who": "diego", "text": "Cógelos, Nora. A los que hacen esto. Cógelos por mí y por todos los que firmaron pensando que era un regalo."}], "revisit": "Diego es, sin saberlo, un sujeto de prueba de Somnia. Mi propio hermano, paciente cero en mi propia casa."},
+	{"who": "diego", "text": "Cógelos, Lucía. A los que hacen esto. Cógelos por mí y por todos los que firmaron pensando que era un regalo."}], "revisit": "Diego es, sin saberlo, un sujeto de prueba de Somnia. Mi propio hermano, paciente cero en mi propia casa."},
 "rh8": {"bg": "tienda_dealer", "flag": "done_rh8", "clues": [
 	{"title": "El fanfarrón", "text": "Un vendedor que presumía de surtir Somnia; solo revende vitaminas caras.", "false": true},
 	{"title": "El compañero de piso", "text": "El compañero de piso de Diego, sospechoso por vivir con él; está más enganchado que nadie.", "false": true},
 	{"title": "La web milagro", "text": "Una web que vende 'sueño profundo' por correo: azúcar glas en cápsulas.", "false": true},
 	{"title": "El médico de guardia", "text": "El médico que ingresó a Diego una vez; ni recuerda su nombre.", "false": true},
 	{"title": "El foro de insomnes", "text": "Un foro donde se recomiendan la 'pastilla mágica'; víctimas, no culpables.", "false": true}], "beats": [
-	{"who": "narrador", "text": "Antes de la clínica, Nora tira de los hilos fáciles: los que cualquiera seguiría. Una trastienda de barrio que huele a incienso barato y a mentiras. El dueño vende de todo y sabe de nada."},
+	{"who": "narrador", "text": "Antes de la clínica, Lucía tira de los hilos fáciles: los que cualquiera seguiría. Una trastienda de barrio que huele a incienso barato y a mentiras. El dueño vende de todo y sabe de nada."},
 	{"who": "detective", "text": "Cinco pistas que apuntan a Somnia. Vamos a ver cuántas aguantan un empujón."},
 	{"who": "narrador", "text": "El fanfarrón que presume de surtirla resulta que revende vitaminas caras en frascos bonitos. El compañero de piso de Diego, tan sospechoso por convivencia, está más roto por las pastillas que nadie: otra víctima."},
 	{"who": "detective", "text": "La web milagro manda azúcar glas en cápsulas contra reembolso. El médico de guardia que ingresó a Diego una vez ni recuerda su cara. Y el foro de insomnes solo es un coro de desesperados recomendándose veneno."},
@@ -2384,7 +2384,7 @@ const S3 := {
 	{"who": "narrador", "text": "La dirección del folleto te lleva a un edificio pulcro en una calle sin vida: cristales espejados, jardinera nueva, un timbre sin nombre. Demasiado limpio para un barrio así. Y cerrado a cal y canto."},
 	{"who": "detective", "text": "Sin placa, sin licencia a la vista, sin horario. Una clínica que hace ensayos con personas y no aparece en ningún registro sanitario. Fantasma. Igual que las mujeres."},
 	{"who": "narrador", "text": "Pegas la cara al cristal. Dentro se adivinan camillas, un mostrador vacío, un pasillo que se hunde en negro. En la puerta, una pegatina medio arrancada: la serpiente en la copa."},
-	{"who": "detective", "text": "Está ahí. Todo está ahí dentro. Y no puedo tocar el pomo."},
+	{"who": "detective", "text": "Está ahí. Todo está ahí dentro. Y lo único que me separa es un pomo que no pienso tocar. Todavía."},
 	{"choices": [
 		{"text": "Forzar la entrada ya, sin orden", "then": [
 			{"who": "detective", "text": "(Un empujón y estoy dentro. Y mañana un abogado de mil euros la hora tira todo lo que encuentre a la basura por 'prueba ilícita'. Justo lo que quieren.)", "side": "right"},
@@ -2392,9 +2392,9 @@ const S3 := {
 		{"text": "Llamar a Clara y hacerlo legal", "then": [
 			{"who": "detective", "text": "Necesito una orden exprés y a alguien que sepa moverla entre jueces de guardia. Necesito a Clara."},
 			{"who": "narrador", "text": "Marcas el número que juraste no volver a marcar. Tres tonos. Su voz, igual que la recordabas."},
-			{"who": "clara", "text": "¿Nora? Son las cuatro de la mañana. O te has muerto o me necesitas para algo turbio. ¿Cuál de las dos?"},
+			{"who": "clara", "text": "¿Lucía? Son las cuatro de la mañana. O te has muerto o me necesitas para algo turbio. ¿Cuál de las dos?"},
 			{"who": "detective", "text": "La segunda. Tengo una clínica fantasma llena de pruebas y ni un papel para entrar. ¿Me consigues la orden?"},
-			{"who": "clara", "text": "...Dame dos horas y un juez que me deba un favor. Y, Nora: cuando esto acabe, tú y yo tenemos una conversación pendiente que no es sobre órdenes judiciales."}]}]},
+			{"who": "clara", "text": "...Dame dos horas y un juez que me deba un favor. Y, Lucía: cuando esto acabe, tú y yo tenemos una conversación pendiente que no es sobre órdenes judiciales."}]}]},
 	{"who": "detective", "text": "Dos horas. Que dentro no muevan nada. Voy a por lo único que puede tumbar a esta gente: hacerlo todo por el libro."}], "revisit": "La clínica del ensayo es un fantasma legal. Con la orden de Clara puedo entrar sin que se caiga en el juicio."},
 "fin8": {"bg": "sala_ensayos", "flag": "cap8_completo", "clue": {"title": "Ensayos con personas", "text": "Dentro: historiales de decenas de 'voluntarios' insomnes, muchos ya desaparecidos."}, "beats": [
 	{"who": "narrador", "text": "Con la orden en la mano y Clara detrás vigilando cada paso, la puerta se abre. Por fuera, clínica. Por dentro, laboratorio: camillas con correas, monitores apagados, neveras llenas de viales ámbar con la serpiente impresa."},
@@ -2408,7 +2408,7 @@ const S3 := {
 		{"text": "Buscar la carpeta de Diego primero", "then": [
 			{"who": "narrador", "text": "Tus dedos encuentran su nombre antes de que lo decidas: 'Vega, Diego'. Dosis crecientes. Y en la última línea, una anotación reciente: 'candidato a fase 2'."},
 			{"who": "detective", "text": "Fase 2. Iban a subirlo de fase. A mi hermano. Un mes más y su carpeta tendría una cruz.", "side": "right"},
-			{"who": "clara", "text": "Nora. Respira. Está vivo y está fuera. Ahora usa esa rabia para lo que sirve: para que esto no se caiga."}]}]},
+			{"who": "clara", "text": "Lucía. Respira. Está vivo y está fuera. Ahora usa esa rabia para lo que sirve: para que esto no se caiga."}]}]},
 	{"who": "narrador", "text": "Cotejas la lista con los archivos abiertos de la comisaría. Un tercio de esos 'voluntarios' constan como desaparecidos sin resolver. Los mismos nombres. Los mismos meses."},
 	{"who": "detective", "text": "No secuestraban para vender. Secuestraban para PROBAR. Las desapariciones no eran el negocio: eran el residuo. El sótano sucio de un ensayo clínico con fachada de caridad."}], "revisit": "La clínica probaba Somnia con desaparecidos. Es un ensayo criminal con fachada médica, y un tercio de los sujetos son desaparecidos de mis archivos."},
 "cierre8": {"bg": "comisaria", "flag": "done_cierre8", "beats": [
@@ -2416,13 +2416,13 @@ const S3 := {
 	{"who": "detective", "text": "Diego está fuera del ensayo, vigilado y durmiendo mal, que es lo mejor que le podía pasar. Pero es uno de cientos, Núñez. Esto no lo monta un médico loco en un garaje."},
 	{"who": "nunez", "text": "No. Neveras industriales, viales en serie, una clínica pantalla, una fundación que lava el dinero... Ensayos ilegales a esta escala solo los mueve una empresa con laboratorios. Una farmacéutica."},
 	{"who": "detective", "text": "La serpiente en la copa no es el símbolo de un asesino. Es un logo corporativo. Alguien firma nóminas debajo de esa serpiente."},
-	{"who": "clara", "text": "Y si es una empresa, tiene sociedades, contratos, consejo. Un rastro de papel que se puede seguir hasta arriba. Ahí sí sé nadar yo. Cuenta conmigo, Nora. De lleno."},
+	{"who": "clara", "text": "Y si es una empresa, tiene sociedades, contratos, consejo. Un rastro de papel que se puede seguir hasta arriba. Ahí sí sé nadar yo. Cuenta conmigo, Lucía. De lleno."},
 	{"who": "detective", "text": "Entonces dejamos de perseguir sombras en el barrio y empezamos a perseguir una firma. Buscamos la empresa detrás de la serpiente."},
-	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 8 —  El hermano de Nora era una cobaya. Detrás de la clínica fantasma ya no hay un monstruo: hay una empresa. Y las empresas dejan huellas."}]},
+	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 8 —  El hermano de Lucía era una cobaya. Detrás de la clínica fantasma ya no hay un monstruo: hay una empresa. Y las empresas dejan huellas."}]},
 
 # --- Cap. 9 · La clínica fantasma ---
 "brief9": {"bg": "comisaria", "flag": "done_brief9", "beats": [
-	{"who": "narrador", "text": "Sobre la pizarra, Núñez ha escrito una sola palabra dentro de un círculo: EMPRESA. Alrededor, las carpetas de la clínica. Nora la mira como quien mira un muro demasiado alto."},
+	{"who": "narrador", "text": "Sobre la pizarra, Núñez ha escrito una sola palabra dentro de un círculo: EMPRESA. Alrededor, las carpetas de la clínica. Lucía la mira como quien mira un muro demasiado alto."},
 	{"who": "nunez", "text": "Para tocar a una farmacéutica que cotiza en bolsa no basta con una placa y buena voluntad. Necesita blindaje legal, detective Vega. Del bueno. Del que no se arruga ante un bufete de treinta abogados."},
 	{"who": "detective", "text": "Sé lo que va a decir, Núñez, y la respuesta es no."},
 	{"who": "nunez", "text": "Usted conoce a la mejor abogada de esta ciudad. Da igual que además sea su ex. Los papeles no saben de corazones rotos."},
@@ -2441,7 +2441,7 @@ const S3 := {
 	{"who": "clara", "text": "Siguiendo el dinero y las firmas hacia arriba, capa por capa. Yo sé nadar en ese barro. Te ayudo."},
 	{"choices": [
 		{"text": "«Gracias, Clara. De verdad.»", "then": [
-			{"who": "detective", "text": "Gracias. De verdad. Sé lo que te estoy pidiendo y a quién."},
+			{"who": "detective", "text": "Gracias. No lo digo a menudo, así que apúntatelo. Sé lo que te estoy pidiendo y a quién."},
 			{"who": "clara", "text": "No lo hago por ti, que quede claro. Lo hago por las que no pudieron firmar un 'no'. Pero el papeleo, esta vez, lo mando yo. Tú no mueves un dedo sin decírmelo."}]},
 		{"text": "«¿Por qué me ayudas, después de todo?»", "then": [
 			{"who": "detective", "text": "¿Por qué me ayudas, Clara? Después de cómo acabamos."},
@@ -2453,11 +2453,11 @@ const S3 := {
 	{"title": "La recepcionista", "text": "La recepcionista de la clínica fantasma; una temporal que no duró ni un mes.", "false": true},
 	{"title": "El casero", "text": "El dueño del local de la clínica; alquiló a una sociedad pantalla y no preguntó.", "false": true},
 	{"title": "El repartidor", "text": "El mensajero que llevaba las cajas; ni sabe qué transportaba.", "false": true}], "beats": [
-	{"who": "narrador", "text": "El promotor se esconde tras un local de inscripción de voluntarios, de esos con cartel de buena gente y papeles de nadie. Con Clara al lado, Nora interroga a los cinco nombres que rodean la clínica."},
+	{"who": "narrador", "text": "El promotor se esconde tras un local de inscripción de voluntarios, de esos con cartel de buena gente y papeles de nadie. Con Clara al lado, Lucía interroga a los cinco nombres que rodean la clínica."},
 	{"who": "clara", "text": "Antes de subir, quitemos la hojarasca. Cinco personas parecen saber algo. Veamos si alguna es el hueso o si son todas cáscara."},
 	{"who": "narrador", "text": "El voluntario profesional sale en cuatro ensayos distintos: alquila su brazo por dinero, no fabrica nada. El notario que valida los consentimientos, sencillamente, no existe: un colegiado inventado para estampar firmas."},
 	{"who": "detective", "text": "La recepcionista fue una temporal que no duró ni un mes y no vio nada. El casero alquiló a una sociedad pantalla y no preguntó. El repartidor llevaba las cajas sin saber qué transportaba."},
-	{"who": "clara", "text": "Capas de cebolla, Nora. Cada una puesta a propósito para que llores un poco y te rindas antes de llegar al centro. Ninguno es el promotor."},
+	{"who": "clara", "text": "Capas de cebolla, Lucía. Cada una puesta a propósito para que llores un poco y te rindas antes de llegar al centro. Ninguno es el promotor."},
 	{"who": "detective", "text": "Cinco tapaderas. Pero toda cáscara protege un fruto. Las siglas del pie de página, N.P., ese es el hueso. Sigamos el papel, no a la gente."}], "revisit": "Cinco tapaderas alrededor de la clínica. El hueso es el promotor: unas siglas, N.P."},
 "l9b": {"bg": "centro", "flag": "done_l9b", "clue": {"title": "El consentimiento falso", "text": "Los formularios de consentimiento están firmados por un notario inexistente y un promotor con siglas: N.P."}, "beats": [
 	{"who": "narrador", "text": "En una oficina alquilada del centro de negocios, Clara despliega sobre la mesa decenas de consentimientos y los cruza con el registro mercantil. Trabaja rápido, como quien desactiva una bomba."},
@@ -2472,11 +2472,11 @@ const S3 := {
 	{"who": "detective", "text": "Nyxos Pharma. Por fin la serpiente tiene apellido. Ya no persigo a un encapuchado, ni a un mecenas, ni a un médico asustado: persigo a una empresa entera, con nombre, con logo y con nóminas."},
 	{"choices": [
 		{"text": "Sentir el peso de lo que empieza", "then": [
-			{"who": "detective", "text": "(Llevo meses tirando de un hilo en la oscuridad y resulta que el hilo salía de un rascacielos con el logo iluminado. Qué pequeña me siento de repente.)", "side": "right"},
+			{"who": "detective", "text": "(Llevo meses tirando de un hilo en la oscuridad y resulta que el hilo salía de un rascacielos con el logo iluminado. Alto, sí. Mejor: más se oye cuando cae.)", "side": "right"},
 			{"who": "clara", "text": "Ese silencio tuyo lo conozco. Es el de antes de una guerra. Y esta la vas a empezar contra Nyxos."}]},
 		{"text": "Ir a por ellos sin dudar", "then": [
 			{"who": "detective", "text": "Grande o no, tiene un nombre. Y un nombre se lleva a un juez. Voy a por ellos."},
-			{"who": "clara", "text": "Nora, escúchame. Nyxos cotiza en bolsa. Tiene más abogados que el Estado y amigos en sitios que ni imaginas. Esto no es un caso. Es una guerra."}]}]},
+			{"who": "clara", "text": "Lucía, escúchame. Nyxos cotiza en bolsa. Tiene más abogados que el Estado y amigos en sitios que ni imaginas. Esto no es un caso. Es una guerra."}]}]},
 	{"who": "detective", "text": "Pues que sea guerra. Pero limpia, blindada y con papeles. Contigo delante y yo detrás rompiendo puertas solo cuando tú me digas."}], "revisit": "La serpiente tiene nombre: Nyxos Pharma. Una farmacéutica que cotiza en bolsa. Empieza la guerra."},
 "cierre9": {"bg": "comisaria", "flag": "done_cierre9", "beats": [
 	{"who": "narrador", "text": "En la comisaría, el nombre 'Nyxos' cae sobre la mesa como una piedra en un estanque. Núñez deja el café a medias."},
@@ -2484,14 +2484,14 @@ const S3 := {
 	{"who": "detective", "text": "Y aun así. Fabrican Somnia, promueven ensayos ilegales y se surten de las desaparecidas de nuestros propios archivos. El tamaño no cambia lo que son."},
 	{"who": "clara", "text": "Pero cambia cómo hay que cazarlos. A una empresa no la esposas: la desmontas. Sociedad por sociedad, contrato por contrato, hasta llegar a quien firma de verdad. El siguiente paso son sus laboratorios."},
 	{"who": "detective", "text": "Entonces a por los laboratorios. Quiero ver dónde fabrican la serpiente."},
-	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 9 —  La sombra tiene por fin nombre en un logo: Nyxos Pharma. Y es gigante. Nora acaba de declararle la guerra a media ciudad."}]},
+	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 9 —  La sombra tiene por fin nombre en un logo: Nyxos Pharma. Y es gigante. Lucía acaba de declararle la guerra a media ciudad."}]},
 
 # --- Cap. 10 · El laboratorio ---
 "brief10": {"bg": "comisaria", "flag": "done_brief10", "beats": [
 	{"who": "narrador", "text": "Sobre el mapa de la ciudad, Núñez clava una chincheta en el polígono nuevo, la zona de cristal y hormigón donde el dinero se pone corbata. El laboratorio central de Nyxos brilla ahí como un diente de oro."},
 	{"who": "nunez", "text": "Ahí lo tiene. Laboratorio central de Nyxos. Legal hasta la última baldosa, con visitas guiadas y folletos. Pero un edificio que enseña tanto suele esconder un piso que no enseña."},
 	{"who": "detective", "text": "Los ensayos no se hacen solos. En algún sitio fabrican el Somnia y en algún sitio guardan a los que lo prueban. Voy a colarme con una inspección de rutina y a mirar debajo de las batas blancas."},
-	{"who": "clara", "text": "Inspección administrativa, Nora, no allanamiento. Tú miras lo que te enseñan y lo que quede a la vista. Nada de forzar. Si ven que buscas el sótano, te sacan y avisan a los de arriba."},
+	{"who": "clara", "text": "Inspección administrativa, Lucía, no allanamiento. Tú miras lo que te enseñan y lo que quede a la vista. Nada de forzar. Si ven que buscas el sótano, te sacan y avisan a los de arriba."},
 	{"who": "detective", "text": "Miro lo que quede a la vista. Y confío en que dejen a la vista más de lo que creen."}], "revisit": "El laboratorio central de Nyxos, en la zona de negocios. Legal por fuera; el sótano es lo que importa."},
 "l10a": {"bg": "laboratorio", "flag": "done_l10a", "clue": {"title": "La marca Nyxos", "text": "El Somnia se fabrica en serie en el laboratorio; lotes numerados como 'producto'."}, "beats": [
 	{"who": "narrador", "text": "El laboratorio de Nyxos es un templo de acero y luz blanca sin sombras. Batas, guantes, suelos que rechinan de limpios. Con la excusa de la inspección, una relaciones públicas de sonrisa perfecta te pasea por las plantas 'de visita'."},
@@ -2505,7 +2505,7 @@ const S3 := {
 	{"title": "La becaria de calidad", "text": "Firma los controles sin mirar; tiene miedo a que la echen, no culpa.", "false": true},
 	{"title": "El transportista", "text": "Lleva los lotes a otras sedes; cree que son 'muestras médicas'.", "false": true},
 	{"title": "El sindicalista", "text": "Denuncia a la empresa a gritos; por horas extra, no por los ensayos.", "false": true}], "beats": [
-	{"who": "narrador", "text": "En la nave de producción, cinco trabajadores se ponen nerviosos al ver la placa. Nora los aparta uno a uno, entre el ruido de las máquinas."},
+	{"who": "narrador", "text": "En la nave de producción, cinco trabajadores se ponen nerviosos al ver la placa. Lucía los aparta uno a uno, entre el ruido de las máquinas."},
 	{"who": "detective", "text": "Cuando la gente tiene algo que esconder, se le nota. Vamos a ver qué esconden estos cinco."},
 	{"who": "narrador", "text": "El jefe de planta grita órdenes y aprieta tuercas: cumple la orden de producción y no pregunta qué produce. El de mantenimiento tiene llaves de todo y no lee una sola etiqueta. La becaria de calidad firma controles sin mirar, muerta de miedo a que la echen."},
 	{"who": "detective", "text": "El transportista cree que lleva 'muestras médicas' a otras sedes. Y el sindicalista, que berrea contra la empresa, lo hace por las horas extra, no por lo que se fabrica."},
@@ -2513,10 +2513,10 @@ const S3 := {
 	{"who": "detective", "text": "El mando está arriba, en los despachos con vistas. Pero para subir necesito una puerta que alguien de dentro me deje entornada. Y creo que sé quién."}], "revisit": "Cinco empleados, cinco ejecutores que no deciden nada. El mando está arriba, no en la planta."},
 "l10b": {"bg": "planta", "flag": "done_l10b", "clue": {"title": "El lote humano", "text": "Marco, seguridad de Nyxos, deja ver sin querer un registro: los 'lotes de prueba' llevan números de persona."}, "beats": [
 	{"who": "narrador", "text": "En el control de seguridad, tras una pared de monitores, hay una cara que no esperabas: Marco. De tu misma promoción en la academia. Colgó la placa hace años por un sueldo que la placa no daba."},
-	{"who": "marco", "text": "¿Nora Vega? No me jodas. La última persona que esperaba ver con un carnet de visitante colgado del cuello. Sabes que no debería dejarte pasar de este mostrador, ¿verdad?"},
+	{"who": "marco", "text": "¿Lucía Vega? No me jodas. La última persona que esperaba ver con un carnet de visitante colgado del cuello. Sabes que no debería dejarte pasar de este mostrador, ¿verdad?"},
 	{"who": "detective", "text": "Y tú sabes qué se prueba en la casa que vigilas, ¿verdad, Marco? Ahí, en tu pantalla. Los 'lotes de prueba'. Esos números no empiezan por SOM como las cajas. Empiezan por PX. Paciente. Persona."},
 	{"who": "narrador", "text": "Marco tapa la pantalla con el cuerpo, demasiado tarde. En su cara se pelean el uniforme y algo más viejo: el chaval que juró servir y proteger contigo."},
-	{"who": "marco", "text": "Yo solo vigilo puertas, Nora. No miro lo que hay detrás de ellas. Es la única forma de cobrar a fin de mes y seguir durmiendo. No me pidas que mire, porque entonces ya no puedo cerrar los ojos."},
+	{"who": "marco", "text": "Yo solo vigilo puertas, Lucía. No miro lo que hay detrás de ellas. Es la única forma de cobrar a fin de mes y seguir durmiendo. No me pidas que mire, porque entonces ya no puedo cerrar los ojos."},
 	{"choices": [
 		{"text": "Apretarle la conciencia", "then": [
 			{"who": "detective", "text": "¿Dormir? Marco, hay gente ahí abajo con un número en la muñeca que no va a volver a dormir en su vida. Tú y yo hicimos el mismo juramento el mismo día."},
@@ -2524,7 +2524,7 @@ const S3 := {
 			{"who": "detective", "text": "Nada de esto es justo. Por eso estoy aquí."}]},
 		{"text": "Darle tiempo, no forzarlo", "then": [
 			{"who": "detective", "text": "No te pido que hagas nada hoy. Solo que sepas que, cuando ya no puedas cerrar los ojos, sabes dónde encontrarme."},
-			{"who": "marco", "text": "...Vete, Nora. Por la salida de carga. Y no vuelvas por delante."}]}]},
+			{"who": "marco", "text": "...Vete, Lucía. Por la salida de carga. Y no vuelvas por delante."}]}]},
 	{"who": "detective", "text": "(Marco sabe. Y le pesa como una losa. Ese peso, algún día, lo pondrá de mi lado. Hoy solo me ha dejado una puerta entornada.)", "side": "right"}], "revisit": "Marco, en seguridad de Nyxos, sabe más de lo que dice. Los 'lotes de prueba' llevan números de persona."},
 "fin10": {"bg": "planta", "flag": "cap10_completo", "clue": {"title": "Cobayas con número", "text": "En la planta baja, celdas-laboratorio: personas reducidas a números de lote de Nyxos."}, "beats": [
 	{"who": "narrador", "text": "La puerta que Marco dejó entornada da a un montacargas de carga sin botones a la vista. Bajas más de lo que cabría esperar. Cuando se abre, el aire cambia: huele a desinfectante y a miedo. Una planta que no aparece en ningún plano."},
@@ -2546,7 +2546,7 @@ const S3 := {
 	{"who": "nunez", "text": "Protección política, detective Vega. Para operar así durante años hace falta que mucha gente con despacho mire a otro lado a cambio de algo. Permisos que se firman, inspecciones que no se hacen, denuncias que se pierden."},
 	{"who": "clara", "text": "Y eso, por asqueroso que sea, deja rastro: presupuestos, donaciones, favores. El siguiente paso no es una nave. Es un barrio de despachos caros. Hay que averiguar quién les cubre las espaldas desde el poder."},
 	{"who": "detective", "text": "Entonces subo. De la planta de las peceras a los despachos con vistas. Quiero los nombres de los que firman para no mirar."},
-	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 10 —  El laboratorio confirma el horror con rostro y número. Ahora Nora deja el subsuelo y sube a buscar a quienes lo protegen desde los despachos."}]},
+	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 10 —  El laboratorio confirma el horror con rostro y número. Ahora Lucía deja el subsuelo y sube a buscar a quienes lo protegen desde los despachos."}]},
 
 # --- Cap. 11 · El barrio alto ---
 "brief11": {"bg": "comisaria", "flag": "done_brief11", "beats": [
@@ -2575,7 +2575,7 @@ const S3 := {
 	{"title": "La asociación vecinal", "text": "Protesta por el ruido de las obras; nada que ver con los ensayos.", "false": true},
 	{"title": "El del catastro", "text": "Aceleró un registro por un sobre; corrupción de calderilla, no de sangre.", "false": true},
 	{"title": "El periodista comprado", "text": "Escribe elogios a Nyxos por dinero; vanidoso, no un cerebro.", "false": true}], "beats": [
-	{"who": "narrador", "text": "El barrio alto está lleno de sospechosos de guante blanco. Ninguno tiene sangre en las manos; todos tienen tinta. Nora los va cruzando con Rubén, que conoce a cada uno por su nombre de pila, su apodo y su precio exacto."},
+	{"who": "narrador", "text": "El barrio alto está lleno de sospechosos de guante blanco. Ninguno tiene sangre en las manos; todos tienen tinta. Lucía los va cruzando con Rubén, que conoce a cada uno por su nombre de pila, su apodo y su precio exacto."},
 	{"who": "detective", "text": "Cinco nombres que rodean a Nyxos y huelen mal. Vamos a ver cuál aguanta un empujón y cuál es solo humo perfumado."},
 	{"who": "ruben", "text": "El concejal rival hace ruido en los periódicos, pero es puro teatro: ataca a Nyxos para robarle votos, y no tiene ni un papel. El constructor levantó la sede, cobró su millonada y calló; ni sabe ni quiere saber qué pasa dentro de lo que edifica."},
 	{"who": "ruben", "text": "La asociación vecinal protesta por el polvo y las grúas a las siete de la mañana, no por lo que se cuece en el sótano. El del catastro aceleró un registro por un sobre de nada: corrupción de calderilla. Y el plumilla ese escribe alabanzas a Nyxos por dinero, pero es un vanidoso, no un cerebro."},
@@ -2583,12 +2583,12 @@ const S3 := {
 	{"who": "detective", "text": "El pez gordo es el que firmó la planta en tiempo récord: el concejal Vela, el de Urbanismo. El resto son ramas; él es el tronco. A por el tronco."}], "revisit": "Cinco corruptelas de barrio alto. La grande es el concejal Vela, que firmó la planta."},
 "l11b": {"bg": "cafe_ruben", "flag": "done_l11b", "clue": {"title": "El concejal comprado", "text": "Rubén, tu viejo mentor, señala al concejal de Urbanismo que aprobó en tiempo récord la planta de Nyxos."}, "beats": [
 	{"who": "narrador", "text": "El café de Rubén es de los que ya casi no quedan: barra de zinc, un futbolín viejo, la cafetera echando vapor como una locomotora cansada. Huele a achicoria y a tabaco de otra época. El inspector Rubén, el hombre que te enseñó el oficio, está jubilado, pero conserva el olfato intacto y media agenda de la ciudad guardada en la cabeza."},
-	{"who": "ruben", "text": "Nora, chiquilla. Cuánto pelo blanco te veo ya, igual que a mí. Siéntate, que las malas noticias se dan sentado. Sé lo que buscas antes de que abras la boca: se te nota en los ojos, como se me notaba a mí."},
+	{"who": "ruben", "text": "Lucía, chiquilla. Cuánto pelo blanco te veo ya, igual que a mí. Siéntate, que las malas noticias se dan sentado. Sé lo que buscas antes de que abras la boca: se te nota en los ojos, como se me notaba a mí."},
 	{"who": "detective", "text": "Necesito el nombre, Rubén. El que le abrió la puerta a Nyxos. El que convirtió dos años de expediente en un mes de trámite."},
 	{"who": "ruben", "text": "El que le firmó a Nyxos la planta en cuatro semanas, cuando lo normal son dos años de informes, es Vela, el de Urbanismo. Firmó como quien firma la lista de la compra. Y a la semana siguiente, la Fundación Nyxos le pagaba la campaña. Casualidades que se cobran en euros."},
 	{"who": "detective", "text": "¿Y por qué no salió nunca? ¿Cómo aguanta un tipo así tantos años a la vista de todos?"},
 	{"who": "narrador", "text": "Rubén remueve el café despacio, sin mirarte, con la cucharilla tintineando contra la loza. Cuando levanta la vista, hay en ella algo que no le habías visto: no miedo, cansancio de haber tenido miedo demasiado tiempo."},
-	{"who": "ruben", "text": "Porque cada vez que alguien lo intentó, lo trasladaron a un archivo, lo mandaron a un pueblo o lo jubilaron. A mí me jubilaron, Nora. No fue por la edad. Fue por preguntar por Vela una vez de más. Un día me llegó la carta de agradecimiento por mis servicios y se acabó."},
+	{"who": "ruben", "text": "Porque cada vez que alguien lo intentó, lo trasladaron a un archivo, lo mandaron a un pueblo o lo jubilaron. A mí me jubilaron, Lucía. No fue por la edad. Fue por preguntar por Vela una vez de más. Un día me llegó la carta de agradecimiento por mis servicios y se acabó."},
 	{"choices": [
 		{"text": "«No debiste callarte. Yo no voy a callarme.»", "then": [
 			{"who": "detective", "text": "Debiste seguir, Rubén. Aunque doliera. Yo no pienso guardarme este nombre en un cajón como te lo guardaste tú."},
@@ -2618,7 +2618,7 @@ const S3 := {
 			{"who": "detective", "text": "Lo sé mejor que usted. Pero también sé que el silencio no lo ha salvado a nadie de esta lista. Piénselo. Sabe dónde encontrarme antes de que lo encuentren a usted."}]}]},
 	{"who": "detective", "text": "'Pregunte arriba.' Es lo que dicen todos justo antes de que el hilo suba un piso más. La red institucional existe, tiene nombres, cobra por firmar y calla por dinero. Y protege a Nyxos entera desde una altura donde mi placa ya casi no se ve."}], "revisit": "Vela admitió los favores a Nyxos. Y volvió a apuntar hacia arriba: el consejo."},
 "cierre11": {"bg": "comisaria", "flag": "done_cierre11", "beats": [
-	{"who": "narrador", "text": "De vuelta en la comisaría, la lluvia ha arreciado y golpea los cristales como si quisiera entrar. Nora deja los papeles de la Fundación sobre la mesa de Núñez, que los repasa uno a uno, en silencio, con las gafas en la punta de la nariz."},
+	{"who": "narrador", "text": "De vuelta en la comisaría, la lluvia ha arreciado y golpea los cristales como si quisiera entrar. Lucía deja los papeles de la Fundación sobre la mesa de Núñez, que los repasa uno a uno, en silencio, con las gafas en la punta de la nariz."},
 	{"who": "detective", "text": "Nyxos compra permisos, campañas y silencios. Está enredada con media institución, Núñez. Vela firmó, cobró y ahora señala hacia arriba, como Marco, como todos. Cada uno es una pieza que jura que la culpa es de la de al lado."},
 	{"who": "nunez", "text": "Así se blinda el poder, detective Vega: repartiendo la culpa en trozos tan pequeños que ninguno cabe en una condena. Contra eso no vale un concejal asustado ni un montón de facturas de fundación. Un juez le dirá que todo es legal."},
 	{"who": "detective", "text": "Entonces dígame qué vale. Porque estoy subiendo escaleras y en cada rellano hay una puerta cerrada con un abogado detrás."},
@@ -2628,7 +2628,7 @@ const S3 := {
 
 # --- Cap. 12 · La filtración ---
 "brief12": {"bg": "comisaria", "flag": "done_brief12", "beats": [
-	{"who": "narrador", "text": "La comisaría a esa hora es un acuario de luz muerta. Núñez cuelga el teléfono despacio, como si pesara, y se queda mirando el auricular antes de girarse hacia Nora."},
+	{"who": "narrador", "text": "La comisaría a esa hora es un acuario de luz muerta. Núñez cuelga el teléfono despacio, como si pesara, y se queda mirando el auricular antes de girarse hacia Lucía."},
 	{"who": "nunez", "text": "El que quiere hablar es de dentro de Nyxos. No un becario ni un vigilante: un mando con despacho y con miedo. Ha llamado a la periodista, a Vera Lang, no a nosotros. Se fía más de una libreta que de una placa, y lo entiendo."},
 	{"who": "detective", "text": "Un directivo arrepentido. Después de meses arañando cáscara, alguien de dentro abre la puerta él solo. Suena demasiado bien, Núñez."},
 	{"who": "nunez", "text": "Por eso vaya rápido y vaya con cuidado. Esta gente no da segundas oportunidades: al que se arrepiente lo jubilan de forma definitiva. Si el hombre ha decidido hablar, ya está muerto de miedo, y con razón."},
@@ -2642,9 +2642,9 @@ const S3 := {
 	{"who": "detective", "text": "(Un mando intermedio. De los que firman sin mirar hasta que una noche, por fin, miran. Ojalá llegue yo antes que quien lo esté buscando.)", "side": "right"}], "revisit": "Hay un informante dentro de Nyxos. Vera Lang lo tiene. A la redacción."},
 "l12a": {"bg": "redaccion", "flag": "done_l12a", "clue": {"title": "El informante", "text": "Un directivo intermedio de Nyxos, arrepentido, promete entregar el 'protocolo Somnia' completo."}, "beats": [
 	{"who": "narrador", "text": "La redacción a medianoche es un campo de pantallas apagadas y ceniceros a escondidas. Vera Lang te espera en un cubículo del fondo, dos cafés fríos y las manos que no paran quietas. En su móvil, una grabación en bucle: una voz de hombre, distorsionada, que respira como si le costara."},
-	{"who": "periodista", "text": "Escúchalo, Nora. No es un chalado ni un resentido. Es alguien acostumbrado a mandar que de repente tiene pánico. Dice que es un mando intermedio, que ha visto lo que hay debajo de los informes bonitos y que no puede dormir."},
+	{"who": "periodista", "text": "Escúchalo, Lucía. No es un chalado ni un resentido. Es alguien acostumbrado a mandar que de repente tiene pánico. Dice que es un mando intermedio, que ha visto lo que hay debajo de los informes bonitos y que no puede dormir."},
 	{"who": "detective", "text": "¿Y qué ofrece exactamente? Palabras las tiene cualquiera."},
-	{"who": "periodista", "text": "El 'protocolo Somnia' entero. Qué hacen, a quién se lo hacen, qué dosis, qué pasa con los que ya no sirven. Y lo que más me quema: quién lo ordena. Nombres, no siglas. La cabeza, Nora, no la mano."},
+	{"who": "periodista", "text": "El 'protocolo Somnia' entero. Qué hacen, a quién se lo hacen, qué dosis, qué pasa con los que ya no sirven. Y lo que más me quema: quién lo ordena. Nombres, no siglas. La cabeza, Lucía, no la mano."},
 	{"who": "detective", "text": "Eso es el caso servido en bandeja de plata. Demasiada bandeja, quizá. ¿Cuándo y dónde entrega?"},
 	{"who": "periodista", "text": "Mañana, en el aparcamiento de las oficinas. Eligió él el sitio: subterráneo, sin cámaras que él no controle, dice. Tiene miedo hasta de su sombra. Me repitió una frase que no me quito de encima: que si lo pillan, no habrá cadáver que encontrar. Como las otras."},
 	{"who": "detective", "text": "(No habrá cadáver. Lo dice un hombre que sabe cómo desaparece la gente en su empresa, porque habrá firmado alguna de esas desapariciones. Y aun así ha decidido hablar. O eso, o está más asustado de vivir consigo mismo que de morir.)", "side": "right"},
@@ -2655,10 +2655,10 @@ const S3 := {
 	{"title": "El hacker de foro", "text": "Dice tener 'los servidores de Nyxos'; son capturas falsas para presumir.", "false": true},
 	{"title": "El competidor", "text": "Una farmacéutica rival filtra bulos para hundir a Nyxos en bolsa.", "false": true},
 	{"title": "El vigilante nocturno", "text": "Oyó 'cosas raras'; era la caldera, no una conspiración.", "false": true}], "beats": [
-	{"who": "narrador", "text": "En cuanto se huele una filtración, salen las moscas. Antes de llegar al informante de verdad, cinco voces se ofrecen a Vera y a Nora, cada una con su gran secreto que vender. Un cuartucho de archivo, café de máquina y humo de gente que quiere su minuto de gloria."},
+	{"who": "narrador", "text": "En cuanto se huele una filtración, salen las moscas. Antes de llegar al informante de verdad, cinco voces se ofrecen a Vera y a Lucía, cada una con su gran secreto que vender. Un cuartucho de archivo, café de máquina y humo de gente que quiere su minuto de gloria."},
 	{"who": "periodista", "text": "Un becario al que echaron y ahora presume de haberlos hundido; solo se llevó el finiquito y el rencor. Una limpiadora que ve papeles cada noche pero solo sabe vaciar papeleras, no leerlas. Un hacker de foro con 'los servidores de Nyxos', que son capturas trucadas para presumir."},
 	{"who": "detective", "text": "Y los dos de siempre: un competidor que suelta bulos para hundir a Nyxos en bolsa, y un vigilante nocturno que oyó 'cosas raras' que resultaron ser la caldera. Cinco tenores y ni una nota afinada."},
-	{"who": "periodista", "text": "Todos quieren cámara, Nora. Ninguno tiene el documento. Ninguno tiembla de verdad."},
+	{"who": "periodista", "text": "Todos quieren cámara, Lucía. Ninguno tiene el documento. Ninguno tiembla de verdad."},
 	{"who": "detective", "text": "Ese es el filtro. El bueno no presume ni cobra: tiene pánico y tiene un despacho dentro. Al que hay que llegar es al único que no quiere salir en ninguna foto."}], "revisit": "Cinco fuentes de pega. El informante bueno es un directivo aterrado de dentro."},
 "l12b": {"bg": "oficina", "flag": "done_l12b", "clue": {"title": "El memorándum interno", "text": "El informante alcanza a pasar una hoja: un memo que ordena 'depurar sujetos no viables'. Firmado por la dirección."}, "beats": [
 	{"who": "narrador", "text": "El aparcamiento subterráneo de Nyxos es un bosque de columnas de hormigón y tubos fluorescentes que parpadean. Huele a goma quemada y a frío de sótano. Tus pasos rebotan y vuelven, y no sabes si el eco es tuyo o de alguien más."},
@@ -2678,7 +2678,7 @@ const S3 := {
 	{"who": "detective", "text": "(Me ha apartado. Con las últimas fuerzas que le quedaban, me ha apartado a mí. Un hombre al que no conocía de nada.)", "side": "right"},
 	{"who": "detective", "text": "Lo han ejecutado por una hoja de papel. Pero la hoja la tengo yo. Y dice 'depurar', firmado por la dirección de Nyxos. No te has muerto para nada. Te lo juro."}], "revisit": "El informante murió por pasarme el memo: Nyxos ordena 'depurar' a los sujetos. Firmado arriba."},
 "fin12": {"bg": "oficina", "flag": "cap12_completo", "clue": {"title": "Matan para tapar", "text": "El asesinato del informante confirma que la dirección de Nyxos mata para proteger el proyecto."}, "beats": [
-	{"who": "narrador", "text": "Con la matrícula grabada en la retina, Nora rastrea el coche del sicario hasta un garaje anodino a nombre de una sociedad de Nyxos. Cuando llega, está vacío y apesta a lejía: alguien lo fregó de arriba abajo con la calma de quien ha hecho esto muchas veces."},
+	{"who": "narrador", "text": "Con la matrícula grabada en la retina, Lucía rastrea el coche del sicario hasta un garaje anodino a nombre de una sociedad de Nyxos. Cuando llega, está vacío y apesta a lejía: alguien lo fregó de arriba abajo con la calma de quien ha hecho esto muchas veces."},
 	{"who": "detective", "text": "Limpio. Demasiado limpio. Pero la prisa siempre se deja algo detrás."},
 	{"who": "narrador", "text": "En una cámara del techo que olvidaron desconectar, la imagen: el coche, la matrícula entera y el conductor bajando un segundo con la cara descubierta. En la solapa, un logo pequeño bordado. La serpiente enroscada en la copa."},
 	{"who": "detective", "text": "Seguridad corporativa de Nyxos. No un matón de callejón: un empleado con nómina, con seguro médico, con vacaciones pagadas. Aprieta un gatillo y luego ficha la salida. Matan como quien archiva."},
@@ -2690,7 +2690,7 @@ const S3 := {
 			{"who": "detective", "text": "No me voy a quedar llorando en un garaje con olor a lejía. Me apartó para que yo siguiera de pie. Pues sigo de pie, y con su papel en la mano."},
 			{"who": "detective", "text": "Lo van a lamentar. No el hombre que apretó el gatillo: el despacho que escribió la orden.", "side": "right"}]}]},
 	{"who": "detective", "text": "Ya no es solo experimentar con gente. Es asesinar para tapar los experimentos, con su propia gente de seguridad. Y el memo dice que la orden nace arriba, en la dirección."},
-	{"who": "periodista", "text": "Publico lo del memo, Nora. Con el rostro tapado del sicario y todo. Aunque me cueste el puesto y algo peor. Se lo debo al hombre del aparcamiento, que se fió de una libreta antes que de nadie."},
+	{"who": "periodista", "text": "Publico lo del memo, Lucía. Con el rostro tapado del sicario y todo. Aunque me cueste el puesto y algo peor. Se lo debo al hombre del aparcamiento, que se fió de una libreta antes que de nadie."},
 	{"who": "detective", "text": "Publícalo bien blindado, Vera. Que cuando salga, ya no puedan depurarte a ti también."}], "revisit": "Nyxos mató al informante con su propia seguridad. El memo de 'depurar' es oro."},
 "cierre12": {"bg": "comisaria", "flag": "done_cierre12", "beats": [
 	{"who": "narrador", "text": "De vuelta en la comisaría, el memorándum descansa dentro de una funda de plástico sobre la mesa, como una cosa viva a la que hay que vigilar. Núñez lo lee tres veces sin tocar la funda. Fuera, la lluvia otra vez, insistente."},
@@ -2703,7 +2703,7 @@ const S3 := {
 
 # --- Cap. 13 · El expediente ---
 "brief13": {"bg": "comisaria", "flag": "done_brief13", "beats": [
-	{"who": "narrador", "text": "Llueve otra vez sobre la comisaría, esa lluvia fina que no moja pero cala. Sobre la mesa de Nora, una lista de nombres impresa se va emborronando bajo el vaho del café. Diecinueve desaparecidos. Diecinueve números de lote que Nyxos anotó como quien apunta cajas en un almacén."},
+	{"who": "narrador", "text": "Llueve otra vez sobre la comisaría, esa lluvia fina que no moja pero cala. Sobre la mesa de Lucía, una lista de nombres impresa se va emborronando bajo el vaho del café. Diecinueve desaparecidos. Diecinueve números de lote que Nyxos anotó como quien apunta cajas en un almacén."},
 	{"who": "nunez", "text": "El hospital central guarda los historiales clínicos de todos esos 'sujetos'. Fechas de ingreso, tratamientos, altas que no fueron altas. Con eso, detective Vega, podemos ponerle cara y nombre a cada número de lote."},
 	{"who": "detective", "text": "Nombres, Núñez. No números. Cada lote de esos era una persona que un día tuvo hambre, o insomnio, o miedo a morir sola. Nyxos los convirtió en un código de barras. Yo se lo pienso devolver del revés."},
 	{"who": "nunez", "text": "Al archivo médico, entonces. Pero vaya con tiento: un historial clínico está protegido. Necesita a alguien de dentro que le abra las carpetas sin que salte una alarma."},
@@ -2718,37 +2718,37 @@ const S3 := {
 	{"who": "detective", "text": "(Diecinueve nombres. He aprendido a mirar listas de muertos sin que me tiemble el pulso. Ojalá esta sea una más. Ojalá.)", "side": "right"}], "revisit": "Los historiales del hospital convierten los 'lotes' de Nyxos en personas con nombre."},
 "l13a": {"bg": "archivo_medico", "flag": "done_l13a", "clue": {"title": "Los sujetos de prueba", "text": "Los historiales cruzan a los desaparecidos con un mismo 'estudio patrocinado' de Nyxos."}, "beats": [
 	{"who": "narrador", "text": "El archivo médico del sótano del hospital es un laberinto de estanterías metálicas y olor a papel viejo y a formol. La luz cae de tubos que parpadean. Sonia camina delante entre las carpetas como por su casa, con una linterna entre los dientes y una carpeta bajo el brazo."},
-	{"who": "sonia", "text": "Bienvenida a la memoria de la ciudad, Nora. Aquí abajo está todo el mundo que ha pasado por una camilla en cuarenta años. Y aquí abajo, si sabes mirar, también están los que alguien quiso borrar."},
+	{"who": "sonia", "text": "Bienvenida a la memoria de la ciudad, Lucía. Aquí abajo está todo el mundo que ha pasado por una camilla en cuarenta años. Y aquí abajo, si sabes mirar, también están los que alguien quiso borrar."},
 	{"who": "detective", "text": "Mi lista tiene diecinueve nombres. Necesito su historial. Ingresos, tratamientos, quién los firmaba y adónde fueron a parar."},
 	{"who": "narrador", "text": "Sonia despliega las carpetas sobre una mesa de acero, una junto a otra, como quien tiende cartas de una baraja marcada. Va marcando renglones con un rotulador rojo. Poco a poco, un mismo dibujo empieza a repetirse en todas."},
 	{"who": "sonia", "text": "Aquí, mira. Y aquí. Y aquí. Todos tus desaparecidos pasaron por lo mismo antes de esfumarse: un 'estudio patrocinado'. Mismo código de protocolo, misma firma de patrocinador en el pie. Nyxos. Los diecinueve."},
 	{"who": "detective", "text": "Cada número de lote es una persona con historia clínica, Sonia. Nyxos los reclutaba enfermos, insomnes, solos, gente que firmaba por una cama caliente y una promesa. Los devolvía al estudio... y del estudio ya no volvían."},
 	{"who": "sonia", "text": "Fíjate en las fechas. Ingreso, 'estudio', y a las pocas semanas el historial se corta en seco. Ni alta, ni defunción, ni traslado. Se corta. Como si les hubieran arrancado el resto de la vida de la carpeta."},
 	{"who": "detective", "text": "(Una carpeta que se corta a media frase. He visto expedientes de guerra menos fríos que estos. Los ordenaron con letra bonita y márgenes rectos. El horror con buena caligrafía.)", "side": "right"},
-	{"who": "sonia", "text": "Y hay algo peor, Nora. Deja que termine de cruzar la última tanda de reclutados, la más reciente. Porque en esa... en esa hay un nombre que tú conoces. Y no sé cómo decírtelo."}], "revisit": "Los historiales atan a todos los desaparecidos a un mismo estudio de Nyxos."},
+	{"who": "sonia", "text": "Y hay algo peor, Lucía. Deja que termine de cruzar la última tanda de reclutados, la más reciente. Porque en esa... en esa hay un nombre que tú conoces. Y no sé cómo decírtelo."}], "revisit": "Los historiales atan a todos los desaparecidos a un mismo estudio de Nyxos."},
 "rh13": {"bg": "morgue", "flag": "done_rh13", "clues": [
 	{"title": "El celador dormilón", "text": "Muy nervioso; solo teme que lo pillen durmiendo en el turno de noche.", "false": true},
 	{"title": "El informático", "text": "Digitalizó los historiales; no leyó ni uno, solo escaneó por lotes.", "false": true},
 	{"title": "La auxiliar nueva", "text": "Se confunde de carpetas; torpeza de novata, no sabotaje.", "false": true},
 	{"title": "El jefe de archivo", "text": "Firma todo sin mirar desde hace veinte años; vago, no cómplice.", "false": true},
 	{"title": "El estudiante de prácticas", "text": "Sacó fotos a un historial... para un trabajo de clase.", "false": true}], "beats": [
-	{"who": "narrador", "text": "Un pasillo comunica el archivo con la morgue, y allí, entre camillas vacías y el zumbido de las neveras, Sonia y Nora reciben de uno en uno a los cinco empleados con acceso al archivo. Cinco caras nerviosas bajo la luz verde de los fluorescentes. Cinco sospechosos de manual."},
+	{"who": "narrador", "text": "Un pasillo comunica el archivo con la morgue, y allí, entre camillas vacías y el zumbido de las neveras, Sonia y Lucía reciben de uno en uno a los cinco empleados con acceso al archivo. Cinco caras nerviosas bajo la luz verde de los fluorescentes. Cinco sospechosos de manual."},
 	{"who": "sonia", "text": "El instinto dice que el que toca los papeles es el que los pudre. Vamos a ver si el instinto acierta o si solo estamos asustando a cinco pobres diablos."},
 	{"who": "detective", "text": "El celador del turno de noche suda como si lo fueran a fusilar. Pero no teme por los muertos: teme que lo pillen echando la siesta en un sillón del sótano. Miedo de vago, no de cómplice."},
 	{"who": "narrador", "text": "Desfilan los demás. El informático digitalizó miles de historiales sin leer uno solo, escaneando por lotes con la mirada perdida. La auxiliar nueva confunde carpetas por pura torpeza de novata. El jefe de archivo firma todo sin mirar desde hace veinte años. El estudiante de prácticas fotografió un historial... para un trabajo de clase."},
-	{"who": "sonia", "text": "Dormilón, informático, novata, vago, estudiante. Cero intención criminal, Nora. Los cinco pasan las manos por esos papeles sin entender lo que sostienen. El mal no está en quien toca los papeles: está en quien los mandó crear."},
+	{"who": "sonia", "text": "Dormilón, informático, novata, vago, estudiante. Cero intención criminal, Lucía. Los cinco pasan las manos por esos papeles sin entender lo que sostienen. El mal no está en quien toca los papeles: está en quien los mandó crear."},
 	{"who": "detective", "text": "Exacto. Ninguno de estos cinco decidió nada. El código del proyecto no lo firma un celador que ronca ni una novata que se traba con el alfabético. Ese código lleva hacia arriba, muy arriba, al consejo. Ahí es donde muerdo."}], "revisit": "Cinco empleados inocentes. El mal está en el código del proyecto, aprobado arriba."},
-"l13b": {"bg": "hospital", "flag": "done_l13b", "clue": {"title": "Diego en la lista", "text": "Diego ha recaído y aparece de nuevo reclutado por Nyxos: lo usan para presionar a Nora."}, "beats": [
-	{"who": "narrador", "text": "El nombre que Sonia no se atrevía a leer era el peor de todos. Nora sube tres plantas con la carpeta apretada contra el pecho y empuja una puerta de una habitación individual. En la cama, bajo una manta demasiado blanca, con una vía en el brazo y el sueño químico dibujado en la cara, está Diego. Otra vez. Otra vez con Somnia en las venas."},
+"l13b": {"bg": "hospital", "flag": "done_l13b", "clue": {"title": "Diego en la lista", "text": "Diego ha recaído y aparece de nuevo reclutado por Nyxos: lo usan para presionar a Lucía."}, "beats": [
+	{"who": "narrador", "text": "El nombre que Sonia no se atrevía a leer era el peor de todos. Lucía sube tres plantas con la carpeta apretada contra el pecho y empuja una puerta de una habitación individual. En la cama, bajo una manta demasiado blanca, con una vía en el brazo y el sueño químico dibujado en la cara, está Diego. Otra vez. Otra vez con Somnia en las venas."},
 	{"who": "detective", "text": "(Se me para el mundo en el umbral de esa puerta. Toda la ciudad, todo el caso, los diecinueve nombres... y de golpe solo veo a mi hermano pequeño respirando despacio en una cama que no eligió.)", "side": "right"},
-	{"who": "diego", "text": "¿Nora...? No llores, anda, que se te pone cara de cuando éramos críos. Lo siento. Lo siento muchísimo. Vinieron ellos. Yo había recaído, estaba fatal, y aparecieron con batas y con papeles."},
+	{"who": "diego", "text": "¿Lucía...? No llores, anda, que se te pone cara de cuando éramos críos. Lo siento. Lo siento muchísimo. Vinieron ellos. Yo había recaído, estaba fatal, y aparecieron con batas y con papeles."},
 	{"who": "detective", "text": "Diego, mírame. ¿Quiénes vinieron? ¿Qué te ofrecieron esta vez?"},
 	{"who": "diego", "text": "Dijeron que si volvía al 'programa' me curaban gratis, con lo mejor que tienen. Y luego, muy amables, muy suaves, soltaron lo otro: que a ti te convenía que yo colaborase. Que una hermana tranquila trabaja mejor."},
 	{"who": "detective", "text": "¿Te han usado para llegar a mí? ¿Nyxos te ha vuelto a meter en la máquina solo para tenerme cogida por donde más duele?"},
 	{"who": "diego", "text": "Creo que sí, hermana. Me dieron un mensaje para ti, palabra por palabra, para que no se me olvidara: 'que la detective piense en su familia'. Me hicieron de cartero de mi propia condena. Perdóname. Otra vez soy tu punto débil."},
 	{"choices": [
 		{"text": "Abrazarlo y prometerle que esta vez no falla", "then": [
-			{"who": "narrador", "text": "Nora deja la carpeta en la silla y se sienta en el borde de la cama. Le aparta el pelo sudado de la frente, igual que hacía su madre, igual que hizo ella la primera vez que lo sacó de un mal sitio. Diego se agarra a su manga."},
+			{"who": "narrador", "text": "Lucía deja la carpeta en la silla y se sienta en el borde de la cama. Le aparta el pelo sudado de la frente, igual que hacía su madre, igual que hizo ella la primera vez que lo sacó de un mal sitio. Diego se agarra a su manga."},
 			{"who": "detective", "text": "No eres mi punto débil, Diego. Escúchame bien esto: eres la razón por la que voy a tirarles la torre encima. Te van a soltar, te van a limpiar la sangre de esa porquería, y ellos van a caer. Esta vez no fallo."},
 			{"who": "diego", "text": "Te creo. Siempre te creo, hermana mayor. Es lo único que me ha sujetado en pie estos años."}]},
 		{"text": "Contener la rabia y jurarles guerra en voz baja", "then": [
@@ -2757,17 +2757,17 @@ const S3 := {
 			{"who": "diego", "text": "Esa voz. Esa voz baja tuya me daba miedo de pequeño. Ahora me da paz. Que se preparen."}]}]},
 	{"who": "detective", "text": "Descansa. Núñez va a poner a un agente en esa puerta y no entra ni el médico sin que yo lo sepa. Se acabó que te usen. Ahora la que va a usar algo soy yo: este expediente, contra ellos."}], "revisit": "Nyxos ha vuelto a usar a Diego para presionarme. Han cruzado la última línea."},
 "fin13": {"bg": "hospital", "flag": "cap13_completo", "clue": {"title": "El código del proyecto", "text": "Todos los historiales llevan un código: 'Proyecto SOMNIA — Nivel Consejo'. La orden viene del consejo de Nyxos."}, "beats": [
-	{"who": "narrador", "text": "Con Diego dormido y custodiado, Nora y Sonia vuelven al archivo y exprimen los historiales hasta la última página. En un rincón de cada carpeta, estampada con un sello de tinta violeta, la misma etiqueta de máxima confidencialidad se repite como una firma del diablo."},
+	{"who": "narrador", "text": "Con Diego dormido y custodiado, Lucía y Sonia vuelven al archivo y exprimen los historiales hasta la última página. En un rincón de cada carpeta, estampada con un sello de tinta violeta, la misma etiqueta de máxima confidencialidad se repite como una firma del diablo."},
 	{"who": "detective", "text": "Aquí está. En todas. 'Proyecto Somnia — autorización: Nivel Consejo'. Léelo, Sonia. No es una planta que se descontroló. No es un directivo suelto haciendo el loco. Lo aprueba el consejo de administración. La cúpula entera."},
-	{"who": "sonia", "text": "El consejo, Nora. No un monstruo con colmillos: doce personas con firma, en una sala con moqueta buena y agua en botella de cristal. El horror no lo decidió un chalado en un sótano. Lo aprobó una reunión con orden del día."},
+	{"who": "sonia", "text": "El consejo, Lucía. No un monstruo con colmillos: doce personas con firma, en una sala con moqueta buena y agua en botella de cristal. El horror no lo decidió un chalado en un sótano. Lo aprobó una reunión con orden del día."},
 	{"who": "detective", "text": "Doce personas decidiendo, entre el café y las galletas, a cuánta gente experimentar y a cuánta 'depurar'. Levantaban la mano, se aprobaba el punto, y en algún sitio de la ciudad se apagaba una persona. El mal con acta y con secretario."},
 	{"choices": [
 		{"text": "Sentir el vértigo de contra quién va", "then": [
 			{"who": "detective", "text": "(Doce firmas. Doce personas que esta noche cenarán en casa mientras mi hermano suda veneno en una cama. Y yo, con una carpeta y una placa gastada, voy a ir a por las doce.)", "side": "right"},
-			{"who": "sonia", "text": "Conozco esa cara tuya. Es la de antes de una cuesta muy larga. No la subas sola, Nora. Para eso estamos los que te queremos: para que no la subas sola."}]},
+			{"who": "sonia", "text": "Conozco esa cara tuya. Es la de antes de una cuesta muy larga. No la subas sola, Lucía. Para eso estamos los que te queremos: para que no la subas sola."}]},
 		{"text": "Endurecerse y aceptar el tamaño del enemigo", "then": [
 			{"who": "detective", "text": "Mejor. Si la orden nace de un consejo, entonces ya sé exactamente dónde clavar el hierro. No persigo a un culpable: desmonto una decisión colectiva. Y las decisiones dejan actas, y las actas dejan huella."},
-			{"who": "sonia", "text": "Esa es mi Nora. Yo te firmo cada informe forense que haga falta, con nombre y apellidos. Que tiemblen los de la moqueta buena."}]}]},
+			{"who": "sonia", "text": "Esa es mi Lucía. Yo te firmo cada informe forense que haga falta, con nombre y apellidos. Que tiemblen los de la moqueta buena."}]}]},
 	{"who": "detective", "text": "'Nivel Consejo'. Ya no busco al que aprieta la aguja. Busco a los doce que aprobaron que existiera la aguja. La orden nace arriba del todo, y hasta arriba del todo voy a subir."}], "revisit": "El proyecto Somnia se aprueba a 'nivel consejo'. La orden nace del consejo de Nyxos."},
 "cierre13": {"bg": "comisaria", "flag": "done_cierre13", "beats": [
 	{"who": "narrador", "text": "En la comisaría, el expediente ocupa media mesa: carpetas, fotocopias, el sello violeta repetido decenas de veces. Núñez lo hojea despacio, con las gafas en la punta de la nariz, y por primera vez en semanas no encuentra una pega."},
@@ -2792,7 +2792,7 @@ const S3 := {
 		{"text": "«Voy con rabia. Esto ya lo he visto en la ciudad.»", "then": [
 			{"who": "detective", "text": "Ya sé lo que voy a encontrar, Núñez. Lo vi en la clínica, lo vi en el laboratorio. Solo cambia el papel de pared. Y me pone enferma saberlo de antemano."},
 			{"who": "nunez", "text": "Precisamente por eso, cabeza fría. Si baja con la rabia por delante, la ven venir a un kilómetro. Rabia guardada, detective Vega. La necesitará entera para el final."}]}]},
-	{"who": "detective", "text": "(Tres horas al sur. Tres horas para convencerme de que esta vez, quizá, solo sea un balneario. No me lo creo ni yo.)", "side": "right"}], "revisit": "En la costa hay un 'balneario' de Nyxos donde la gente entra y no sale."},
+	{"who": "detective", "text": "(Tres horas al sur para convencerme de que esta vez solo es un balneario. Me sobran las tres.)", "side": "right"}], "revisit": "En la costa hay un 'balneario' de Nyxos donde la gente entra y no sale."},
 "l14a": {"bg": "costa", "flag": "done_l14a", "clue": {"title": "El balneario", "text": "El 'balneario de salud' de Nyxos en el pueblo costero es otro centro de ensayos encubierto."}, "beats": [
 	{"who": "narrador", "text": "El pueblo de la costa es blanco y azul: casas encaladas, barcas varadas panza arriba, redes secándose. El mar es una lámina de plomo bajo un cielo que no acaba de llover. Y sobre el acantilado, dominándolo todo, un edificio nuevo, luminoso, con el logo de la serpiente recortado contra el gris."},
 	{"who": "detective", "text": "Un balneario. Aire de yodo, batas blancas y precios de folleto. La misma fachada amable de siempre, solo que aquí huele a salitre en vez de a lluvia sucia."},
@@ -2847,7 +2847,7 @@ const S3 := {
 	{"who": "detective", "text": "Es un sistema nacional, replicado pueblo a pueblo, con la eficiencia de quien fabrica jabón. La ciudad no era el centro del mundo. Era una sucursal más."},
 	{"who": "narrador", "text": "Grabas, coges muestras y pulseras numeradas, y subes antes de que clareen las primeras barcas. Detrás de ti, el mar sigue golpeando el acantilado, plomo contra piedra, el único testigo que Nyxos nunca podrá comprar ni callar."}], "revisit": "El balneario es idéntico al laboratorio: Nyxos replica el sistema por todo el país."},
 "cierre14": {"bg": "comisaria", "flag": "done_cierre14", "beats": [
-	{"who": "narrador", "text": "En la comisaría, Nora vacía sobre la mesa una bolsa de pruebas: viales con la serpiente, pulseras numeradas, las fotos del cuadro de organización. Núñez las mira una a una y se sienta despacio, como si de repente le pesara la espalda."},
+	{"who": "narrador", "text": "En la comisaría, Lucía vacía sobre la mesa una bolsa de pruebas: viales con la serpiente, pulseras numeradas, las fotos del cuadro de organización. Núñez las mira una a una y se sienta despacio, como si de repente le pesara la espalda."},
 	{"who": "detective", "text": "Costa y ciudad, mismo hormigón, mismo protocolo, mismo logo. Y una etiqueta que lo dice todo: 'Centro Sur-3'. No es un desliz de una sucursal. Es una red nacional con numeración propia."},
 	{"who": "nunez", "text": "Sur-3. Madre mía. Si numeran los centros, es que hay un mapa entero en algún despacho, con chinchetas. Y nosotros vamos descubriéndolos de uno en uno, tarde y a ciegas."},
 	{"who": "detective", "text": "Veinte vecinos del sur trasladados a la nada, Núñez. Sin una sola denuncia. Y son solo los de un pueblo. Multiplique eso por cada chincheta del mapa."},
@@ -2858,7 +2858,7 @@ const S3 := {
 
 # --- Cap. 15 · El pueblo de montaña ---
 "brief15": {"bg": "comisaria", "flag": "done_brief15", "beats": [
-	{"who": "narrador", "text": "La calefacción de la comisaría lleva días peleando contra una ola de frío que baja del norte. Sobre la mesa de Nora, un mapa de la sierra y una foto satélite: un edificio largo y blanco encaramado a una cumbre, con el logo nuevo de Nyxos pintado sobre piedra vieja. Debajo, una carpeta fina, casi vacía."},
+	{"who": "narrador", "text": "La calefacción de la comisaría lleva días peleando contra una ola de frío que baja del norte. Sobre la mesa de Lucía, un mapa de la sierra y una foto satélite: un edificio largo y blanco encaramado a una cumbre, con el logo nuevo de Nyxos pintado sobre piedra vieja. Debajo, una carpeta fina, casi vacía."},
 	{"who": "nunez", "text": "Un sanatorio de montaña, detective Vega. Aislado por la nieve medio año. Nyxos lo compró hace dos inviernos y lo reabrió como 'unidad de cuidados paliativos'. El sitio perfecto para esconder lo que no debe verse."},
 	{"who": "detective", "text": "Y para que, si alguien escapa, no le crea nadie. ¿Qué tenemos de dentro?"},
 	{"who": "nunez", "text": "Nada firme. Rumores de pueblo. Suben 'enfermos' que caminan solos y bajan cajas cerradas. Y un parte antiguo de la Guardia Civil: hace meses una mujer bajó descalza por la nieve gritando que la mataban ahí arriba. La ingresaron por delirio. Nadie volvió a hablar de ella."},
@@ -2875,7 +2875,7 @@ const S3 := {
 "l15a": {"bg": "montana", "flag": "done_l15a", "clue": {"title": "El sanatorio de montaña", "text": "El sanatorio de Nyxos en la montaña recibe 'pacientes terminales' que en realidad están sanos."}, "beats": [
 	{"who": "narrador", "text": "El pueblo de montaña es piedra, humo de chimenea y un frío que corta la cara como un papel. Cuatro calles empinadas, un campanario, tejados con una cuarta de nieve. La gente mira de reojo desde las ventanas y no saluda. Sobre la cumbre, colgado del cielo gris, el sanatorio antiguo con el logo nuevo de Nyxos."},
 	{"who": "detective", "text": "'Cuidados paliativos', dice el cartel de la carretera. Un sitio adonde la gente sube a morir en paz. Bonito. Piadoso. Inatacable."},
-	{"who": "narrador", "text": "En la única taberna, un viejo que apura un orujo suelta la lengua cuando Nora paga la ronda. Baja la voz aunque no haya nadie más."},
+	{"who": "narrador", "text": "En la única taberna, un viejo que apura un orujo suelta la lengua cuando Lucía paga la ronda. Baja la voz aunque no haya nadie más."},
 	{"who": "detective", "text": "Cuénteme lo del sanatorio. Lo que se cuenta aquí, no lo que pone el folleto."},
 	{"who": "narrador", "text": "El viejo señala la cumbre con el mentón. Dice que los enfermos que suben en la furgoneta suben andando, por su pie, con maleta. Que a veces saludan por la ventanilla, coloradotes, sanos como un roble. Y que lo único que baja de ahí son cajas. Cajas cerradas, del tamaño justo."},
 	{"who": "detective", "text": "Suben sanos y bajan cajas. A un sitio de terminales no llega gente que camina y carga su equipaje. Eso no es un hospicio: es una puerta de un solo sentido con papeleo de caridad."},
@@ -2886,7 +2886,7 @@ const S3 := {
 	{"title": "El cura del pueblo", "text": "Bendice el sanatorio; cobra un donativo y no pregunta.", "false": true},
 	{"title": "La posadera", "text": "Aloja al personal; solo sabe que 'pagan bien y hablan poco'.", "false": true},
 	{"title": "El niño del pueblo", "text": "Dice ver 'fantasmas en las ventanas'; son pacientes reales tras el cristal.", "false": true}], "beats": [
-	{"who": "narrador", "text": "El pueblo tiene, como toda montaña, sus leyendas. Cinco voces se le acercan a Nora junto al fuego de una cabaña, cada una con su trozo de miedo. Fuera arrecia el viento; dentro, el humo pica en los ojos y las historias crecen con las llamas."},
+	{"who": "narrador", "text": "El pueblo tiene, como toda montaña, sus leyendas. Cinco voces se le acercan a Lucía junto al fuego de una cabaña, cada una con su trozo de miedo. Fuera arrecia el viento; dentro, el humo pica en los ojos y las historias crecen con las llamas."},
 	{"who": "detective", "text": "Cinco testigos de leyenda. Vamos a ver cuántos aguantan la luz del día."},
 	{"who": "narrador", "text": "El ermitaño jura entre temblores que ahí arriba 'roban almas y las guardan en frascos'; delira, aunque su miedo sea de verdad. El cazador vio subir camillas de noche y creyó que eran heridos de la nieve. El cura bendice el sanatorio, cobra su donativo y mira para otro lado."},
 	{"who": "detective", "text": "La posadera aloja al personal y solo sabe que 'pagan bien y hablan poco'. Y el niño ve 'fantasmas en las ventanas', que no son sino pacientes de carne y hueso pegados al cristal, mirando un pueblo al que ya no bajarán."},
@@ -2930,7 +2930,7 @@ const S3 := {
 
 # --- Cap. 16 · La otra ciudad ---
 "brief16": {"bg": "comisaria", "flag": "done_brief16", "beats": [
-	{"who": "narrador", "text": "Cinco de la mañana. Sobre el mapa de la comisaría, Núñez ha clavado una chincheta nueva, cuatrocientos kilómetros al norte. Un hilo rojo la une con la ciudad de Nora, y el hilo tiembla cada vez que pasa un camión por la calle."},
+	{"who": "narrador", "text": "Cinco de la mañana. Sobre el mapa de la comisaría, Núñez ha clavado una chincheta nueva, cuatrocientos kilómetros al norte. Un hilo rojo la une con la ciudad de Lucía, y el hilo tiembla cada vez que pasa un camión por la calle."},
 	{"who": "nunez", "text": "La filial de Nyxos en la capital del norte, detective Vega. Llevo una semana pidiendo sus registros por lo bajo. Y me da miedo lo que veo: si esa filial opera igual que la de aquí, esto ya no es una ciudad podrida. Es un país."},
 	{"who": "detective", "text": "Otra ciudad, la misma serpiente. Siempre pensé que subíamos por una escalera y resulta que subíamos por un ascensor con muchas plantas idénticas."},
 	{"who": "nunez", "text": "Por eso no va sola. Clara la acompaña, por lo legal. Un paso en falso a cuatrocientos kilómetros de su placa y no la saca de allí ni Dios."},
@@ -2945,11 +2945,11 @@ const S3 := {
 	{"who": "detective", "text": "Otra ciudad, la misma serpiente. Vamos."}], "revisit": "La filial de Nyxos en otra ciudad. Si opera igual, es una trama nacional."},
 "l16a": {"bg": "ciudad2", "flag": "done_l16a", "clue": {"title": "La franquicia", "text": "La filial del norte usa idénticos protocolos, formularios y códigos: es la misma organización."}, "beats": [
 	{"who": "narrador", "text": "La otra ciudad es más gris, más grande, más fría. La lluvia cae aquí más recta, sin viento, como si hasta el clima tuviera prisa. Rascacielos distintos, avenidas más anchas, más solas. Y en el centro, coronando una plaza de granito mojado, otra torre de Nyxos con el mismo neón enfermo latiendo en lo alto: la serpiente en la copa, verde veneno contra el cielo de plomo."},
-	{"who": "clara", "text": "Sabes lo que me revienta de esta ciudad, Nora? Que no me da miedo. Es demasiado ordenada para dar miedo. Y lo ordenado, en este caso, es lo que asusta de verdad."},
+	{"who": "clara", "text": "Sabes lo que me revienta de esta ciudad, Lucía? Que no me da miedo. Es demasiado ordenada para dar miedo. Y lo ordenado, en este caso, es lo que asusta de verdad."},
 	{"who": "detective", "text": "Pedí ver un expediente de admisión en su balneario del norte, con una excusa. Míralo. Mismo formulario. Mismos campos. Mismo código de proyecto arriba, a la derecha, con la misma tipografía diminuta."},
 	{"who": "narrador", "text": "Extiendes junto al papel una foto que sacaste en el sanatorio de tu ciudad. Los dos documentos, uno al lado del otro sobre el capó del coche bajo la llovizna, son gemelos. Cambia la dirección. Nada más."},
 	{"who": "detective", "text": "Mismos formularios, mismos códigos de proyecto, mismo «notario» inexistente firmando abajo. No es una imitación: es la misma empresa copiándose a sí misma. Un calco. Una franquicia del horror."},
-	{"who": "clara", "text": "Y eso, Nora, legalmente es la mina de oro. Una imitación se defiende: cada quien responde de lo suyo. Pero si demuestro que los protocolos son idénticos y bajan centralizados, del mismo sitio, entonces caen todos a la vez. No filial por filial, en diez juicios de diez años. Todos. De golpe."},
+	{"who": "clara", "text": "Y eso, Lucía, legalmente es la mina de oro. Una imitación se defiende: cada quien responde de lo suyo. Pero si demuestro que los protocolos son idénticos y bajan centralizados, del mismo sitio, entonces caen todos a la vez. No filial por filial, en diez juicios de diez años. Todos. De golpe."},
 	{"who": "detective", "text": "(La miro explicarlo y por un segundo recuerdo por qué me enamoré de ella. Se le encienden los ojos con la ley como a mí con una puerta que ceder. Somos la misma clase de perro, cada uno mordiendo su hueso.)", "side": "right"},
 	{"who": "detective", "text": "Entonces dejamos de fotografiar ciudades y empezamos a fotografiar el cordón que las une. Enséñame de dónde bajan estos papeles."}], "revisit": "La filial del norte es idéntica: misma organización, no una copia. Trama nacional."},
 "rh16": {"bg": "puesto_policia", "flag": "done_rh16", "clues": [
@@ -2958,12 +2958,12 @@ const S3 := {
 	{"title": "El político local", "text": "Promete colaborar ante las cámaras; desaparece cuando se apagan.", "false": true},
 	{"title": "El detective privado", "text": "Vende un dossier sobre Nyxos; son recortes de periódico viejos.", "false": true},
 	{"title": "La empleada resentida", "text": "Odia a la filial; por un ascenso negado, no por los crímenes.", "false": true}], "beats": [
-	{"who": "narrador", "text": "El puesto de policía del distrito huele a café de máquina y a suelo recién fregado con lejía. En una ciudad nueva, donde nadie sabe quién eres, todos quieren venderte algo. En una hora, cinco supuestos aliados se acercan a Nora como polillas a la única bombilla forastera. Clara los recibe uno a uno y los pesa con ojo de abogada."},
-	{"who": "clara", "text": "Vamos a jugar a mi juego preferido, Nora: descartar. El policía local se ofrece con prisa, honrado y perdido; sabe menos del caso que nosotras y encima nos frenaría. Ni topo ni ayuda: lastre bienintencionado."},
+	{"who": "narrador", "text": "El puesto de policía del distrito huele a café de máquina y a suelo recién fregado con lejía. En una ciudad nueva, donde nadie sabe quién eres, todos quieren venderte algo. En una hora, cinco supuestos aliados se acercan a Lucía como polillas a la única bombilla forastera. Clara los recibe uno a uno y los pesa con ojo de abogada."},
+	{"who": "clara", "text": "Vamos a jugar a mi juego preferido, Lucía: descartar. El policía local se ofrece con prisa, honrado y perdido; sabe menos del caso que nosotras y encima nos frenaría. Ni topo ni ayuda: lastre bienintencionado."},
 	{"who": "detective", "text": "El taxista jura que conoce todos los secretos de la ciudad. Lo único que conoce de verdad son todos los atascos. Y el político local promete el cielo delante de una cámara y se evapora en cuanto se apaga la luz roja."},
 	{"who": "clara", "text": "Añade al detective privado que me quiere vender un dossier sobre Nyxos: recortes de periódico viejos que hasta yo tengo archivados. Y la empleada resentida, que odia a la filial. Pero la odia por un ascenso que le negaron, no por lo que hacen. Rabia de nómina, no de conciencia. En un juzgado no vale nada."},
 	{"who": "detective", "text": "Cinco puertas y detrás de cada una, aire. Ruido de ciudad nueva, gente que huele forastera con dinero y acude. Nada sólido."},
-	{"who": "clara", "text": "Lo sólido no charla, Nora. Lo sólido está impreso. Son los protocolos idénticos que atan esta filial a la casa madre. Un papel no cobra, no exagera, no se raja en el estrado. Persigamos el papel."}], "revisit": "Cinco aliados de pega. Lo sólido son los protocolos que atan la filial a la central."},
+	{"who": "clara", "text": "Lo sólido no charla, Lucía. Lo sólido está impreso. Son los protocolos idénticos que atan esta filial a la casa madre. Un papel no cobra, no exagera, no se raja en el estrado. Persigamos el papel."}], "revisit": "Cinco aliados de pega. Lo sólido son los protocolos que atan la filial a la central."},
 "l16b": {"bg": "ruta_clara", "flag": "done_l16b", "clue": {"title": "El patrón nacional", "text": "Clara ata las filiales a una única sede central: todas dependen del consejo de Nyxos."}, "beats": [
 	{"who": "narrador", "text": "Un juzgado prestado, cedido a Clara por un colega que le debe favores. La sala de vistas está vacía y a media luz, y sobre la mesa alargada Clara despliega un organigrama enorme, dibujado a mano y corregido mil veces, que ha tardado semanas en levantar. Líneas, cajas, flechas. Un árbol de raíces enfermas."},
 	{"who": "clara", "text": "Mira esto despacio, que me ha costado el sueño de un mes. Cada filial, cada balneario, cada sanatorio, cada clínica fantasma como la de tu hermano: todo cuelga de aquí arriba. De la misma sede central. Las órdenes, el dinero y el «protocolo Somnia» bajan de un único consejo. Doce sillas."},
@@ -2971,13 +2971,13 @@ const S3 := {
 	{"who": "narrador", "text": "Sigues con el dedo una de las líneas, de una ciudad cualquiera hasta la caja de arriba. Todas las líneas mueren en el mismo punto. No hay una sola rama suelta. No hay filial rebelde. Es un cuerpo con un solo corazón."},
 	{"choices": [
 		{"text": "«Gracias, Clara. De verdad.»", "then": [
-			{"who": "detective", "text": "No sé cómo agradecerte esto. Un mes sin dormir por un caso que ni siquiera es tuyo. Gracias, Clara. De verdad."},
-			{"who": "clara", "text": "No lo hago por ti, Nora, que lo sepas. Lo hago porque he leído esos expedientes de admisión y no puedo dormir sabiendo lo que firmaba esa gente sin entenderlo. Que me sirvas para algo es casualidad."},
+			{"who": "detective", "text": "Un mes sin dormir por un caso que ni siquiera es tuyo. Te debo una, Clara. Y ya sabes cuánto odio deber nada."},
+			{"who": "clara", "text": "No lo hago por ti, Lucía, que lo sepas. Lo hago porque he leído esos expedientes de admisión y no puedo dormir sabiendo lo que firmaba esa gente sin entenderlo. Que me sirvas para algo es casualidad."},
 			{"who": "detective", "text": "(Miente fatal cuando quiere sonar dura. Siempre lo hizo. Y yo siempre se lo dejé pasar.)", "side": "right"}]},
 		{"text": "«¿Por qué te metes en esto, Clara?»", "then": [
 			{"who": "detective", "text": "Podrías estar cobrando fortunas defendiendo a esta misma gente, Clara. Eres la mejor. ¿Por qué te pones del otro lado, conmigo, gratis y de noche?"},
 			{"who": "clara", "text": "Porque hace catorce meses me fui de tu casa jurando que no me arruinarías la vida con tus muertos. Y resulta que los tuyos me quitan el sueño más que mis vivos. Enhorabuena. Ganaste tú, como siempre."},
-			{"who": "detective", "text": "No he ganado nada. Solo tengo un organigrama y una deuda contigo que no sé pagar."}]}]},
+			{"who": "detective", "text": "Todavía no he ganado nada. Tengo un organigrama y una deuda contigo. El organigrama lo tumbo yo; lo otro lo hablamos con una copa."}]}]},
 	{"who": "clara", "text": "Deja los sentimientos para el viaje de vuelta. Céntrate: por primera vez tienes cómo llevarlos a todos ante un juez a la vez. Solo te falta una cosa. Entrar en esa sede central, coger un papel firmado arriba del todo... y que no te compren o te maten antes de sacarlo."}], "revisit": "Todas las filiales dependen de un único consejo central. Clara lo ha probado."},
 "fin16": {"bg": "sede_regional", "flag": "cap16_completo", "clue": {"title": "Una sola cabeza", "text": "Documentos de la filial confirman que el proyecto Somnia es nacional y centralizado en la sede de Nyxos."}, "beats": [
 	{"who": "narrador", "text": "La sede regional del norte es un vestíbulo de mármol frío y ascensores silenciosos, tan pulcro que hasta la lluvia parece pedir permiso para entrar. Con una orden firmada por el juez de Clara en la mano, un archivero pálido te abre, contra su voluntad, el armario de las circulares internas. Carpetas grises, cientos, ordenadas por trimestre."},
@@ -2986,23 +2986,23 @@ const S3 := {
 	{"choices": [
 		{"text": "Fotografiar y cotejar con las circulares de su ciudad", "then": [
 			{"who": "detective", "text": "Cadena de custodia. Primero foto de cada una, luego las coteja Clara con las que saqué en mi ciudad. Que ningún abogado pueda decir que las mezclé."},
-			{"who": "clara", "text": "Idénticas, Nora. Palabra por palabra, salvo la dirección del pie. La misma orden bajó a tu ciudad y a esta el mismo día. Esto ya no lo entierra nadie."}]},
+			{"who": "clara", "text": "Idénticas, Lucía. Palabra por palabra, salvo la dirección del pie. La misma orden bajó a tu ciudad y a esta el mismo día. Esto ya no lo entierra nadie."}]},
 		{"text": "Buscar una circular sobre el protocolo Somnia", "then": [
 			{"who": "narrador", "text": "Tus dedos encuentran una carpeta más gruesa: «Fase clínica — sujetos». Dentro, instrucciones de dosis, criterios de «baja», y el mismo pie de firma. La misma cruz en el margen de algunos nombres que ya viste en el archivo de tu hermano."},
 			{"who": "detective", "text": "La misma mano que firmó lo de Diego firmó esto, a cuatrocientos kilómetros, para gente que no conozco. Una sola pluma para todo el país.", "side": "right"},
-			{"who": "clara", "text": "Respira. Y no la sueltes. Esa carpeta es la soga entera, Nora. Solo hay que subir hasta el cuello que la sostiene."}]}]},
+			{"who": "clara", "text": "Respira. Y no la sueltes. Esa carpeta es la soga entera, Lucía. Solo hay que subir hasta el cuello que la sostiene."}]}]},
 	{"who": "detective", "text": "Circulares nacionales. La misma firma para toda España. Ya no hay «filial rebelde» que valga: es la casa madre. La franquicia entera nace de una sola oficina."},
 	{"who": "detective", "text": "Tengo el patrón nacional atado. Solo falta subir a la cima real y ponerle rostro a esas doce sillas."}], "revisit": "Las circulares nacionales de Nyxos vienen todas de la misma dirección central."},
 "cierre16": {"bg": "comisaria", "flag": "done_cierre16", "beats": [
-	{"who": "narrador", "text": "De vuelta en casa, la lluvia conocida vuelve a tener viento. Sobre la mesa de Nora, el organigrama de Clara y las circulares del norte, sujetos con un cenicero. Núñez los mira largo rato antes de hablar, y cuando lo hace, no levanta la voz."},
+	{"who": "narrador", "text": "De vuelta en casa, la lluvia conocida vuelve a tener viento. Sobre la mesa de Lucía, el organigrama de Clara y las circulares del norte, sujetos con un cenicero. Núñez los mira largo rato antes de hablar, y cuando lo hace, no levanta la voz."},
 	{"who": "detective", "text": "Es una sola cabeza para todo el país, Núñez. Doce sillas, una firma, un protocolo. Y en cuanto sepan que lo sé, van a dejar de jugar limpio conmigo."},
 	{"who": "nunez", "text": "Ya lo están jugando. Mientras usted volvía, llegó esto a jefatura. Han pedido una reunión «privada» con usted. Traje caro, sonrisas y un cheque de esos que se firman despacio. Vaya, detective Vega, y escuche mucho. Pero no firme nada. Nada."},
 	{"who": "detective", "text": "(Primero intentaron enterrarme el caso. Luego asustarme. Ahora que no pueden, sacan la cartera. Es casi un halago.)", "side": "right"},
-	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 16 —  Nyxos es una sola cabeza nacional. Y esa cabeza acaba de invitar a Nora a negociar."}]},
+	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 16 —  Nyxos es una sola cabeza nacional. Y esa cabeza acaba de invitar a Lucía a negociar."}]},
 
 # --- Cap. 17 · La compra ---
 "brief17": {"bg": "comisaria", "flag": "done_brief17", "beats": [
-	{"who": "narrador", "text": "La comisaría a medianoche huele a café quemado y a lluvia colada por las juntas de las ventanas. Núñez deja sobre la mesa de Nora un estuche pequeño, negro, del tamaño de un mechero, y no aparta la mano de él enseguida."},
+	{"who": "narrador", "text": "La comisaría a medianoche huele a café quemado y a lluvia colada por las juntas de las ventanas. Núñez deja sobre la mesa de Lucía un estuche pequeño, negro, del tamaño de un mechero, y no aparta la mano de él enseguida."},
 	{"who": "nunez", "text": "Escúcheme bien, que esto lo he visto otras veces y nunca acaba como usted cree. Cuando alguien como Nyxos no puede matarla sin hacer ruido, no se rinde: cambia de arma. Ya no mandan un coche sin luces a la salida del turno. Mandan un abogado con una carpeta y una sonrisa cara."},
 	{"who": "detective", "text": "O sea, que he subido de categoría. De estorbo a inversión."},
 	{"who": "nunez", "text": "No se ría, que es peor. A un estorbo lo apartan. A una inversión la compran, y si no se deja comprar, la amortizan. La reunión es esta noche, en el reservado del bar de Clara. Lleve esto encima."},
@@ -3018,7 +3018,7 @@ const S3 := {
 			{"who": "detective", "text": "¿Y si me sientan delante a alguien a quien no puedo mirar mal? No todos los que trabajan para esta gente firmaron sabiendo lo que firmaban."},
 			{"who": "nunez", "text": "Entonces se acuerda de las camillas con correas y del nombre de su hermano en una carpeta. Con eso vuelve a ver claro enseguida. Vaya, y grábelo todo."}]}]},
 	{"who": "detective", "text": "Está bien. A que me compren. Nunca resolví nada sola; a lo mejor esta noche me resuelven ellos el caso a base de ofrecerme demasiado."}], "revisit": "Nyxos quiere comprarme. La reunión es esta noche, con una cara conocida."},
-"l17a": {"bg": "bar_clara", "flag": "done_l17a", "clue": {"title": "La oferta", "text": "Nyxos ofrece a Nora dinero y un ascenso a cambio de 'reorientar' la investigación."}, "beats": [
+"l17a": {"bg": "bar_clara", "flag": "done_l17a", "clue": {"title": "La oferta", "text": "Nyxos ofrece a Lucía dinero y un ascenso a cambio de 'reorientar' la investigación."}, "beats": [
 	{"who": "narrador", "text": "El bar de Clara a esa hora es penumbra de terciopelo y hielo tintineando en vasos ajenos. En el reservado del fondo, la luz de una lámpara baja lo recorta todo: una carpeta cerrada sobre la mesa, dos copas que nadie ha tocado y un hombre de traje impecable que ya estaba sentado antes de que existiera el problema."},
 	{"who": "sospechoso", "text": "Detective Vega. Siéntese, por favor. Le he pedido un rioja que le va a gustar, aunque intuyo que esta noche va a beber poco. Represento a un cliente que admira su trabajo. De verdad lo admira."},
 	{"who": "detective", "text": "Déjeme adivinar el resto. Una cifra con muchos ceros, un cargo bonito y el consejo amable de que, a partir de mañana, mire hacia otro lado."},
@@ -3036,32 +3036,32 @@ const S3 := {
 	{"title": "El testaferro", "text": "Firma cuentas de Nyxos; una firma alquilada, sin idea del proyecto.", "false": true},
 	{"title": "El guardaespaldas", "text": "Trae la amenaza velada; músculo a sueldo, no cerebro.", "false": true},
 	{"title": "El asesor de imagen", "text": "Propone 'reconducir el relato'; vanidad corporativa, no una pista.", "false": true}], "beats": [
-	{"who": "narrador", "text": "Para comprar a una persona con dignidad, Nyxos no manda a uno: manda a cinco. En las horas que siguen desfilan por el reservado, uno tras otro, cinco emisarios de guante blanco. Nora los deja hablar a todos y a todos les encuentra la costura por donde se descosen."},
+	{"who": "narrador", "text": "Para comprar a una persona con dignidad, Nyxos no manda a uno: manda a cinco. En las horas que siguen desfilan por el reservado, uno tras otro, cinco emisarios de guante blanco. Lucía los deja hablar a todos y a todos les encuentra la costura por donde se descosen."},
 	{"who": "detective", "text": "El abogado del traje caro solo lee un guion que le han escrito: si le pregunto quién decide, se le apaga la sonrisa. Un mensajero con colonia."},
 	{"who": "detective", "text": "El de relaciones públicas endulza la cifra con palabras de folleto: maquilla el veneno, no lo fabrica. El testaferro que firma las cuentas ni sabe qué es Somnia; alquila su nombre por una nómina y una firma."},
 	{"who": "detective", "text": "El guardaespaldas trae la parte fea, la amenaza dicha bajito: músculo a sueldo, cero cabeza. Y el asesor de imagen me propone, tan tranquilo, «reconducir el relato». Vanidad de empresa, no una pista."},
 	{"who": "detective", "text": "Cinco caras, cinco máscaras de la misma cara que no da la cara. Ninguno decide nada. Ninguno me sirve para subir.", "side": "right"},
 	{"who": "detective", "text": "Pero entre tanto guante blanco hay un uniforme viejo que conozco. Uno de dentro, de seguridad, que sí puede abrirme la puerta hacia los que deciden de verdad. Marco. Y esta noche Marco tiene mala cara: la cara del que está a punto de elegir bando."}], "revisit": "Cinco emisarios, cinco máscaras. La puerta a los que deciden me la abre Marco."},
-"l17b": {"bg": "oficina", "flag": "done_l17b", "clue": {"title": "El chantaje a Nora", "text": "Ante tu negativa, Nyxos amenaza a Diego; Marco, asqueado, decide ayudarte desde dentro."}, "beats": [
-	{"who": "narrador", "text": "En cuanto Nora dice que no por última vez, la sonrisa del letrado se cae como una máscara mal pegada. Recoge la carpeta sin prisa y, al ponerse el abrigo, deja caer la frase como quien no quiere la cosa."},
+"l17b": {"bg": "oficina", "flag": "done_l17b", "clue": {"title": "El chantaje a Lucía", "text": "Ante tu negativa, Nyxos amenaza a Diego; Marco, asqueado, decide ayudarte desde dentro."}, "beats": [
+	{"who": "narrador", "text": "En cuanto Lucía dice que no por última vez, la sonrisa del letrado se cae como una máscara mal pegada. Recoge la carpeta sin prisa y, al ponerse el abrigo, deja caer la frase como quien no quiere la cosa."},
 	{"who": "sospechoso", "text": "Es una pena, detective. Piense en su hermano antes de dormir. Diego, ¿verdad? La salud es tan frágil a su edad... Sería terrible que una recaída se lo llevara justo ahora que usted está tan ocupada."},
 	{"who": "detective", "text": "(Ahí está. El puño dentro del guante. No han tardado ni diez segundos en pasar del soborno a la amenaza. Y han ido directos a lo único que me duele.)", "side": "right"},
 	{"who": "narrador", "text": "Sale a un pasillo de servicio, entre cajas y neones parpadeantes, con el corazón golpeando de rabia más que de miedo. Y en la penumbra, apoyado en la pared como quien lleva un rato decidiéndose, la espera Marco. Uniforme de seguridad de Nyxos. Cara de no haber dormido."},
-	{"who": "marco", "text": "Nora. Lo he oído todo por el pinganillo del servicio. Lo de tu hermano. Yo... llevo meses mirando para otro lado en esa sede porque me pagan por no mirar. Pero esto no. A la familia no."},
+	{"who": "marco", "text": "Lucía. Lo he oído todo por el pinganillo del servicio. Lo de tu hermano. Yo... llevo meses mirando para otro lado en esa sede porque me pagan por no mirar. Pero esto no. A la familia no."},
 	{"who": "detective", "text": "Marco. Tú aquí. Claro que la cara conocida eras tú."},
-	{"who": "marco", "text": "Entré por un sueldo, Nora. Custodiar puertas, no vender a la hermana de nadie. Cuando firmé no sabía lo que había detrás de esas puertas. Ahora lo sé. Y ya no puedo hacer como que no."},
+	{"who": "marco", "text": "Entré por un sueldo, Lucía. Custodiar puertas, no vender a la hermana de nadie. Cuando firmé no sabía lo que había detrás de esas puertas. Ahora lo sé. Y ya no puedo hacer como que no."},
 	{"choices": [
 		{"text": "«Ayúdame desde dentro, Marco. Es la única forma.»", "then": [
 			{"who": "detective", "text": "Entonces ayúdame desde dentro. Es la única manera de proteger a Diego y de tumbarlos a la vez. Yo sola no entro en esa sede ni con orden; contigo, a lo mejor, sí."},
 			{"who": "marco", "text": "Ya contaba con que me lo pedirías. Y ya contaba con decir que sí."}]},
 		{"text": "«No te pido que te quemes por mí, Marco.»", "then": [
 			{"who": "detective", "text": "No he venido a pedirte que te juegues el cuello por mí. Si me ayudas y te pillan, eres hombre muerto. No cargo con eso."},
-			{"who": "marco", "text": "No lo haces tú, lo hago yo. Y no es por ti, es por mí. Por poder mirarme al espejo mañana. Déjame elegir bien por una vez, Nora."}]}]},
+			{"who": "marco", "text": "No lo haces tú, lo hago yo. Y no es por ti, es por mí. Por poder mirarme al espejo mañana. Déjame elegir bien por una vez, Lucía."}]}]},
 	{"who": "narrador", "text": "Marco saca una tarjeta blanca sin logo y un papel doblado en cuatro. Le tiemblan un poco las manos al ponérselos en la palma, como el que suelta algo que ya no va a poder recuperar."},
-	{"who": "marco", "text": "Mi tarjeta de acceso. Y los turnos de seguridad de la sede central, semana entera, con los relevos y los puntos ciegos de las cámaras. Si descubren que ha salido de mí, soy hombre muerto, sin más. Pero prefiero eso a seguir siendo su perro. Por los viejos tiempos, Nora."},
+	{"who": "marco", "text": "Mi tarjeta de acceso. Y los turnos de seguridad de la sede central, semana entera, con los relevos y los puntos ciegos de las cámaras. Si descubren que ha salido de mí, soy hombre muerto, sin más. Pero prefiero eso a seguir siendo su perro. Por los viejos tiempos, Lucía."},
 	{"who": "detective", "text": "Por los viejos tiempos, Marco. No lo voy a desperdiciar. Y no vas a estar solo en esto: cuando caigan, caen ellos, no tú."}], "revisit": "Nyxos amenaza a Diego. Marco, harto, me da acceso a la sede central desde dentro."},
 "fin17": {"bg": "oficina", "flag": "cap17_completo", "clue": {"title": "No se venden todos", "text": "La grabación de la oferta y el chantaje, más el acceso de Marco, abren la puerta a la sede central."}, "beats": [
-	{"who": "narrador", "text": "Nora sale del edificio a una calle que la lluvia ha vuelto un espejo negro. En el bolsillo interior lleva tres cosas que valen más que la cifra de aquella carpeta: la grabación de la oferta, la grabación de la amenaza a Diego y la tarjeta blanca de Marco todavía tibia de su mano."},
+	{"who": "narrador", "text": "Lucía sale del edificio a una calle que la lluvia ha vuelto un espejo negro. En el bolsillo interior lleva tres cosas que valen más que la cifra de aquella carpeta: la grabación de la oferta, la grabación de la amenaza a Diego y la tarjeta blanca de Marco todavía tibia de su mano."},
 	{"who": "detective", "text": "Primero intentaron comprarme. Luego, cuando vieron que no, intentaron asustarme por Diego. Ninguna de las dos les ha funcionado. Y por el camino me han regalado, sin querer, lo único que jamás me habrían dado por las buenas."},
 	{"choices": [
 		{"text": "Pensar en Marco, en la lealtad vieja", "then": [
@@ -3072,11 +3072,11 @@ const S3 := {
 			{"who": "detective", "text": "La integridad no estaba en venta. Resulta que era lo único que no podían comprar, y por eso la necesitan muerta."}]}]},
 	{"who": "detective", "text": "Una llave de su propia casa. Eso es lo que tengo ahora. La sede central de Nyxos, con los turnos, los relevos y los puntos ciegos. Hora de subir hasta donde se sientan los que deciden."}], "revisit": "Rechacé la compra y conseguí, vía Marco, acceso a la sede central de Nyxos."},
 "cierre17": {"bg": "comisaria", "flag": "done_cierre17", "beats": [
-	{"who": "narrador", "text": "En la comisaría, Nora deja sobre la mesa de Núñez la grabadora y la tarjeta blanca, una al lado de la otra, como dos cartas ganadoras. Fuera, la lluvia por fin afloja."},
+	{"who": "narrador", "text": "En la comisaría, Lucía deja sobre la mesa de Núñez la grabadora y la tarjeta blanca, una al lado de la otra, como dos cartas ganadoras. Fuera, la lluvia por fin afloja."},
 	{"who": "detective", "text": "Tengo acceso a la sede central y tengo su voz confesándolo todo: el soborno, la jefatura, la amenaza a mi hermano. Intentaron comprarme y se les cayó la máscara solos. Es hora de subir al consejo."},
 	{"who": "nunez", "text": "Con cuidado, detective Vega. Ahí arriba ya no hay recaderos ni matones de pasillo: están los que deciden. Y los que deciden no perdonan que alguien entre en su casa sin llamar a la puerta."},
 	{"who": "detective", "text": "Precisamente por eso tengo una llave. No pienso llamar."},
-	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 17 —  No pudieron comprar a Nora. Y un viejo amigo, harto de ser el perro de alguien, le ha abierto la puerta del consejo."}]},
+	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 17 —  No pudieron comprar a Lucía. Y un viejo amigo, harto de ser el perro de alguien, le ha abierto la puerta del consejo."}]},
 
 # --- Cap. 18 · El consejo ---
 "brief18": {"bg": "comisaria", "flag": "done_brief18", "beats": [
@@ -3148,7 +3148,7 @@ const S3 := {
 
 # --- Cap. 19 · La directora ---
 "brief19": {"bg": "comisaria", "flag": "done_brief19", "beats": [
-	{"who": "narrador", "text": "La orden judicial descansa sobre la mesa de Nora como un cuchillo recién afilado: fría, legal, capaz de abrir la única puerta de Nyxos que nunca se abre. Fuera, la lluvia lame los cristales de la comisaría. Dentro, Núñez le sirve un café que ninguno de los dos va a beber."},
+	{"who": "narrador", "text": "La orden judicial descansa sobre la mesa de Lucía como un cuchillo recién afilado: fría, legal, capaz de abrir la única puerta de Nyxos que nunca se abre. Fuera, la lluvia lame los cristales de la comisaría. Dentro, Núñez le sirve un café que ninguno de los dos va a beber."},
 	{"who": "nunez", "text": "La Dra. Adler la recibirá: le encanta que la admiren, aunque sea una detective con una orden. Sáquele todo lo que pueda. Y traiga a su hermano de vuelta si está allí."},
 	{"who": "detective", "text": "Adler. La cara de Nyxos. La bata que sale en las portadas, la que da conferencias sobre el sueño mientras dormía a media ciudad para siempre. Y quizá donde tienen a Diego. Voy."},
 	{"who": "nunez", "text": "Una cosa, detective Vega. Esa mujer no se parece a los matones que ha esposado hasta ahora. No grita, no amenaza, no se pone nerviosa. Le va a hablar como si le hiciera un favor con cada palabra. No se deje encantar."},
@@ -3177,31 +3177,31 @@ const S3 := {
 	{"title": "El médico estrella", "text": "La cara pública de Somnia en congresos; un maniquí con bata.", "false": true},
 	{"title": "La jefa de ventas", "text": "Coloca el fármaco a hospitales; vendedora, no diseñadora del horror.", "false": true},
 	{"title": "El accionista visible", "text": "Sale en las fotos; testaferro de los accionistas reales, ocultos.", "false": true}], "beats": [
-	{"who": "narrador", "text": "Fuera del despacho blanco, en la planta noble de Nyxos, la vida corporativa fluye pulcra y silenciosa. Alrededor de Adler orbitan cinco figuras que parecen mandar: saludan, sonríen, firman carpetas al vuelo. Nora las estudia una a una y comprende que son satélites, no sol."},
+	{"who": "narrador", "text": "Fuera del despacho blanco, en la planta noble de Nyxos, la vida corporativa fluye pulcra y silenciosa. Alrededor de Adler orbitan cinco figuras que parecen mandar: saludan, sonríen, firman carpetas al vuelo. Lucía las estudia una a una y comprende que son satélites, no sol."},
 	{"who": "detective", "text": "Jefe de prensa, secretario, médico estrella de congresos, jefa de ventas, accionista de las fotos. Cinco personas que parecen tocar el poder con la punta de los dedos. Vamos a ver de qué están hechas."},
 	{"who": "narrador", "text": "El jefe de prensa habla como si moviera los hilos del mundo, pero solo maquilla notas que le bajan ya escritas. El secretario domina cada minuto de la agenda de Adler y ni un solo gramo de sus decisiones. El médico estrella pone su cara guapa en los congresos: un maniquí con bata que repite un guion que no ha leído entero."},
 	{"who": "detective", "text": "La jefa de ventas coloca Somnia en hospitales a golpe de comisión; vende el horror sin haberlo diseñado. Y el accionista que sale en todas las galas es un testaferro: presta su cara a unos accionistas de verdad que nunca se dejan fotografiar. Cinco puertas. Cinco reflejos. Todos brillan por la luz de otro."},
 	{"who": "detective", "text": "Y aquí está lo que me hiela: la luz no está ni siquiera en Adler del todo. Ella también ejecuta. Por encima de su bata blanca hay un consejo que decide en nombre de los accionistas. El culpable de este caso no tiene cara. Tiene logo."}], "revisit": "Cinco satélites de Adler. Ni ella es el sol: por encima, el consejo y los accionistas."},
 "l19b": {"bg": "piso_franco", "flag": "done_l19b", "clue": {"title": "El proyecto Somnia", "text": "Rescatas a Diego de una sala de Nyxos; entre sus papeles, el plan completo de Somnia... y una firma por encima de Adler."}, "beats": [
-	{"who": "narrador", "text": "Al fondo de la planta, una puerta sin rótulo que la tarjeta de Marco abre con un chasquido seco. Dentro, penumbra y el zumbido de una máquina. En una camilla, bajo una manta térmica, un cuerpo delgado que sube y baja despacio. Nora conoce esa respiración: la ha oído en la habitación de al lado toda su infancia."},
-	{"who": "detective", "text": "Diego. Diego, soy yo. Estoy aquí. Abre los ojos, hermano, por favor."},
+	{"who": "narrador", "text": "Al fondo de la planta, una puerta sin rótulo que la tarjeta de Marco abre con un chasquido seco. Dentro, penumbra y el zumbido de una máquina. En una camilla, bajo una manta térmica, un cuerpo delgado que sube y baja despacio. Lucía conoce esa respiración: la ha oído en la habitación de al lado toda su infancia."},
+	{"who": "detective", "text": "Diego. Diego, soy yo. Abre los ojos, hermano. Es una orden."},
 	{"who": "narrador", "text": "Le aparta el pelo de la frente. Está sedado, lejos, pero vivo: la aguja de un gotero le entra en el brazo con la misma serpiente impresa en la bolsa. Le retira la vía con cuidado, como si desactivara una bomba, y lo incorpora contra su hombro."},
-	{"who": "diego", "text": "¿Nora...? Sabía que vendrías. Siempre vienes. Aunque llegues tarde y de mal humor, siempre vienes. Coge... coge la carpeta azul. La escondí para ti, debajo del colchón. Es 'el plan entero'. Lo vi cuando creían que dormía. Yo escuchaba, hermana. Escuchaba con los ojos cerrados."},
+	{"who": "diego", "text": "¿Lucía...? Sabía que vendrías. Siempre vienes. Aunque llegues tarde y de mal humor, siempre vienes. Coge... coge la carpeta azul. La escondí para ti, debajo del colchón. Es 'el plan entero'. Lo vi cuando creían que dormía. Yo escuchaba, hermana. Escuchaba con los ojos cerrados."},
 	{"who": "detective", "text": "Te tengo, hermano. Ya está. No te esfuerces. Vamos a casa."},
 	{"choices": [
 		{"text": "Sacarlo ya, la carpeta después", "then": [
 			{"who": "detective", "text": "La carpeta puede esperar. Tú no. Primero te saco de aquí, luego leo lo que haga falta."},
-			{"who": "diego", "text": "No, Nora. Escúchame por una vez en tu vida. Coge la carpeta. Si me sacas a mí y dejas eso, mañana meten a otro en esta camilla. Yo salgo contigo o con la carpeta, pero la carpeta sale seguro."},
+			{"who": "diego", "text": "No, Lucía. Escúchame por una vez en tu vida. Coge la carpeta. Si me sacas a mí y dejas eso, mañana meten a otro en esta camilla. Yo salgo contigo o con la carpeta, pero la carpeta sale seguro."},
 			{"who": "detective", "text": "(Está roto, sedado, y aun así piensa en los que vienen detrás. Mi hermano pequeño. Qué poco lo he mirado.) Está bien. Las dos cosas. No suelto ninguna."}]},
 		{"text": "Prometerle que se acabó", "then": [
 			{"who": "detective", "text": "Escúchame, Diego. Esta es la última camilla. La última aguja. Te lo juro por lo que quieras. No vuelves a estar solo ni una noche más."},
-			{"who": "diego", "text": "No jures, Nora. Tú siempre juras y luego llega un caso. Solo... solo sácame. Y agárrate a esa carpeta como te agarrabas a mí cuando había tormenta."},
+			{"who": "diego", "text": "No jures, Lucía. Tú siempre juras y luego llega un caso. Solo... solo sácame. Y agárrate a esa carpeta como te agarrabas a mí cuando había tormenta."},
 			{"who": "detective", "text": "Esta vez el caso y tú sois lo mismo. Por primera vez. Vamos."}]}]},
 	{"who": "narrador", "text": "En la carpeta azul, el plan completo del Proyecto Somnia: fórmulas, fases, presupuestos, un mapa entero del horror con membrete corporativo. Y en la última página, sobre la firma de Adler, otra escrita a máquina, fría, sin rúbrica personal: 'Aprobado por el Consejo — en representación de los accionistas'."},
 	{"who": "detective", "text": "Adler no es la dueña. Es la ejecutora. Por encima de ella está el consejo, y por encima del consejo... la propia empresa. Los accionistas. Nyxos entera."},
 	{"who": "diego", "text": "Te lo dije, hermana. Yo escuchaba. Nadie mandaba. Todos... firmaban. Como si el horror fuera un formulario que va pasando de mesa en mesa hasta que ya no es de nadie."}], "revisit": "Rescaté a Diego y el plan de Somnia. Adler ejecuta; por encima está el consejo y los accionistas."},
 "fin19": {"bg": "oficina", "flag": "cap19_completo", "clue": {"title": "Adler no está sola", "text": "El plan revela que Adler solo cumple: el proyecto Somnia lo sostiene y financia el consejo en nombre de los accionistas. El culpable es la corporación."}, "beats": [
-	{"who": "narrador", "text": "Con Diego a salvo en manos de Marco al final del pasillo y la carpeta azul apretada contra el pecho, Nora vuelve a entrar en el despacho blanco. Adler no se ha movido de su sillón. Levanta la vista de un informe con la calma de quien ya sabe lo que va a oír."},
+	{"who": "narrador", "text": "Con Diego a salvo en manos de Marco al final del pasillo y la carpeta azul apretada contra el pecho, Lucía vuelve a entrar en el despacho blanco. Adler no se ha movido de su sillón. Levanta la vista de un informe con la calma de quien ya sabe lo que va a oír."},
 	{"who": "detective", "text": "Usted no inventó esto por maldad propia, doctora. Lo hizo porque el consejo lo aprobó, porque los accionistas lo exigían, porque a la empresa le salía a cuenta. Su firma es la penúltima. Encima hay otra, y esa no tiene nombre: tiene un sello."},
 	{"who": "adler", "text": "...Por fin alguien lo entiende. Llevo veinte años esperando que alguien mire ese papel y lea la línea de arriba en vez de la mía. Yo soy sustituible, detective. Si caigo yo, mañana hay otra bata firmando lo mismo, en este mismo despacho, con mis mismos premios en la pared."},
 	{"who": "adler", "text": "El proyecto no soy yo: es Nyxos. Siempre fue Nyxos. Yo pongo la cara, la ciencia y la firma. Pero la voluntad que sostiene todo esto no cabe en una persona. Es una máquina de decidir sin culpables. Ese es su verdadero enemigo, y no lo puede esposar."},
@@ -3210,23 +3210,23 @@ const S3 := {
 	{"who": "adler", "text": "Ambiciosa. Como yo a su edad. Le deseo suerte, detective: la va a necesitar toda. Una corporación no se cae empujándola. Se cae con una jugada perfecta, ejecutada de golpe, sin darle tiempo a sus abogados a respirar. ¿Sabe usted hacer algo así? Yo, francamente, lo dudo."},
 	{"who": "detective", "text": "Sola, no. Pero hace tiempo que dejé de hacer las cosas sola. Ese es el error que ustedes nunca entendieron: cuentan personas de una en una. Y yo tengo un equipo."}], "revisit": "Adler solo ejecuta. El verdadero culpable es Nyxos entera: consejo y accionistas."},
 "cierre19": {"bg": "comisaria", "flag": "done_cierre19", "beats": [
-	{"who": "narrador", "text": "De vuelta en la comisaría, Diego duerme por fin un sueño de verdad en un catre del fondo, tapado con la chaqueta de Núñez. Nora deja la carpeta azul sobre la mesa como quien deposita una bomba desactivada. El sargento la abre por la última página y lee la línea sobre la firma de Adler."},
+	{"who": "narrador", "text": "De vuelta en la comisaría, Diego duerme por fin un sueño de verdad en un catre del fondo, tapado con la chaqueta de Núñez. Lucía deja la carpeta azul sobre la mesa como quien deposita una bomba desactivada. El sargento la abre por la última página y lee la línea sobre la firma de Adler."},
 	{"who": "detective", "text": "Adler caerá, pero es intercambiable. El culpable no es una persona: es Nyxos como estructura. Consejo, accionistas, una máquina de firmar horrores sin que nadie se manche. Y contra una corporación entera no me vale una orden más ni una redada más. Necesito una jugada perfecta."},
 	{"who": "nunez", "text": "Entonces reúnalos a todos, detective Vega: sus pruebas, sus testigos, sus aliados. Un solo golpe, a la vez, que ningún abogado pueda deshacer. Mañana. En su propia casa."},
 	{"who": "detective", "text": "Sonia con la ciencia, Clara con la ley, Vera con la portada, Rubén con la memoria, Marco con las llaves. Y Diego, vivo, como prueba de que sobrevivieron. Todos a la vez, o nada."},
-	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 19 —  El monstruo no tiene una cara: tiene un logo. Y Nora está lista para el golpe final."}]},
+	{"who": "narrador", "text": "— FIN DEL CAPÍTULO 19 —  El monstruo no tiene una cara: tiene un logo. Y Lucía está lista para el golpe final."}]},
 
 # --- Cap. 20 · Nyxos ---
 "brief20": {"bg": "comisaria", "flag": "done_brief20", "beats": [
 	{"who": "narrador", "text": "El día del golpe final amanece sin lluvia, y eso, después de tantos meses, casi asusta. La comisaría no huele a café rancio ni a expediente muerto: huele a gente. La sala de reuniones está llena por primera vez en veinte casos. Sonia despliega sus informes forenses en un abanico limpio. Clara ordena carpetas con lomo de bufete caro. Vera afila un lápiz sobre una maqueta de portada. Rubén, jubilado y castizo, ha traído su vieja agenda de tapas gastadas. Marco, todavía con el uniforme de seguridad de Nyxos, suda una lealtad que por fin ha cambiado de bando. Y en una silla, con una manta sobre las piernas, Diego se recupera y mira a su hermana como quien mira amanecer."},
-	{"who": "detective", "text": "Nunca creí que diría esto en una comisaría, y menos con testigos: gracias. A todos. A cada uno. Hoy no entra Nora Vega en Nyxos. Hoy entramos todos, con todo lo que cada uno trae bajo el brazo."},
+	{"who": "detective", "text": "Nunca creí que diría esto en una comisaría, y menos con testigos: gracias. A todos. A cada uno. Hoy no entra Lucía Vega en Nyxos. Hoy entramos todos, con todo lo que cada uno trae bajo el brazo."},
 	{"who": "nunez", "text": "Doce sillas, una corporación, un país entero mirando por encima del hombro. Que no se nos escape ni una firma, ni una coma, ni un chivo expiatorio de última hora. Esta gente ha comprado jueces con menos. Adelante, detective. Es su golpe."},
 	{"who": "ruben", "text": "A mí me jubilaron por preguntar demasiado, criatura. Veinte años callando en un banco del parque. Hoy vengo a ver cómo alguien acaba la pregunta que a mí me costó la placa. No me lo perdería por nada."},
 	{"who": "detective", "text": "(Cinco personas en una sala, dispuestas a quemarse conmigo. Yo que empecé este hilo sola, con una campana robada y una tormenta. Nunca resolví nada sola. Hoy menos que nunca.)", "side": "right"},
 	{"choices": [
 		{"text": "«Vamos a hacerlo por el libro, hasta la última página.»", "then": [
 			{"who": "detective", "text": "Escuchadme bien. Esta gente sobrevive a todo menos a un procedimiento perfecto. Nada de atajos, nada de puertas forzadas. Cada prueba blindada, cada firma en su sitio. Los tumbamos por el libro, hasta la última página."},
-			{"who": "clara", "text": "Esa es la Nora que llevo catorce meses esperando oír. Por fin. Yo pongo las páginas. Tú, por una vez, no las rompas."}]},
+			{"who": "clara", "text": "Esa es la Lucía que llevo catorce meses esperando oír. Por fin. Yo pongo las páginas. Tú, por una vez, no las rompas."}]},
 		{"text": "«Que uno de esos doce entienda lo que hizo. Con eso me basta.»", "then": [
 			{"who": "detective", "text": "No os voy a mentir. Quiero verlos caer, sí. Pero quiero algo más raro: que al menos uno de esos doce, cuando le pongamos las pruebas delante, entienda de verdad lo que firmó. Que no todo sea papeleo."},
 			{"who": "sonia", "text": "Eso no lo garantiza ninguna cadena de custodia, detective. Pero mira a Marco. A veces pasa. A veces uno despierta."}]}]},
@@ -3235,15 +3235,15 @@ const S3 := {
 	{"who": "narrador", "text": "La sala del consejo de Nyxos es un templo de cristal ahumado y madera negra, treinta pisos sobre la ciudad. Doce sillones de piel rodean una mesa larga como un ataúd de reyes. En cada plaza, una carpeta con el logo grabado en seco: la serpiente enroscada en la copa. Fuera, la tormenta que faltaba empieza a amontonarse sobre los rascacielos. Dentro, huele a ambientador caro y a miedo educado."},
 	{"who": "narrador", "text": "Uno a uno, los doce van entrando, convencidos de que vienen a negociar. Marco, con su tarjeta de acceso, ha dejado abiertas todas las puertas justas. Clara, con la citación firmada, ha cerrado todas las salidas."},
 	{"who": "detective", "text": "Doce sillas. Doce firmas en el acta. Doce responsables sentados a la vez, por primera y última vez. Ninguno podrá levantarse mañana y señalar al de al lado, porque hoy están todos al alcance de la misma mano."},
-	{"who": "marco", "text": "Los tengo controlados en la sala, Nora. Cámaras mías, puertas mías. Durante años abrí estas puertas para que entraran las víctimas. Hoy las abro para que no salga ni uno de ellos. Es lo menos que puedo hacer."},
-	{"who": "clara", "text": "Legalmente, tenerlos a los doce en la misma sala con las pruebas encima de la mesa es la jugada de mi carrera. Un consejo entero, en cuerpo presente, notificado en regla. No dejes que ninguno se levante, Nora. Ni para ir al baño."},
+	{"who": "marco", "text": "Los tengo controlados en la sala, Lucía. Cámaras mías, puertas mías. Durante años abrí estas puertas para que entraran las víctimas. Hoy las abro para que no salga ni uno de ellos. Es lo menos que puedo hacer."},
+	{"who": "clara", "text": "Legalmente, tenerlos a los doce en la misma sala con las pruebas encima de la mesa es la jugada de mi carrera. Un consejo entero, en cuerpo presente, notificado en regla. No dejes que ninguno se levante, Lucía. Ni para ir al baño."},
 	{"who": "detective", "text": "(Doce personas que decidieron por votación que unas vidas valían menos que un balance trimestral. Y ahí están, con sus relojes y sus corbatas, como si esto fuera otra junta de accionistas.)", "side": "right"},
 	{"choices": [
 		{"text": "Entrar en frío, institucional, de usted", "then": [
 			{"who": "detective", "text": "Buenos días. Soy la detective Vega. Están todos citados en calidad de miembros del consejo de administración de Nyxos Pharma. Les ruego que no abandonen la sala. Lo que va a pasar aquí quedará grabado."},
 			{"who": "clara", "text": "Perfecto. Fría, correcta, imposible de recusar. Que conste en acta cada palabra que digan a partir de ahora."}]},
 		{"text": "Mirarlos a los ojos, uno por uno, antes de hablar", "then": [
-			{"who": "narrador", "text": "Antes de decir nada, Nora recorre la mesa con la mirada, silla por silla, cara por cara. Doce pares de ojos que aprenden, despacio, que esto no es una negociación."},
+			{"who": "narrador", "text": "Antes de decir nada, Lucía recorre la mesa con la mirada, silla por silla, cara por cara. Doce pares de ojos que aprenden, despacio, que esto no es una negociación."},
 			{"who": "detective", "text": "Quería veros las caras antes. Solo eso. Las caras de los que firman lo que otros ejecutan. Ya está. Ahora podemos empezar."}]}]}], "revisit": "Tengo al consejo entero de Nyxos reunido y localizado. Los doce, por fin, juntos."},
 "rh20": {"bg": "oficina", "flag": "done_rh20", "clues": [
 	{"title": "El directivo mártir", "text": "Un directivo 'confiesa' ser el único culpable; guion aprendido para salvar a Nyxos.", "false": true},
@@ -3252,40 +3252,40 @@ const S3 := {
 	{"title": "El error de sistema", "text": "Alegan un 'fallo de protocolo' sin responsables; el acta prueba lo contrario.", "false": true},
 	{"title": "El difunto", "text": "Le cuelgan todo a Vaultier, ya caído; muerto el perro, viva la empresa.", "false": true}], "beats": [
 	{"who": "narrador", "text": "En una antesala acristalada, mientras Clara prepara la notificación, los abogados de Nyxos abren su última defensa como quien reparte cartas marcadas. No niegan el crimen: ofrecen un culpable. Y luego otro. Y otro. Cinco figuras de usar y tirar, servidas en bandeja para que la máquina siga girando."},
-	{"who": "detective", "text": "Miralos venir. Primero el directivo mártir, que sale con un guion aprendido y se declara único responsable de todo, como si un hombre solo pudiera montar esto. Luego Kessler, el científico loco, la mente enferma y aislada; el pobre Kessler, que no era más que un recadero con bata."},
+	{"who": "detective", "text": "Míralos venir. Primero el directivo mártir, que sale con un guion aprendido y se declara único responsable de todo, como si un hombre solo pudiera montar esto. Luego Kessler, el científico loco, la mente enferma y aislada; el pobre Kessler, que no era más que un recadero con bata."},
 	{"who": "detective", "text": "Después la filial rebelde, esa sucursal descontrolada que actuó por su cuenta; salvo que todas las órdenes salían de la central, con membrete. Luego el error de sistema, un fallo de protocolo sin nombre y sin cara; salvo que el acta lo firmaron doce manos. Y por último el difunto: le cuelgan todo a Vaultier, que ya está caído y no protesta. Muerto el perro, viva la empresa."},
-	{"who": "clara", "text": "Es un manual, Nora. Se llama contención de daños. Te ofrecen una cabeza para que sueltes el cuerpo. Si muerdes cualquiera de las cinco, mañana Nyxos abre otra vez con nombre nuevo y logo nuevo."},
+	{"who": "clara", "text": "Es un manual, Lucía. Se llama contención de daños. Te ofrecen una cabeza para que sueltes el cuerpo. Si muerdes cualquiera de las cinco, mañana Nyxos abre otra vez con nombre nuevo y logo nuevo."},
 	{"who": "detective", "text": "No compro ninguno. Ni el mártir, ni el loco, ni la filial, ni el error, ni el muerto. Es el mismo truco que usaron con sus víctimas: convertir a una persona en el residuo de un sistema. Si acepto un culpable, mañana hay otro Somnia con otras siglas."},
 	{"who": "detective", "text": "El acusado no es un hombre. Es la corporación entera. Y va a caer entera, del portero al presidente, sin un solo chivo expiatorio que le sirva de coartada."}], "revisit": "Cinco chivos expiatorios rechazados. El acusado es Nyxos entera, no un cabeza de turco."},
 "l20b": {"bg": "comisaria", "flag": "done_l20b", "clue": {"title": "Todas las piezas", "text": "Cada aliado aporta su prueba: forense (Sonia), legal (Clara), prensa (Vera), testigo (Irene), interna (Marco). Juntas, son irrefutables."}, "beats": [
 	{"who": "narrador", "text": "De vuelta en la comisaría, la mesa larga se llena de pruebas como un altar. Cada aliado deja lo suyo y explica lo suyo, y por primera vez las piezas no se contradicen: encajan. La lluvia empieza a golpear los cristales; nadie la oye."},
 	{"who": "sonia", "text": "Lo forense es mío y es de hierro. Somnia, la misma molécula, en cada víctima analizada. Cadena de custodia impecable, sellada, cotejada dos veces. No hay perito en el mundo que la discuta sin quedar en ridículo. Que lo intenten."},
-	{"who": "clara", "text": "Lo legal lo pongo yo. El acta del consejo, la votación unánime que aprobó 'depurar' el proyecto, los consentimientos falsos con notario inexistente, la trama que sube hasta el nivel nacional. Doce imputaciones, Nora, no una. Nombre por nombre, firma por firma."},
+	{"who": "clara", "text": "Lo legal lo pongo yo. El acta del consejo, la votación unánime que aprobó 'depurar' el proyecto, los consentimientos falsos con notario inexistente, la trama que sube hasta el nivel nacional. Doce imputaciones, Lucía, no una. Nombre por nombre, firma por firma."},
 	{"who": "periodista", "text": "Lo público es cosa mía, y sale mañana a primera hora. Portada a cinco columnas. Y no la firmo yo sola: la firma Irene. La superviviente. Con su nombre, con su cara, contando lo que le hicieron. Se acabó lo de 'esa mujer delira'. Cuando media ciudad lea su nombre en el desayuno, ya no hay abogado que lo entierre."},
 	{"who": "testigo", "text": "Nadie me creyó durante dos años, detective. Me llamaron loca, confundida, histérica. Mañana lo cuento yo, con mi nombre entero, y que me lean todos los que miraron para otro lado. Ya no tengo miedo. Usted me quitó el miedo."},
-	{"who": "marco", "text": "Y lo de dentro lo firmo yo, con mi puño. Los accesos, los turnos, quién entraba y quién salía, y la orden. La orden de 'depurar', escrita, con su cadena de mando. Firmo mi declaración aquí y ahora, Nora. Me hundo con ellos si hace falta, pero vuelvo a ser de los buenos."},
+	{"who": "marco", "text": "Y lo de dentro lo firmo yo, con mi puño. Los accesos, los turnos, quién entraba y quién salía, y la orden. La orden de 'depurar', escrita, con su cadena de mando. Firmo mi declaración aquí y ahora, Lucía. Me hundo con ellos si hace falta, pero vuelvo a ser de los buenos."},
 	{"who": "detective", "text": "Cinco piezas, una sola imagen. Por separado, Nyxos las parte con un soplido: un perito, un recurso, una rueda de prensa. Juntas, ni todos sus abogados las levantan del suelo. Es la hora."},
 	{"choices": [
 		{"text": "Agradecer a Marco el paso que ha dado", "then": [
 			{"who": "detective", "text": "Marco. Sé lo que te cuesta esa firma. Tu nómina, tu nombre, quince años de otra vida. No te lo pedí. Lo has hecho tú."},
-			{"who": "marco", "text": "Me lo debía a mí, Nora. Y a toda la gente a la que abrí la puerta sin preguntar. Un hombre no puede pasarse la vida abriendo puertas equivocadas."}]},
+			{"who": "marco", "text": "Me lo debía a mí, Lucía. Y a toda la gente a la que abrí la puerta sin preguntar. Un hombre no puede pasarse la vida abriendo puertas equivocadas."}]},
 		{"text": "Prometer a Irene que su nombre sale primero", "then": [
 			{"who": "detective", "text": "Irene, escúcheme. En ese titular, el primer nombre no es Nyxos ni el mío. Es el suyo. Los demás son los que la creyeron tarde. Usted es la que sobrevivió para contarlo."},
 			{"who": "testigo", "text": "Gracias. Durante dos años fui un número en un archivo. Mañana vuelvo a ser una persona con nombre. Eso ya no me lo quita nadie."}]}]},
 	{"who": "detective", "text": "Cerrad las carpetas. Nos vamos a Nyxos. Es hora de que la serpiente vea de cerca a quienes convirtió en números."}], "revisit": "Cada aliado ha aportado su prueba. Juntas, son irrefutables contra Nyxos."},
-"fin20": {"bg": "azotea_nyxos", "flag": "cap20_completo", "clue": {"title": "La prueba definitiva", "text": "En la azotea de Nyxos, ante la cúpula, Nora expone que el culpable es la corporación entera; con las pruebas de todos, cae Nyxos."}, "beats": [
+"fin20": {"bg": "azotea_nyxos", "flag": "cap20_completo", "clue": {"title": "La prueba definitiva", "text": "En la azotea de Nyxos, ante la cúpula, Lucía expone que el culpable es la corporación entera; con las pruebas de todos, cae Nyxos."}, "beats": [
 	{"who": "narrador", "text": "La confrontación final no es en un sótano ni en un campanario: es en la azotea de la torre de Nyxos, treinta y dos pisos de acero mordidos por la última tormenta del arco. El viento arranca las palabras de la boca antes de decirlas. La lluvia cae de lado, plateada bajo los focos rojos de las antenas, y golpea los rostros de la cúpula como si también ella hubiera venido a acusar. Abajo, muy abajo, la ciudad entera late en luces mojadas: mil ventanas, mil testigos que no saben que lo son. Sobre la gran pantalla publicitaria de la fachada, apagada por primera vez, esperan las pruebas de todos."},
 	{"who": "narrador", "text": "La Dra. Adler avanza hasta el borde, impecable pese al agua, el pelo pegado a la sien, la soberbia intacta. No huye. La gente como ella no huye: negocia."},
 	{"who": "adler", "text": "¿Va a detenernos a todos, detective? ¿A una empresa entera? Piénselo bien. Una empresa no cabe en una celda. No tiene muñecas que esposar ni cuello que ahorcar. Nyxos es una idea, y las ideas no caben en sus calabozos."},
 	{"who": "detective", "text": "No. Tiene razón. Una empresa no cabe en una celda. Pero cabe en un titular, cabe en un sumario y cabe, entera, en la ruina. Ustedes convirtieron a personas en números para que Nyxos ganara un punto en bolsa. Hoy Nyxos se convierte en el número de un caso. Cerrado."},
 	{"who": "adler", "text": "Somnia era progreso. Dormir sin soñar, apagar el dolor. La historia me dará la razón cuando usted no sea ni una nota a pie de página."},
 	{"who": "detective", "text": "Progreso. Diego, mi hermano, decía que Somnia lo apagaba como a una lámpara. Eso no es dormir, doctora. Eso es estar muerto sin el descanso de estarlo. Y usted lo sabía en cada acta que votó."},
-	{"who": "narrador", "text": "Nora levanta la mano, y sobre la gran pantalla de la fachada, encarada a toda la ciudad, se enciende la imagen. Una a una, las pruebas suben a la luz bajo la lluvia: los informes de Sonia, el acta de Clara con las doce firmas, la portada de Vera con el nombre de Irene, los accesos de Marco, la cara serena de la superviviente. La cúpula entera, iluminada por sus propios crímenes, empieza a deshacerse. Uno afloja la corbata. Otro busca a su abogado con los ojos. Un tercero, sin más, se sienta en el suelo mojado."},
+	{"who": "narrador", "text": "Lucía levanta la mano, y sobre la gran pantalla de la fachada, encarada a toda la ciudad, se enciende la imagen. Una a una, las pruebas suben a la luz bajo la lluvia: los informes de Sonia, el acta de Clara con las doce firmas, la portada de Vera con el nombre de Irene, los accesos de Marco, la cara serena de la superviviente. La cúpula entera, iluminada por sus propios crímenes, empieza a deshacerse. Uno afloja la corbata. Otro busca a su abogado con los ojos. Un tercero, sin más, se sienta en el suelo mojado."},
 	{"who": "adler", "text": "No pueden probar que yo... que fue una decisión mía. Fue un órgano colegiado. Fue un voto. Fue de todos."},
 	{"who": "detective", "text": "Exacto. Fue de todos. Ese es justo el punto, doctora. No busco a un monstruo con nombre. Nunca lo busqué. Durante veinte casos perseguí sombras: un mecenas, un párroco, un contable, un magnate. Y al final del hilo no había un hombre. Había una MÁQUINA. Y a las máquinas no se las convence ni se las detiene: se las para. Se acabó Somnia. Se acabó Nyxos."},
 	{"choices": [
 		{"text": "Dejar que la lluvia hable por ella", "then": [
-			{"who": "narrador", "text": "Nora no dice nada más. Baja la mano, se sube el cuello del abrigo empapado y deja que la tormenta remate la frase. Los focos rojos parpadean sobre doce rostros que ya no gobiernan nada. La cúpula ha caído sin que nadie la empuje."},
+			{"who": "narrador", "text": "Lucía no dice nada más. Baja la mano, se sube el cuello del abrigo empapado y deja que la tormenta remate la frase. Los focos rojos parpadean sobre doce rostros que ya no gobiernan nada. La cúpula ha caído sin que nadie la empuje."},
 			{"who": "detective", "text": "(Ya está. Ni un grito, ni una esposa de más. Solo hechos, y la lluvia lavándolo todo por una vez de verdad. Se lo debía a las del archivo. A todas.)", "side": "right"}]},
 		{"text": "Mirar a Adler y darle la última palabra a las víctimas", "then": [
 			{"who": "detective", "text": "Una última cosa, doctora. Las mujeres a las que llamó residuo tenían nombre. Irene tiene nombre. Y mañana lo va a leer usted en la portada, encima del suyo. Para siempre."},
@@ -3294,7 +3294,7 @@ const S3 := {
 	{"who": "narrador", "text": "La lluvia arrecia sobre la azotea, limpiando por una vez de verdad. Los agentes de Núñez suben por las escaleras y rodean a la cúpula sin resistencia. Abajo, veinte casos, seis tormentas, un solo hilo tejido desde una campana robada hasta una corporación entera: por fin cortado de raíz, en lo más alto, bajo el agua."}], "revisit": "Cayó la cúpula de Nyxos en su azotea. El culpable no era un hombre: era la corporación."},
 "cierre20": {"bg": "comisaria", "flag": "done_cierre20", "beats": [
 	{"who": "narrador", "text": "Nyxos se desmorona en los tribunales durante meses, sociedad por sociedad, firma por firma, tal como prometió Clara. El proyecto Somnia se cancela y se destruye bajo control judicial. Los supervivientes recuperan su nombre en los registros; las familias, por fin, una tumba con letras de verdad y una verdad que no cabía en ningún parte de desaparición. La comisaría, esta noche, huele a papel cerrado y a algo que hacía años no se olía aquí: a final bueno."},
-	{"who": "diego", "text": "Estoy limpio, Nora. De verdad esta vez. Sin pastillas, con noches malas de las normales, de las que se pasan durmiendo poco y viviendo mucho. Y es por ti. Perdón por haber sido tu talón de Aquiles todo este tiempo. Por haberte dado un motivo para que te comieran."},
+	{"who": "diego", "text": "Estoy limpio, Lucía. De verdad esta vez. Sin pastillas, con noches malas de las normales, de las que se pasan durmiendo poco y viviendo mucho. Y es por ti. Perdón por haber sido tu talón de Aquiles todo este tiempo. Por haberte dado un motivo para que te comieran."},
 	{"who": "detective", "text": "Nunca fuiste mi debilidad, Diego. Métetelo en la cabeza dura que tienes. Fuiste mi motivo. Cada vez que quise soltar el hilo y mirar para otro lado, estabas tú al final de él. Sin ti, quizá me habría comprado hace veinte casos."},
 	{"who": "ruben", "text": "Veinte años me costó a mí no acabar la pregunta, criatura. A ti te ha costado veinte casos acabarla. Bien empleados están. Ahora hazme caso de viejo: no dejes que el trabajo te quite lo que acabas de recuperar."},
 	{"who": "clara", "text": "Por una vez lo hiciste todo por el libro, Vega. Hasta la última página. No sabes lo raro que es verte ganar limpio. Casi me caes bien y todo."},
@@ -3303,7 +3303,7 @@ const S3 := {
 	{"who": "periodista", "text": "Eso, detective, deja que lo escriba yo. Sin tu nombre en grande, si quieres. Pero que quede escrito."},
 	{"who": "nunez", "text": "Descanse, detective Vega. Se lo ha ganado como pocos. Váyase a casa, apague el móvil, duerma sin nombre de caso en la cabeza. Hasta la próxima tormenta."},
 	{"who": "detective", "text": "Hasta la próxima tormenta, sargento. Pero esta noche, que llueva donde quiera. Yo tengo una copa pendiente."},
-	{"who": "narrador", "text": "— FIN —  Veinte casos. Un solo hilo, desde una campana robada hasta una corporación entera. Nora Vega apaga la luz de la comisaría y sale con los suyos. Fuera, por primera vez en mucho tiempo, no llueve. Sobre el asfalto seco, las farolas dibujan un camino que, por una noche, no lleva a ningún crimen. sOC."}]},
+	{"who": "narrador", "text": "— FIN —  Veinte casos. Un solo hilo, desde una campana robada hasta una corporación entera. Lucía Vega apaga la luz de la comisaría y sale con los suyos. Fuera, por primera vez en mucho tiempo, no llueve. Sobre el asfalto seco, las farolas dibujan un camino que, por una noche, no lleva a ningún crimen. sOC Neón y Ceniza."}]},
 
 }
 
@@ -3331,7 +3331,7 @@ static func _dlg_brief7(done: bool) -> Dictionary:
 		"bg": "comisaria",
 		"flag": "done_brief7",
 		"beats": [
-			{"who": "narrador", "text": "Han pasado meses desde que la torre de Vaultier se llenó de sirenas. Nora ya no es la intrusa de la ciudad: tiene mesa, placa reconocida y una silla que no cojea. Pero la lluvia sigue siendo la misma, y la cara de Núñez esta mañana también."},
+			{"who": "narrador", "text": "Han pasado meses desde que la torre de Vaultier se llenó de sirenas. Lucía ya no es la intrusa de la ciudad: tiene mesa, placa reconocida y una silla que no cojea. Pero la lluvia sigue siendo la misma, y la cara de Núñez esta mañana también."},
 			{"who": "nunez", "text": "Buenos días, detective. Ojalá lo fueran. ¿Se acuerda de Rosa Marín, una de las mujeres que rescatamos del muelle en el caso Vaultier?"},
 			{"who": "detective", "text": "La pelirroja. La que declaró con las manos temblando y luego no quiso protección. Claro que me acuerdo."},
 			{"who": "nunez", "text": "Apareció anoche en el río. Y aquí viene lo que me quita el sueño: no se ahogó. Estaba muerta antes de tocar el agua."},
@@ -3358,7 +3358,7 @@ static func _dlg_brief7(done: bool) -> Dictionary:
 static func _dlg_l7a(done: bool) -> Dictionary:
 	if done:
 		return {"bg": "morgue", "beats": [
-			{"who": "sonia", "text": "Ya lo tienes anotado, Nora: 'Somnia'. Un fármaco de laboratorio, no de garaje. Eso es lo que mató a Rosa. Sigue el hilo hacia quien lo fabrica."},
+			{"who": "sonia", "text": "Ya lo tienes anotado, Lucía: 'Somnia'. Un fármaco de laboratorio, no de garaje. Eso es lo que mató a Rosa. Sigue el hilo hacia quien lo fabrica."},
 		]}
 	return {
 		"bg": "morgue",
@@ -3374,7 +3374,7 @@ static func _dlg_l7a(done: bool) -> Dictionary:
 			{"who": "detective", "text": "¿Un veneno nuevo?"},
 			{"who": "sonia", "text": "No exactamente. Es un sedante. Uno brutal, elegantísimo: apaga la conciencia sin apagar el cuerpo. Te deja despierta por fuera y ausente por dentro. Lo he bautizado 'Somnia', porque no tiene otro nombre."},
 			{"who": "detective", "text": "Un sedante que deja el cuerpo dócil y la mente apagada... Sonia, eso es lo que usaban en los secuestros. Lo que las tenía quietas mientras se las llevaban."},
-			{"who": "sonia", "text": "Exacto. Y aquí está lo que te va a quitar a TI el sueño: esto no lo cocina un camello en una bañera. Sintetizar Somnia requiere un laboratorio de verdad, reactivos caros, gente con doctorado. Es industria, Nora. No delincuencia de barrio."},
+			{"who": "sonia", "text": "Exacto. Y aquí está lo que te va a quitar a TI el sueño: esto no lo cocina un camello en una bañera. Sintetizar Somnia requiere un laboratorio de verdad, reactivos caros, gente con doctorado. Es industria, Lucía. No delincuencia de barrio."},
 			{"choices": [
 				{"text": "\"¿Pudo ser una sobredosis accidental?\"", "then": [
 					{"who": "sonia", "text": "Ni de broma. La dosis en Rosa es quirúrgica, calculada para matar despacio y limpio, como quien apaga una vela para que no eche humo. Esto es una ejecución con bata blanca."},
@@ -3385,7 +3385,7 @@ static func _dlg_l7a(done: bool) -> Dictionary:
 					{"who": "detective", "text": "Pues a partir de ahora lo escribes con mi nombre al lado. Si te tocan, me tocan."},
 				]},
 			]},
-			{"who": "sonia", "text": "Una cosa más, y esta te la doy como amiga, no como forense. Ten cuidado, Nora. La gente que fabrica algo así no deja cabos. Rosa era un cabo. Tú, en cuanto tires del hilo, serás otro."},
+			{"who": "sonia", "text": "Una cosa más, y esta te la doy como amiga, no como forense. Ten cuidado, Lucía. La gente que fabrica algo así no deja cabos. Rosa era un cabo. Tú, en cuanto tires del hilo, serás otro."},
 			{"who": "detective", "text": "Somnia. Un fármaco de laboratorio en la sangre de una superviviente. Lo apunto. Y tranquila, Sonia: llevo años siendo un cabo suelto que no se deja cortar."},
 			{"who": "sonia", "text": "Por eso te quiero, boba. Ahora vete, que tengo que devolverle a Rosa la dignidad de una sábana limpia. Y busca ese laboratorio."},
 		],
@@ -3408,7 +3408,7 @@ static func _dlg_rh7(done: bool) -> Dictionary:
 			{"title": "El curandero", "text": "Un curandero que 'cura el sueño' con valeriana. Nada químico ni criminal.", "false": true},
 		],
 		"beats": [
-			{"who": "narrador", "text": "De vuelta en comisaría, Nora hace lo que haría cualquier detective con prisa y sin pista: llenar la pizarra de sospechosos fáciles. Cinco nombres, cinco flechas, una tarde entera de teléfono y café malo."},
+			{"who": "narrador", "text": "De vuelta en comisaría, Lucía hace lo que haría cualquier detective con prisa y sin pista: llenar la pizarra de sospechosos fáciles. Cinco nombres, cinco flechas, una tarde entera de teléfono y café malo."},
 			{"who": "detective", "text": "Empecemos por lo obvio, aunque lo obvio casi nunca sea lo cierto. ¿Quién mueve sedantes raros en esta ciudad?"},
 			{"who": "narrador", "text": "El primero, el camello del puente. Suda antes de sentarse."},
 			{"who": "sospechoso", "text": "¿Somnia? Yo vendo pastillas de colores y grifa mala, detective. Lo que me describe es de película. Yo no llego a tanto, ni queriendo."},
@@ -3431,7 +3431,7 @@ static func _dlg_l7b(done: bool) -> Dictionary:
 		"clue": {"title": "El médico que receta", "text": "Un tal Dr. Kessler firmó recetas de un 'ansiolítico en pruebas' a Rosa y a varias víctimas antes de desaparecer."},
 		"flag": "done_l7b",
 		"beats": [
-			{"who": "narrador", "text": "El hospital central de noche es un animal dormido que respira por sus fluorescentes. Nora se cuela en el archivo de farmacia con una sonrisa y una placa, y empieza a cruzar nombres con la paciencia de un relojero."},
+			{"who": "narrador", "text": "El hospital central de noche es un animal dormido que respira por sus fluorescentes. Lucía se cuela en el archivo de farmacia con una sonrisa y una placa, y empieza a cruzar nombres con la paciencia de un relojero."},
 			{"who": "detective", "text": "Si Somnia sale de un laboratorio, en algún punto tuvo que tocar el sistema legal. Un ensayo, una receta, un formulario. La sangre limpia deja rastro en el papel sucio."},
 			{"who": "narrador", "text": "Hora tras hora, un patrón emerge de la marea de historiales. Un nombre que se repite en la casilla de 'médico prescriptor', siempre asociado a un mismo fármaco críptico."},
 			{"who": "detective", "text": "Dr. Kessler. Recetó a Rosa Marín un 'ansiolítico en fase de pruebas' tres semanas antes de que apareciera en el río. Y no solo a ella."},
@@ -3495,10 +3495,10 @@ static func _dlg_cierre7() -> Dictionary:
 			{"who": "detective", "text": "Eso parece, sargento. Bru las coleccionaba, Vaultier las vendía, pero ninguno de los dos fabricaba nada. Solo eran proveedores. Quien fabrica Somnia está por encima de todos ellos, y no se ha movido de su laboratorio ni cuando cayó Vaultier."},
 			{"who": "nunez", "text": "Un laboratorio con una serpiente por bandera. Podría ser cualquiera de las diez farmacéuticas de esta ciudad, detective Vega. Todas usan ese símbolo."},
 			{"who": "detective", "text": "Todas menos una lo usan para curar. Voy a encontrar cuál lo usa para lo contrario."},
-			{"who": "narrador", "text": "Núñez asiente, cansado, y se guarda el sobre. Nora se queda un momento a solas, mirando por la ventana la lluvia sobre el neón."},
+			{"who": "narrador", "text": "Núñez asiente, cansado, y se guarda el sobre. Lucía se queda un momento a solas, mirando por la ventana la lluvia sobre el neón."},
 			{"who": "detective", "text": "Hay algo que no le he dicho, Núñez, porque llevo dos años sin querer decírmelo ni a mí misma. Mi hermano Diego toma algo para dormir desde hace meses. Un frasco sin marca, con una serpiente en una copa."},
 			{"who": "nunez", "text": "Detective Vega... si eso es lo que creo que es, su hermano no es un paciente. Es una prueba andando. Y usted acaba de convertir esto en algo personal."},
 			{"who": "detective", "text": "Ya era personal cuando Rosa apareció en el río. Ahora es de familia. Mañana empiezo por Diego. Y por el frasco que ha tenido en su mesilla todo este tiempo."},
-			{"who": "narrador", "text": "— FIN DEL CAPÍTULO 7 —  El caso ya no son unas mujeres: es una droga con símbolo de médico. Y el hilo acaba de meterse, sin avisar, en la propia sangre de Nora."},
+			{"who": "narrador", "text": "— FIN DEL CAPÍTULO 7 —  El caso ya no son unas mujeres: es una droga con símbolo de médico. Y el hilo acaba de meterse, sin avisar, en la propia sangre de Lucía."},
 		],
 	}

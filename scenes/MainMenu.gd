@@ -1,5 +1,5 @@
 extends Control
-## Pantalla principal de "sOC the Game".
+## Pantalla principal de "sOC Neón y Ceniza".
 ## Construida por codigo para garantizar carga sin errores de formato .tscn.
 ## Estetica: noche urbana, resplandor rojo (linterna/peligro) y lluvia.
 
@@ -247,7 +247,7 @@ func _build_center() -> void:
 
 	# Titulo
 	var title := Label.new()
-	title.text = "sOC"
+	title.text = Global.game_title()
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Global.style_soc_logo(title, 96)
 	center.add_child(title)
@@ -425,12 +425,12 @@ func _build_options_overlay() -> void:
 	lang_label.custom_minimum_size = Vector2(150, 0)
 	lang_label.add_theme_color_override("font_color", Global.COL_TEXT)
 	lang_row.add_child(lang_label)
-	for code in Global.LANGUAGES:
+	for code in Global.available_languages():
 		var lb := Button.new()
-		lb.icon = load(Global.LANG_FLAGS[code])          # bandera en vez del nombre
-		lb.expand_icon = true
-		lb.custom_minimum_size = Vector2(64, 42)
-		lb.tooltip_text = Global.LANG_NAMES[code]         # nombre accesible en el tooltip
+		lb.icon = load(Global.LANG_FLAGS[code])          # bandera plana junto al nombre (General §6.2)
+		lb.text = Global.LANG_NAMES[code]
+		lb.add_theme_constant_override("icon_max_width", 30)
+		lb.custom_minimum_size = Vector2(0, 48)
 		lb.toggle_mode = true
 		lb.button_pressed = (Global.language() == code)
 		lb.focus_mode = Control.FOCUS_NONE
@@ -499,27 +499,24 @@ func _build_about_overlay() -> void:
 	rt.add_theme_color_override("default_color", Global.COL_TEXT)
 	rt.add_theme_font_size_override("normal_font_size", 15)
 	rt.add_theme_font_size_override("bold_font_size", 16)
-	rt.text = (Global.loc("[b]sOC[/b] — novela visual de misterio noir.") + "\n"
-		+ Global.loc("Un juego de [i]sOCratic[/i].") + "\n\n"
+	rt.text = (Global.loc("[b]sOC Neón y Ceniza[/b] — novela visual de misterio noir.") + "\n"
+		+ Global.loc("Un juego de [i]sOCratic[/i].") + "\n"
+		+ Global.loc("Protagonista: Lucía Vega, detective.") + "\n\n"
 		+ "[b]" + Global.loc("Privacidad") + "[/b]\n"
-		+ Global.loc("sOC guarda tu partida únicamente en tu dispositivo. No recopila ni comparte datos personales con terceros.") + "\n\n"
+		+ Global.loc("sOC Neón y Ceniza guarda tu partida únicamente en tu dispositivo. No recopila ni comparte datos personales con terceros.") + "\n\n"
 		+ "[b]" + Global.loc("Licencia") + "[/b]\n"
-		+ Global.loc("sOC es software libre distribuido bajo licencia MIT. Copyright © 2026 Socratic.") + "\n"
+		+ Global.loc("sOC Neón y Ceniza es software libre distribuido bajo licencia MIT. Copyright © 2026 Socratic.") + "\n"
 		+ Global.loc("• Arte: generado por IA (Pollinations · modelos Flux) y reescalado con Real-ESRGAN.") + "\n"
 		+ Global.loc("• Tipografías: Play, Audiowide y Orbitron (Google Fonts, OFL).") + "\n"
 		+ Global.loc("• Efectos de sonido: Kenney (CC0).") + "\n"
-		+ Global.loc("• Voces: sintetizadas con Piper TTS (MIT).") + "\n"
+		+ Global.loc("• Voces: sintetizadas con Kokoro TTS (Apache 2.0).") + "\n"
 		+ Global.loc("• Motor: Godot Engine (MIT).") + "\n\n"
 		+ "[b]" + Global.loc("Aviso legal") + "[/b]\n"
 		+ Global.loc("Este software se proporciona «tal cual», sin garantías de ningún tipo. Es una obra de ficción: cualquier parecido con personas o hechos reales es pura coincidencia. Uso bajo tu propia responsabilidad.") + "\n\n"
-		+ "[b]" + Global.loc("Apóyame") + "[/b]  [url=https://ko-fi.com/josepsola]ko-fi.com/josepsola[/url]\n"
 		+ "[b]" + Global.loc("Contacto") + "[/b]  [url=mailto:jsoladelarosa@gmail.com]jsoladelarosa@gmail.com[/url]")
 	rt.meta_clicked.connect(func(meta: Variant) -> void: OS.shell_open(str(meta)))
 	vb.add_child(rt)
 
-	var kofi := _make_button("Apóyame en Ko-fi", func() -> void: OS.shell_open("https://ko-fi.com/josepsola"))
-	kofi.custom_minimum_size = Vector2(0, 44)
-	vb.add_child(kofi)
 
 	var back := _make_button("Volver", _hide_about)
 	back.custom_minimum_size = Vector2(0, 44)

@@ -1,6 +1,6 @@
 # Retrato — Sonia  →  `assets/portraits/sonia.png`
 
-**Rol:** forense; mejor amiga de Nora, cálida e inteligente.
+**Rol:** forense; mejor amiga de Lucía, cálida e inteligente.
 
 ### Prompt
 ```

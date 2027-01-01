@@ -3,13 +3,13 @@
 > Implementado en `S3` (prefijo `*8`). Se entra al cerrar el Cap. 7.
 
 ## 1. Premisa
-El fármaco tiene el nombre del caso, y Nora lo ha visto antes: en casa de su hermano
+El fármaco tiene el nombre del caso, y Lucía lo ha visto antes: en casa de su hermano
 **Diego**, insomne, que se metió sin saberlo en un "ensayo del sueño" gratis: **Proyecto
-Somnia**. Tirando del hilo, Nora descubre que los secuestros no eran para vender, sino
+Somnia**. Tirando del hilo, Lucía descubre que los secuestros no eran para vender, sino
 para **probar**: las desapariciones son el sótano sucio de un ensayo clínico.
 
 ## 2. Personajes
-- **Diego Vega** — hermano menor de Nora; cobaya involuntaria de Somnia. Fondo personal
+- **Diego Vega** — hermano menor de Lucía; cobaya involuntaria de Somnia. Fondo personal
   y talón de Aquiles de la detective.
 
 ## 3. Cadena de localizaciones

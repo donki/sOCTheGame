@@ -10,7 +10,7 @@ Hecho en **Godot 4.7** para **Windows** y **Android**.
 
 ## Historia
 
-Encarnas a la **detective Nora Vega** en una megaciudad bajo lluvia perpetua.
+Encarnas a la **detective Lucía Vega** en una megaciudad bajo lluvia perpetua.
 **20 casos** encadenados por un solo hilo —la trama de la farmacéutica **Nyxos** y
 su fármaco **Somnia**—, desde una desaparición en una iglesia hasta el desmontaje
 de una corporación entera. Un **Capítulo 0 (tutorial)** enseña a jugar.

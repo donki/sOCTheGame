@@ -5,7 +5,7 @@
 
 ## 1. Premisa
 El nombre de arriba tiene cara: **Aristide Vaultier**, magnate intocable que protegía
-a Bru y dirigía el Cónclave. Se cree por encima de la ley "porque decide cuál es". Nora
+a Bru y dirigía el Cónclave. Se cree por encima de la ley "porque decide cuál es". Lucía
 no puede tumbarlo con una redada: necesita una prueba que ningún juez amigo pueda
 enterrar. Sigue **el dinero** (una cuenta fantasma) y **rompe su coartada** (las fotos
 de gala eran falsas: subía a su azotea). Lo detiene en lo alto de su torre, bajo la
@@ -30,7 +30,7 @@ Vaultier en la **azotea** con pruebas irrefutables.
    `done_cierre6` → **FIN DE LA TEMPORADA 2**.
 
 ## 5. Pista FALSA (red herring)
-- **El secretario (falso6)**: ofrece a Nora un **soborno-trampa** (un cargo y el olvido
+- **El secretario (falso6)**: ofrece a Lucía un **soborno-trampa** (un cargo y el olvido
   del caso); si acepta la compran, si coge el sobre la hunden por extorsión. *"El trato"*
   → descartada.
 

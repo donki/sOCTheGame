@@ -1,4 +1,4 @@
-# Protagonista — Detective Nora Vega (jugadora)
+# Protagonista — Detective Lucía Vega (jugadora)
 
 **Rol:** la detective que investiga el Caso 1. Metódica, irónica, observadora.
 **Aspecto:** mujer ~30, melena rubia, gafas de cristal rojo, gabardina marrón de
@@ -19,7 +19,7 @@ feet on a shared baseline (no jitter). Plain flat light-gray background color
 #d7d7d1, NO text, NO labels, NO captions, NO drawn grid lines, NO ground shadow,
 clean crisp edges for slicing into game animations.
 
-Character: the game's protagonist, DETECTIVE NORA VEGA, a woman around 30 years
+Character: the game's protagonist, DETECTIVE LUCÍA VEGA, a woman around 30 years
 old, long blonde hair, red-tinted glasses, a brown detective trench coat over dark
 trousers and boots, methodical and observant. Muted earthy palette (browns) with a
 warm rim light from a street lamp.

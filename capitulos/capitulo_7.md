@@ -10,7 +10,7 @@ secuestros. No lo cocina un camello: sale de un laboratorio. El caso no acabó c
 Vaultier; era la punta de algo más grande.
 
 ## 2. Personajes
-- **Sonia** — forense, mejor amiga de Nora; identifica Somnia.
+- **Sonia** — forense, mejor amiga de Lucía; identifica Somnia.
 - **Dr. Kessler** — sospechoso: médico que recetaba a las víctimas.
 
 ## 3. Cadena de localizaciones
@@ -22,7 +22,7 @@ Vaultier; era la punta de algo más grande.
 5. **Comisaría (cierre7)** — el hilo sube hacia un laboratorio. `done_cierre7` → Cap. 8.
 
 ## 4. Pistas falsas (5)
-En **rh7** Nora descarta cinco leads fáciles: *El camello del puente · El veterinario ·
+En **rh7** Lucía descarta cinco leads fáciles: *El camello del puente · El veterinario ·
 La enfermera despedida · El químico jubilado · El curandero*. Ninguno fabrica Somnia.
 
 ## 5. Estado
