@@ -27,6 +27,25 @@ FUERA = [r"Wide cinematic establishing shot, 16:9(, dark noir graphic-novel illu
          r",? ?with a faint modern logo", r"16:9[.,]?"]
 
 
+# escenas que a la primera salieron mal: (descripción que sustituye a la del fichero, añadido)
+CIUDAD = " The distant city is made of plain invented flat-roofed office blocks, without spires or famous towers."
+EXTRA = {
+    "azotea_nyxos": ("", CIUDAD),
+    "consejo": ("", CIUDAD),
+    "ciudad2": ("The downtown of a colder, greyer city at night in heavy rain: wide empty avenue between massive plain brutalist concrete "
+                "blocks with flat roofs and rows of dim windows, blue-grey mist, wet asphalt, a few street lamps, no shops.", ""),
+    "clinica_clausurada": ("An abandoned, shut-down clinic room at night: windows covered with bare wooden planks, peeling paint, intact "
+                           "water-stained ceiling, an overturned gurney and a toppled wheelchair, dust and fallen plaster on the floor, "
+                           "red and white tape across a doorway, pale light leaking between the planks.", ""),
+    "comedor": ("The dining hall of a charity soup kitchen at night, dry indoors: long folding tables and plastic chairs, a steel serving "
+                "counter with steaming pots, worn linoleum floor, hanging lamps, cardboard boxes of food against the wall, a faded mural "
+                "of open hands, dark windows. Humble, tired, humane.", ""),
+    "casa_marta": ("Interior of a small empty apartment at night, the home of a missing woman: worn sofa, a cold cup of tea on the low "
+                   "table, an unmade bed seen through a doorway, one framed landscape on a shelf, scattered sheets of paper, rain on the "
+                   "window behind half-open blinds. Intimate, melancholic.", ""),
+}
+
+
 def prompt(clave):
     s = open(f"{arte.RAIZ}/prompts/backgrounds/{clave}.md", encoding="utf8", errors="replace").read()
     t = re.search(r"```\n(.*?)```", s, re.S).group(1).replace("\n", " ")
@@ -34,7 +53,7 @@ def prompt(clave):
         t = re.sub(f, "", t)
     for a, b in CAMBIOS:
         t = re.sub(a, b, t, flags=re.I)
-    return ESTILO + re.sub(r"\s+", " ", t).strip() + CIERRE
+    return ESTILO + re.sub(r"\s+", " ", EXTRA.get(clave, ("", ""))[0] or t).strip() + EXTRA.get(clave, ("", ""))[1] + CIERRE
 
 
 if __name__ == "__main__":
