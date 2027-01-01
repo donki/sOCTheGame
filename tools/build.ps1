@@ -27,6 +27,14 @@ $content = [regex]::Replace($content, 'config/version="[^"]*"', "config/version=
 Set-Content -Path $proj -Value $content -NoNewline -Encoding UTF8
 Write-Host "Versión -> $new"
 
+# Android lleva la suya en el preset: la misma, y como código yyyyMMddNN (constitución §6).
+$presets = Join-Path $root "export_presets.cfg"
+$code = $today.Replace(".", "") + $n.ToString("00")
+$p = Get-Content $presets -Raw
+$p = [regex]::Replace($p, '(?m)^version/code=\d+', "version/code=$code")
+$p = [regex]::Replace($p, '(?m)^version/name="[^"]*"', "version/name=`"$new`"")
+Set-Content -Path $presets -Value $p -NoNewline -Encoding UTF8
+
 # --- Export ---
 $godot = "D:\dev\godot47\Godot_v4.7-stable_win64_console.exe"
 if (-not (Test-Path $godot)) { throw "No está el binario de Godot 4.7 en $godot" }
@@ -34,6 +42,9 @@ $outAbs = Join-Path $root $Out
 New-Item -ItemType Directory -Force (Split-Path $outAbs) | Out-Null
 $exportFlag = if ($Debug) { "--export-debug" } else { "--export-release" }
 Write-Host "Exportando '$Preset' -> $Out ..."
-& $godot --headless --path $root $exportFlag $Preset $outAbs
-if ($LASTEXITCODE -ne 0) { throw "Export falló (código $LASTEXITCODE)" }
+$log = & $godot --headless --path $root $exportFlag $Preset $outAbs 2>&1 | ForEach-Object { "$_" }
+if ($LASTEXITCODE -ne 0) { $log | Select-Object -Last 30; throw "Export falló (código $LASTEXITCODE)" }
+# Godot sale con 0 aunque le falte memoria y deje recursos fuera: cualquiera de estos errores invalida el paquete.
+$bad = $log | Where-Object { $_ -match 'WebP packing failed|Parameter "mem|Failed (to )?(load|export|open)|SCRIPT ERROR|Parse Error' }
+if ($bad) { $bad | Select-Object -Unique; throw "Export con errores: el paquete no vale" }
 Write-Host "Build OK: $Out  (v$new)"

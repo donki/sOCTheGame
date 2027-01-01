@@ -8,7 +8,7 @@ config_version=5
 
 config/name="sOC Neón y Ceniza"
 config/description="Novela visual noir de detectives: diálogos, pistas, minijuegos y tablero de pruebas."
-config/version="2026.07.26.0"
+config/version="2027.01.01.3"
 run/main_scene="res://scenes/SplashIntro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
