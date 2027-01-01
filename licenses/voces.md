@@ -36,3 +36,6 @@ Lo escribe `python tools/gen_voces.py --reparto`; los datos están en `tools/gen
 | Encapuchado (¿?) | `em_santa` | `am_onyx` | `ff_siwis` | `im_nicola` | `pm_santa` | -2 | 0.92 |
 | Anónimo (¿?) | `em_alex` | `am_michael` | `ff_siwis` | `im_nicola` | `pm_alex` | +0 | 0.92 |
 | Sospechoso | `em_alex` | `am_michael` | `ff_siwis` | `im_nicola` | `pm_alex` | +0.5 | 0.97 |
+| Concejal Vela | `em_santa` | `am_onyx` | `ff_siwis` | `im_nicola` | `pm_santa` | +0.8 | 1.06 |
+| El letrado de Nyxos | `em_alex` | `am_michael` | `ff_siwis` | `im_nicola` | `pm_alex` | -0.8 | 0.92 |
+| El camello del puente | `em_alex` | `am_michael` | `ff_siwis` | `im_nicola` | `pm_alex` | +1.8 | 1.10 |

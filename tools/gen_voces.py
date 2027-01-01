@@ -34,7 +34,7 @@ CAST = {
     "tomas": ("m", 0.5, 1.05), "nano": ("m", -2.0, 1.02), "marco": ("m", -1.5, 1.00), "diego": ("m", 2.0, 0.98),
     "kessler": ("m", -0.5, 0.94), "voluntario": ("m", 1.5, 1.08), "chivato": ("m", 1.0, 1.08),
     "corredor": ("m", -1.0, 1.05), "encapuchado": ("g", -2.0, 0.92), "anonimo": ("m", 0.0, 0.92),
-    "sospechoso": ("m", 0.5, 0.97),
+    "sospechoso": ("m", 0.5, 0.97), "concejal": ("g", 0.8, 1.06), "letrado": ("m", -0.8, 0.92), "camello": ("m", 1.8, 1.10),
 }
 
 def key_of(who, text):

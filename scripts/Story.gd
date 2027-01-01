@@ -55,8 +55,11 @@ const CHARS := {
 	# --- Trama Nyxos ---
 	"kessler":     {"name": "Dr. Kessler",    "color": Color(0.70, 0.74, 0.62), "portrait": "res://assets/portraits/kessler.png"},
 	"adler":       {"name": "Dra. Adler",     "color": Color(0.80, 0.44, 0.50), "portrait": "res://assets/portraits/adler.png"},
-	"testigo":     {"name": "Testigo",        "color": Color(0.72, 0.72, 0.66), "portrait": "res://assets/portraits/testigo.png"},
+	"testigo":     {"name": "Irene",          "color": Color(0.72, 0.72, 0.66), "portrait": "res://assets/portraits/testigo.png"},
 	"sospechoso":  {"name": "Sospechoso",     "color": Color(0.66, 0.58, 0.58), "portrait": "res://assets/portraits/sospechoso.png"},
+	"concejal": {"name": "Concejal Vela", "color": Color(0.74, 0.56, 0.42), "portrait": "res://assets/portraits/concejal.png"},
+	"letrado": {"name": "El letrado de Nyxos", "color": Color(0.58, 0.62, 0.72), "portrait": "res://assets/portraits/letrado.png"},
+	"camello": {"name": "El camello del puente", "color": Color(0.60, 0.66, 0.50), "portrait": "res://assets/portraits/camello.png"},
 	"narrador":    {"name": "",               "color": Color(0.70, 0.72, 0.78), "portrait": ""},
 }
 
@@ -464,7 +467,7 @@ const CH10_LINKS := [
 	 "text": "Los números que Marco tenía en la pantalla respiran en la planta baja: el lote son las personas."},
 ]
 const CH11_LINKS := [
-	{"clue": "Los sobornos", "who": "sospechoso", "zone": "fin11",
+	{"clue": "Los sobornos", "who": "concejal", "zone": "fin11",
 	 "text": "La Fundación le pagó la campaña la misma semana en que firmó la planta: el concejal Vela estaba comprado."},
 	{"clue": "El concejal comprado", "who": "ruben", "zone": "l11b",
 	 "text": "Rubén guardó ese nombre en un cajón durante años y hoy lo suelta en su café: el que firmó fue Urbanismo."},
@@ -500,7 +503,7 @@ const CH16_LINKS := [
 	 "text": "Clara sigue los papeles de la sede regional hasta una única firma: el proyecto tiene una sola cabeza."},
 ]
 const CH17_LINKS := [
-	{"clue": "La tarjeta olvidada", "who": "sospechoso", "zone": "l17a",
+	{"clue": "La tarjeta olvidada", "who": "letrado", "zone": "l17a",
 	 "text": "Primero la tarjeta bajo la barra y después el letrado con la oferta: el aviso venía con precio."},
 	{"clue": "El chantaje a Lucía", "who": "marco", "zone": "l17b",
 	 "text": "Cuando el dinero falla, amenazan a Diego. Y es ahí, entre dos lealtades, donde Marco se planta."},
@@ -2231,7 +2234,7 @@ const INTERACT := {
 	"solved": "¡Archivo abierto! Dentro, el acta del consejo con el punto del orden del día arrancado."},
 "fin11": {"type": "present", "bg": "despacho_concejal", "flag": "confront_fin11", "then_dialogue": true,
 	"intro": "MECÁNICA · PRESENTAR PRUEBA: el concejal Vela se defiende. Escúchalo y toca la frase que es MENTIRA.",
-	"speaker": "sospechoso", "speaker_name": "Concejal Vela",
+	"speaker": "concejal",
 	"statements": [
 		{"text": "Agilicé un expediente, como tantos. No cobré un solo euro por ello.", "lie": true},
 		{"text": "Nyxos da empleo y patrocina media ciudad; darles alas es bueno para todos.", "lie": false},
@@ -2300,7 +2303,7 @@ const INTERACT := {
 	"found": "Una circular interna. La firma del pie es la misma que viste en tu ciudad, a cuatrocientos kilómetros."},
 "fin17": {"type": "present", "bg": "oficina", "flag": "confront_fin17", "then_dialogue": true,
 	"intro": "PRESENTAR PRUEBA: el letrado de Nyxos da su versión. Toca la frase que es MENTIRA.",
-	"speaker": "sospechoso", "speaker_name": "El letrado de Nyxos",
+	"speaker": "letrado",
 	"statements": [
 		{"text": "Le ofrecimos un ascenso. Ofrecer trabajo no es delito.", "lie": false},
 		{"text": "Nadie ha amenazado jamás a su hermano.", "lie": true},
@@ -2805,22 +2808,22 @@ const S3 := {
 	{"who": "ruben", "text": "Una cosa más, y grábatela. Vela es un cobarde. Y los cobardes, cuando los acorralas, no pelean: señalan a otro para salvar el pellejo. Cuando lo aprietes, no te contará lo que hizo él. Te dirá quién está por encima."}], "revisit": "Rubén me lo dio: el concejal Vela aprobó la planta de Nyxos en tiempo récord. Comprado."},
 "fin11": {"bg": "centro", "flag": "cap11_completo", "clue": {"title": "La red de favores", "text": "Vela confiesa a medias: Nyxos 'agradece' con dinero y con silencio a quien le facilita las cosas."}, "beats": [
 	{"who": "narrador", "text": "El despacho del concejal Vela huele a ambientador caro y a sudor mal disimulado. Ventanales del centro, diplomas enmarcados, una foto suya estrechando la mano de gente importante. Acorralas a Vela contra su propia mesa, con los papeles de la Fundación Nyxos desplegados encima como una mano de cartas marcadas."},
-	{"who": "sospechoso", "text": "Detective, esto es un atropello. Yo... agilicé un expediente, nada más. Todos lo hacen. Nyxos es un motor económico para esta ciudad, da empleo, paga impuestos, patrocina. Darles alas es bueno para todos. ¿Qué crimen hay en firmar rápido lo que es bueno?"},
+	{"who": "concejal", "text": "Detective, esto es un atropello. Yo... agilicé un expediente, nada más. Todos lo hacen. Nyxos es un motor económico para esta ciudad, da empleo, paga impuestos, patrocina. Darles alas es bueno para todos. ¿Qué crimen hay en firmar rápido lo que es bueno?"},
 	{"who": "detective", "text": "Firmó en cuatro semanas lo que a cualquier otro le cuesta dos años. Y a la semana la Fundación le pagaba la campaña. ¿También eso lo hacen todos, señor Vela?"},
-	{"who": "sospechoso", "text": "La Fundación apoya muchas causas. Mi campaña era una causa. No hay nada escrito que diga 'firme esto y le pago'. Nunca lo hay. Así no funciona esto, detective. Aquí nadie pide nada; simplemente, se agradece."},
+	{"who": "concejal", "text": "La Fundación apoya muchas causas. Mi campaña era una causa. No hay nada escrito que diga 'firme esto y le pago'. Nunca lo hay. Así no funciona esto, detective. Aquí nadie pide nada; simplemente, se agradece."},
 	{"who": "detective", "text": "Sus 'alas' tienen un sótano lleno de gente numerada como mercancía. Personas que respiran detrás de un cristal con una pulsera y un número de lote. ¿Sabía eso cuando cobró la campaña?"},
 	{"who": "narrador", "text": "Vela se afloja el nudo de la corbata. Por un segundo, bajo el bronceado de despacho, asoma el hombre pequeño que hay debajo del cargo. Mira la puerta, mira el teléfono, mira sus propias manos."},
-	{"who": "sospechoso", "text": "Yo no sé nada de sótanos. Se lo juro por mis hijos. Yo firmo papeles, detective, no bajo a ninguna parte. Si hay algo abajo, yo no lo puse ahí. Yo solo... facilité. Como me pidieron. Como se lo pidieron a otros antes que a mí."},
+	{"who": "concejal", "text": "Yo no sé nada de sótanos. Se lo juro por mis hijos. Yo firmo papeles, detective, no bajo a ninguna parte. Si hay algo abajo, yo no lo puse ahí. Yo solo... facilité. Como me pidieron. Como se lo pidieron a otros antes que a mí."},
 	{"who": "detective", "text": "¿Quién se lo pidió, Vela? Un nombre. Uno solo y salgo de aquí."},
-	{"who": "sospechoso", "text": "No hay un nombre. ¿No lo entiende? Nunca hay uno. Le llega un correo, una llamada, una cena. Le dicen que sería 'conveniente'. Y usted firma, porque el que no firma desaparece del organigrama. Yo soy un mandado, como todos. Si quiere sótanos, pregunte arriba. Pregunte en el consejo de Nyxos."},
+	{"who": "concejal", "text": "No hay un nombre. ¿No lo entiende? Nunca hay uno. Le llega un correo, una llamada, una cena. Le dicen que sería 'conveniente'. Y usted firma, porque el que no firma desaparece del organigrama. Yo soy un mandado, como todos. Si quiere sótanos, pregunte arriba. Pregunte en el consejo de Nyxos."},
 	{"choices": [
 		{"text": "Apretarle con lo que ha visto abajo", "then": [
 			{"who": "detective", "text": "Le voy a decir lo que hay 'arriba', Vela: hay una mujer que se sabe de memoria el número que le pintaron en la muñeca. Eso hay arriba de su firma. Duerma con eso esta noche, si puede."},
-			{"who": "sospechoso", "text": "No es justo que me cargue eso a mí. Yo no elegí a nadie. Yo solo... firmé un papel entre mil papeles."},
+			{"who": "concejal", "text": "No es justo que me cargue eso a mí. Yo no elegí a nadie. Yo solo... firmé un papel entre mil papeles."},
 			{"who": "detective", "text": "Ese papel entre mil era el que abría la puerta. Sin su firma no hay planta, sin planta no hay sótano. Usted es la bisagra, Vela. Y las bisagras también se llevan por delante."}]},
 		{"text": "Dejarle una salida a cambio del consejo", "then": [
 			{"who": "detective", "text": "Escúcheme bien. Si me da el hilo hacia el consejo, hay una manera de que usted salga de esto como testigo y no como acusado. Es la única puerta que le queda abierta, y se cierra rápido."},
-			{"who": "sospechoso", "text": "¿Testigo? ¿Contra Nyxos? Usted no sabe lo que me está pidiendo. A los que hablan les pasan cosas, detective. Accidentes. Jubilaciones. O peor."},
+			{"who": "concejal", "text": "¿Testigo? ¿Contra Nyxos? Usted no sabe lo que me está pidiendo. A los que hablan les pasan cosas, detective. Accidentes. Jubilaciones. O peor."},
 			{"who": "detective", "text": "Lo sé mejor que usted. Pero también sé que el silencio no lo ha salvado a nadie de esta lista. Piénselo. Sabe dónde encontrarme antes de que lo encuentren a usted."}]}]},
 	{"who": "detective", "text": "'Pregunte arriba.' Es lo que dicen todos justo antes de que el hilo suba un piso más. La red institucional existe, tiene nombres, cobra por firmar y calla por dinero. Y protege a Nyxos entera desde una altura donde mi placa ya casi no se ve."}], "revisit": "Vela admitió los favores a Nyxos. Y volvió a apuntar hacia arriba: el consejo."},
 "cierre11": {"bg": "comisaria", "flag": "done_cierre11", "beats": [
@@ -3226,14 +3229,14 @@ const S3 := {
 	{"who": "detective", "text": "Está bien. A que me compren. Nunca resolví nada sola; a lo mejor esta noche me resuelven ellos el caso a base de ofrecerme demasiado."}], "revisit": "Nyxos quiere comprarme. La reunión es esta noche, con una cara conocida."},
 "l17a": {"bg": "bar_clara", "flag": "done_l17a", "clue": {"title": "La oferta", "text": "Nyxos ofrece a Lucía dinero y un ascenso a cambio de 'reorientar' la investigación."}, "beats": [
 	{"who": "narrador", "text": "El bar de Clara a esa hora es penumbra de terciopelo y hielo tintineando en vasos ajenos. En el reservado del fondo, la luz de una lámpara baja lo recorta todo: una carpeta cerrada sobre la mesa, dos copas que nadie ha tocado y un hombre de traje impecable que ya estaba sentado antes de que existiera el problema."},
-	{"who": "sospechoso", "text": "Detective Vega. Siéntese, por favor. Le he pedido un rioja que le va a gustar, aunque intuyo que esta noche va a beber poco. Represento a un cliente que admira su trabajo. De verdad lo admira."},
+	{"who": "letrado", "text": "Detective Vega. Siéntese, por favor. Le he pedido un rioja que le va a gustar, aunque intuyo que esta noche va a beber poco. Represento a un cliente que admira su trabajo. De verdad lo admira."},
 	{"who": "detective", "text": "Déjeme adivinar el resto. Una cifra con muchos ceros, un cargo bonito y el consejo amable de que, a partir de mañana, mire hacia otro lado."},
 	{"who": "narrador", "text": "El hombre sonríe como quien ha oído esa frase cien veces y siempre acaba ganando. Empuja la carpeta un dedo hacia ella, sin abrirla, como se ofrece un caramelo a un niño desconfiado."},
-	{"who": "sospechoso", "text": "Qué visión tan pobre tiene de nosotros. No queremos que mire hacia otro lado. Queremos que mire mejor. Una jefatura nacional, detective. Su propia unidad, su presupuesto, su equipo elegido a dedo. Recursos que en esta comisaría de goteras no verá ni jubilándose."},
+	{"who": "letrado", "text": "Qué visión tan pobre tiene de nosotros. No queremos que mire hacia otro lado. Queremos que mire mejor. Una jefatura nacional, detective. Su propia unidad, su presupuesto, su equipo elegido a dedo. Recursos que en esta comisaría de goteras no verá ni jubilándose."},
 	{"who": "detective", "text": "¿Y a cambio de tanto amor?"},
-	{"who": "sospechoso", "text": "A cambio de que reoriente su investigación. Hay culpables, detective, siempre los hay. Solo pedimos que sean los culpables adecuados. Gente más... manejable. Un par de mandos intermedios que ya han dejado de sernos útiles. Se los servimos en bandeja, con pruebas, con confesión. Usted cierra el caso del año y sube. Todos ganan."},
+	{"who": "letrado", "text": "A cambio de que reoriente su investigación. Hay culpables, detective, siempre los hay. Solo pedimos que sean los culpables adecuados. Gente más... manejable. Un par de mandos intermedios que ya han dejado de sernos útiles. Se los servimos en bandeja, con pruebas, con confesión. Usted cierra el caso del año y sube. Todos ganan."},
 	{"who": "detective", "text": "Culpables manejables. Es decir, carne de usar y tirar, igual que la gente que metieron en sus camillas. Ustedes no cambian de método ni para sobornar a un policía: siempre alguien prescindible pagando por los de arriba."},
-	{"who": "sospechoso", "text": "Lo llama usted feo. Yo lo llamo eficiencia. Piénselo despacio. La carpeta contiene la cifra. No hace falta que la abra ahora."},
+	{"who": "letrado", "text": "Lo llama usted feo. Yo lo llamo eficiencia. Piénselo despacio. La carpeta contiene la cifra. No hace falta que la abra ahora."},
 	{"who": "detective", "text": "No la voy a abrir nunca. Pero siga, se lo ruego, que lo está haciendo usted muy bien. Explíquemelo todo otra vez, con calma, con nombres. Que lo estamos disfrutando los dos.", "side": "right"},
 	{"who": "detective", "text": "Tres cosas, letrado. Una: no. Dos: no con más ceros. Y tres, la importante: la lenteja que llevo en la solapa lleva grabándole desde el «siéntese, por favor». Gracias por el rioja."}], "revisit": "Nyxos me ofreció una jefatura por 'reorientar' el caso. Lo grabé."},
 "rh17": {"bg": "despacho_abogado", "flag": "done_rh17", "clues": [
@@ -3250,7 +3253,7 @@ const S3 := {
 	{"who": "detective", "text": "Pero entre tanto guante blanco hay un uniforme viejo que conozco. Uno de dentro, de seguridad, que sí puede abrirme la puerta hacia los que deciden de verdad. Marco. Y esta noche Marco tiene mala cara: la cara del que está a punto de elegir bando."}], "revisit": "Cinco emisarios, cinco máscaras. La puerta a los que deciden me la abre Marco."},
 "l17b": {"bg": "oficina", "flag": "done_l17b", "clue": {"title": "El chantaje a Lucía", "text": "Ante tu negativa, Nyxos amenaza a Diego; Marco, asqueado, decide ayudarte desde dentro."}, "beats": [
 	{"who": "narrador", "text": "En cuanto Lucía dice que no por última vez, la sonrisa del letrado se cae como una máscara mal pegada. Recoge la carpeta sin prisa y, al ponerse el abrigo, deja caer la frase como quien no quiere la cosa."},
-	{"who": "sospechoso", "text": "Es una pena, detective. Piense en su hermano antes de dormir. Diego, ¿verdad? La salud es tan frágil a su edad... Sería terrible que una recaída se lo llevara justo ahora que usted está tan ocupada."},
+	{"who": "letrado", "text": "Es una pena, detective. Piense en su hermano antes de dormir. Diego, ¿verdad? La salud es tan frágil a su edad... Sería terrible que una recaída se lo llevara justo ahora que usted está tan ocupada."},
 	{"who": "detective", "text": "(Ahí está. El puño dentro del guante. No han tardado ni diez segundos en pasar del soborno a la amenaza. Y han ido directos a lo único que me duele.)", "side": "right"},
 	{"who": "narrador", "text": "Sale a un pasillo de servicio, entre cajas y neones parpadeantes, con el corazón golpeando de rabia más que de miedo. Y en la penumbra, apoyado en la pared como quien lleva un rato decidiéndose, la espera Marco. Uniforme de seguridad de Nyxos. Cara de no haber dormido."},
 	{"who": "marco", "text": "Lucía. Lo he oído todo por el pinganillo del servicio. Lo de tu hermano. Yo... llevo meses mirando para otro lado en esa sede porque me pagan por no mirar. Pero esto no. A la familia no."},
@@ -3617,7 +3620,7 @@ static func _dlg_rh7(done: bool) -> Dictionary:
 			{"who": "narrador", "text": "De vuelta en comisaría, Lucía hace lo que haría cualquier detective con prisa y sin pista: llenar la pizarra de sospechosos fáciles. Cinco nombres, cinco flechas, una tarde entera de teléfono y café malo."},
 			{"who": "detective", "text": "Empecemos por lo obvio, aunque lo obvio casi nunca sea lo cierto. ¿Quién mueve sedantes raros en esta ciudad?"},
 			{"who": "narrador", "text": "El primero, el camello del puente. Suda antes de sentarse."},
-			{"who": "sospechoso", "text": "¿Somnia? Yo vendo pastillas de colores y grifa mala, detective. Lo que me describe es de película. Yo no llego a tanto, ni queriendo."},
+			{"who": "camello", "text": "¿Somnia? Yo vendo pastillas de colores y grifa mala, detective. Lo que me describe es de película. Yo no llego a tanto, ni queriendo."},
 			{"who": "detective", "text": "(Dice la verdad. Este no distingue un laboratorio de una farmacia.) Siguiente."},
 			{"who": "narrador", "text": "Un veterinario que compra sedantes a granel: eran para el ganado, con factura. Una enfermera despedida con rencor: robaba gasas, no ciencia. Un químico jubilado con laboratorio casero: solo destila orujo. Un curandero que 'cura el sueño': valeriana en bolsitas."},
 			{"who": "detective", "text": "Cinco flechas, cinco tachones. El camello no llega, el veterinario está limpio, la enfermera roba gasas, el químico hace orujo y el curandero, infusiones."},
