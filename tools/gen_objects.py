@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Generador de "fotos de objeto" para las PISTAS de sOC the Game.
+"""NO USAR: Pollinations no da derechos sobre las imagenes. Lo sustituye tools/pistas.py (2027-01-01).
+
+Generador de "fotos de objeto" para las PISTAS de sOC the Game.
 
 El tablero de pruebas (EvidenceBoard) muestra cada pista como una polaroid y
 busca su imagen en `res://assets/objects/<slug>.png`, donde `<slug>` es el titulo

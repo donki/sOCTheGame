@@ -4,23 +4,23 @@
 
 Se ha mirado la fuente original de cada recurso (ficha del modelo, texto de la licencia o condiciones del servicio).
 
-## Resultado
+## Estado a 2027-01-01: todo sustituido
 
-| Recurso | Cantidad | Origen | Licencia | Veredicto |
+Desde la versión 2027.01.01.5. Las anteriores todavía llevaban los fondos de Pollinations: no se publican.
+
+| Recurso | Cantidad | Antes | Ahora | Licencia |
 |---|---|---|---|---|
-| Fondos, mapas, menú y portada | 74 | Pollinations, modelo `flux` | El servicio no concede derechos sobre las imágenes | **Sustituir** |
-| Retratos | 30 | Pollinations, modelo `flux` | Ídem | **Sustituir** |
-| Fotos de pistas | 43 | Pollinations, modelo `flux` | Ídem | **Sustituir** |
-| Voces en español | 1.433 | Piper, 4 voces | Mezcla de licencias | **Sustituir** |
-| Voces en inglés | 1.433 | Piper, 5 voces | 3 de 5 prohíben el uso comercial | **Sustituir** |
-| Ambientes | 46 | stable-audio-open-1.0 | Stability AI Community License, con condiciones | **Sustituir** |
-| Efectos | 152 | Kenney, Interface Sounds y RPG Audio | CC0 1.0 | Válido |
-| Tipografías | 3 familias | Audiowide, Orbitron, Play | SIL OFL 1.1 | Válido; falta incluir el texto de la OFL |
-| Música, campanas, lluvia y truenos | — | Código propio (`Music.gd`, `SplashIntro.gd`, `MainMenu.gd`) | MIT | Válido |
-| Iconos, marco y banderas | 7 | Dibujados para el proyecto | MIT | Válido |
-| Motor | — | Godot 4.7 | MIT | Válido; su aviso debe figurar en créditos |
-| Traducción al inglés | 2.082 textos | Helsinki-NLP/opus-mt-es-en, en local | Apache 2.0 | Válido; pendiente de revisión |
-| Ampliación de imágenes | — | Real-ESRGAN | BSD-3-Clause | Válido como herramienta |
+| Fondos, mapas, menú y portada | 74 | Pollinations, sin derechos acreditados | FLUX.1 Schnell en local, ampliados con Real-ESRGAN | Apache 2.0 y BSD-3-Clause |
+| Retratos y fotos de pistas | 37 y 43 | Pollinations, sin derechos acreditados | FLUX.1 Schnell en local | Apache 2.0 |
+| Voces | Ver `voces.md` | Piper, varias no comerciales | Kokoro en local | Apache 2.0 |
+| Ambientes | 46 | stable-audio-open-1.0, con condiciones | Síntesis propia, Kenney y voces del juego | MIT, CC0, Apache 2.0 |
+| Efectos | 152 | Kenney | Sin cambios | CC0 1.0 |
+| Tipografías | 3 familias | Audiowide, Orbitron, Play | Con su texto en `tipografias/` | SIL OFL 1.1 |
+| Música, iconos, marco y banderas | — | Propio | Sin cambios | MIT |
+| Motor | — | Godot 4.7 | Aviso en `CREDITS.md` | MIT |
+| Traducción al inglés | 2.082 textos | OPUS-MT en local | Sin cambios; pendiente de revisión | Apache 2.0 |
+
+Los apartados siguientes explican por qué se cambió cada cosa.
 
 ## Detalle
 
@@ -31,7 +31,7 @@ Se ha mirado la fuente original de cada recurso (ficha del modelo, texto de la l
 - El servicio no dejó constancia de qué versión de FLUX atendió cada petición, así que no se puede acreditar.
 - **Ilustración de la iglesia (`church2.png`) y figuras de la introducción (`people/`):** ya no están en el proyecto
   ni en su historial. La introducción actual usa `splash.png`, que entra en la sustitución general.
-- **Destino:** fondos y pistas con FLUX.1 Schnell; retratos con SDXL + IP-Adapter Plus. Todo en local.
+- **Hecho:** retratos, pistas y fondos con FLUX.1 Schnell en local.
 
 ### 2. Voces Piper
 
@@ -47,17 +47,16 @@ Se ha mirado la fuente original de cada recurso (ficha del modelo, texto de la l
 | en_US-hfc_male-medium | **CC BY-NC-SA 4.0** | rdh (CC0) | **No** |
 | en_US-ryan-high | **CC BY-NC-SA 4.0** | Desde cero | **No** |
 
-El narrador inglés usa `hfc_male`. **Destino:** todas las voces se rehacen con Kokoro (Apache 2.0).
+El narrador inglés usa `hfc_male`. **Hecho:** todas las voces se rehicieron con Kokoro (Apache 2.0).
 
 ### 3. Ambientes
 - La licencia deja la propiedad del audio a quien lo genera y permite el uso comercial por debajo de un millón de dólares
   de ingresos anuales, pero **exige registrarse** en Stability AI para ese uso. No consta ese registro.
-- **Destino:** pistas de OpenGameArt (CC0 o CC BY) o Pixabay, anotadas en `licenses/credits.csv`.
+- **Hecho:** las 46 se sintetizan con `tools/gen_ambience.py`; no queda ninguna de las anteriores.
 
 ### 4. Otros hallazgos
-- `assets/License.txt` no es un texto: es una imagen PNG con otro nombre. No acredita nada y no debe ir en el paquete.
-- `CREDITS.md` está desfasado: cita las fuentes de Kenney, ya retiradas, y no cita las voces ni los ambientes.
-- Las descripciones de arte nombran a un director y a un estudio de animación reales. Se quitan al regenerar.
+- `assets/License.txt` era una imagen PNG con otro nombre: retirado.
+- `CREDITS.md` reescrito.
 
 ## Fuentes
 - Pollinations: https://pollinations.ai/terms

@@ -49,18 +49,10 @@ Controles idénticos en Windows y Android: **ratón / toque**; teclado opcional.
 
 ## Arte (generado por IA — no incluido en el repo)
 
-El arte definitivo (retratos y fondos, **anime cyberpunk-noir 4K**) se **genera con
-IA** (Pollinations / Flux + upscale Real-ESRGAN) a partir de los prompts de
-`prompts/`, con `tools/gen_assets.py`. **No se versiona en este repositorio** (por
-peso y por los términos de uso del servicio de generación). Para obtenerlo:
-
-```bash
-python tools/gen_assets.py            # genera lo que falte
-python tools/gen_assets.py --force    # regenera todo
-```
-
-El juego incluye **respaldos procedurales** (retratos-silueta y mapa dibujado por
-código), así que arranca aunque falten los PNG.
+Los retratos, los fondos, los mapas y las fotos de las pistas se generan en local con **FLUX.1 Schnell** (Apache 2.0)
+y ComfyUI: `tools/arte.py`, `tools/retratos.py`, `tools/fondos.py` y `tools/pistas.py`. El modelo, la semilla y el prompt de
+cada imagen están en `licenses/arte.json`. Los retratos, los fondos y las voces no se versionan por su peso; los ambientes
+(`tools/gen_ambience.py`) y las fotos de pistas, sí.
 
 ## Compilar
 
@@ -89,8 +81,8 @@ scenes/CityMap           Mapa de la ciudad: viaje, pistas, libreta, coach-mark d
 scenes/DialogueScene     Reproductor de novela visual (retratos + texto + opciones)
 capitulos/               Documentos de diseño de los 20 casos
 prompts/                 Prompts de IA para el arte
-tools/                   gen_assets.py, build.ps1, build_android.ps1, i18n, utilidades
-assets/                  fonts, audio (Kenney CC0), ui, i18n  (el arte IA se genera aparte)
+tools/                   arte.py, build.ps1, build_android.ps1, i18n, utilidades
+assets/                  fonts, audio (Kenney CC0), ui, i18n  (retratos, fondos y voces, aparte)
 constitucion.md          Documento vivo del proyecto + bitácora / ADRs
 CREDITS.md               Créditos y licencias de assets de terceros
 ```
@@ -103,5 +95,4 @@ Español (nativo), con infraestructura i18n para **inglés** y **chino** (parcia
 ## Licencia
 
 Código bajo licencia **MIT** (ver `LICENSE`). Los assets de terceros mantienen su
-licencia (ver `CREDITS.md`): fuentes y audio de **Kenney** son **CC0 1.0**. El arte
-generado por IA no se distribuye aquí; se regenera con `tools/gen_assets.py`.
+licencia, que siempre permite el uso comercial: ver `CREDITS.md`.

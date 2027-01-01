@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Empaqueta las camas de ambiente para el juego: build/ambientes/*.wav (estereo
+"""NO USAR: era el paso 2 de stable-audio-open. Lo sustituye tools/gen_ambience.py (2027-01-01).
+
+Empaqueta las camas de ambiente para el juego: build/ambientes/*.wav (estereo
 44.1 kHz, ~3.4 MB c/u) -> assets/ambient/*.wav (MONO 22.05 kHz 16-bit, ~0.9 MB c/u).
 Reduce ~4x el peso conservando el ambiente; Godot lo importa y puede comprimirlo mas.
 (La ruta OGG via soundfile/libsndfile crashea en este equipo; por eso WAV reducido.)

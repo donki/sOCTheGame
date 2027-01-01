@@ -148,7 +148,7 @@ const _SLUG_ASCII := {
 }
 
 ## Nombre de fichero de una pista a partir de su TÍTULO: "El pañuelo" -> "el-panuelo".
-## Es la clave de assets/objects/<slug>.png y la comparte tools/gen_objects.py, que
+## Es la clave de assets/objects/<slug>.png y la comparte tools/pistas.py, que
 ## replica esta misma función en Python. El título siempre está en español (la
 ## traducción ocurre al pintar, con loc()), así que el slug no depende del idioma.
 static func clue_slug(title: String) -> String:

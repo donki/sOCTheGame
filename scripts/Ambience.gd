@@ -2,9 +2,8 @@ extends Node
 ## Capa de PAISAJE SONORO por localización (autoload `Ambience`).
 ##
 ## Reproduce, en bucle y por debajo de la música generativa (`Music`), la cama de
-## ambiente del lugar actual (lluvia, pasos, zumbido de nevera, oleaje…), generada
-## en local con stable-audio-open (ver `tools/gen_ambience.py` + `tools/pack_ambientes.py`,
-## ADR-051). Los ficheros viven en `res://assets/ambient/<id>.wav`.
+## ambiente del lugar actual (lluvia, pasos, zumbido de nevera, oleaje…), sintetizada
+## en el proyecto (ver `tools/gen_ambience.py`). Los ficheros viven en `res://assets/ambient/<id>.wav`.
 ##
 ## Uso:
 ##   Ambience.play_place("comisaria")   # por CLAVE de fondo (Story.BGS) — resuelve al arquetipo

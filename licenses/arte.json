@@ -1,4 +1,782 @@
 {
+ "assets/backgrounds/almacen.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The interior of a vast dark dockside warehouse at night, towering stacks of shipping containers, empty wooden cages, a single hanging work lamp, chains, oily puddles, faint city-light leaking through high broken windows. Ominous, criminal, Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/archivo.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A cramped windowless police records basement at night, endless metal shelves stuffed with yellowing case files and cardboard boxes, a single flickering fluorescent tube, a metal desk with an old lamp and scattered folders, dust motes in the light. Claustrophobic, bureaucratic, Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/archivo_becario.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A corporate document archive room where a lowly intern works at night: stacks of banker's boxes of files piled on the floor and shelves, flat cold fluorescent tubes, a cluttered cheap desk buried under loose printouts and coffee cups, a bulky flatbed document scanner and an old desktop PC, a paper shredder in the corner. Dull, overworked, forgotten, bureaucratic. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/archivo_medico.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The medical records archive of a hospital at night: long rows of tall shelving packed with colour-tabbed patient folders and manila charts, cold blue-white fluorescent light humming overhead, a stainless steel trolley loaded with files in the aisle, a filing index on the wall end-caps, a scuffed linoleum floor. Clinical, sterile, endless, impersonal. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/azotea.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. Standing ON the rooftop of the tallest skyscraper in a city during a fierce thunderstorm, low camera angle showing the wet rooftop FLOOR in the foreground: puddles on grey concrete and gravel, a low parapet wall at the edge, air-conditioning units, antennas and lightning rods, a rooftop access door. Beyond the parapet, the glittering rain-soaked city far below. Forked lightning splitting a bruised sky. The rooftop ground clearly visible filling the lower half of the frame. Climactic, epic, Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/azotea_nyxos.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The rooftop of the fictional Nyxos corporate tower at night, seen with the rooftop floor prominent in view: a marked circular helipad on the concrete deck, forests of antennas, satellite dishes and blinking aviation warning lights, HVAC units and vent stacks, a low parapet edge, and beyond it the vast city skyline glittering below,a softly lit blank panel. High, cold, windswept, commanding. The distant city is made of plain invented flat-roofed office blocks, without spires or famous towers. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/balneario.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The interior of an old thermal spa and baths at night: tiled bathing pools with still steaming water, rising vapour hazing the air, rows of stone columns and arches, mosaic floors and cracked ornamental tilework, brass fittings gone green, dim underwater lighting glowing in the pools, empty lounge chairs draped with forgotten towels. Faded luxury, humid, hushed, decadent and deserted. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/bar.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A grimy rough neighborhood dive bar at night, sticky wooden counter with beer taps, cheap liquor bottles on a dirty shelf, plain warm lamps, a cracked mirror, worn stools, cigarette smoke and dim red light, seedy and threatening. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/bar_clara.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A moody intimate noir cocktail bar at night, warm amber light, a long bar with bottles backlit, red leather booths, rain and city-light through the window, smoke and jazz mood. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/barrio_alto.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An exclusive uptown district at night, gated luxury villas with manicured hedges, expensive cars, warm mansion lights, wet quiet streets, old money amid distant city-light. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/bufete_clara.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The warm, professional law office of a woman lawyer at night: a wall-to-wall bookcase filled with matching leather-bound legal tomes, framed landscape paintings hung neatly on the wall, a polished dark-wood desk with a green banker's lamp, a comfortable client chair, a small potted plant and a stack of case folders squared on the blotter. Refined, competent, reassuring, human; this is a dignified office, NOT a bar. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/cabana_ermitano.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The rustic one-room cabin of a hermit high in the mountains at night: rough hand-hewn log walls and exposed beams, a cast-iron wood-burning stove glowing with embers, animal pelts and furs draped over a cot and hung on the walls, a rough plank table, bundles of dried herbs hanging from the rafters, a single oil lamp casting a small pool of light. Isolated, primitive, warm yet lonely, weathered. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/cafe_ruben.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A quiet old neighbourhood café and bar late at night, almost empty: a long worn wooden bar counter with a row of empty stools, a dim brass rail and a cloudy mirror behind rows of bottles, small marble tables with mismatched chairs, an old coffee machine steaming softly, warm amber wall sconces and a slow ceiling fan. Nostalgic, faded, calm, melancholic, the haunt of a retired man. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/callejon.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A dark, wet back alley behind the buildings at night in the rain: overflowing dumpsters and rubbish bags against brick walls, rusted iron fire escapes zigzagging up the facades, tangled cables overhead, steam rising from a grate,a distant lamp glowing far down the alley. Grimy, secretive, dripping, tense. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "retoque": "rótulos o emblemas borrados",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/capilla.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A small, cold underground private chapel hidden beneath a charity building, at night. No saints, no altar of faith: walls lined with deep red velvet, a single ornate lectern holding a large open ledger-book, a heavy iron candelabrum, a locked strongbox in shadow. It smells of secrets and money, not incense.a softly lit blank panel. Opulent, oppressive, menacing, claustrophobic. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/casa_carmen.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An old-fashioned parlour with a balcony overlooking the rainy square at night: lace curtains stirring, heavy dark furniture, a dim amber lamp, framed sepia photographs, a canary cage, a rocking chair. Through the balcony doors, the wet rooftops and the church tower in the mist. Mysterious, secretive, faded-elegant. Keep the lower third slightly darker and uncluttered to leave room for a dialogue box. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/casa_emilio.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The dim doorway and hallway of a humble old apartment at night: a door ajar with a security chain, warm candlelight and a low bulb spilling into a narrow corridor, old framed photos on the wall, a coat rack, a walking cane by the door, faint steam as if broth is cooking. Cozy but tense. Rain visible through a small window. Keep the lower third slightly darker and uncluttered to leave room for a dialogue box. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/casa_laura.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The modest, lived-in living room of a small apartment at night: tidy but sad, a worn fabric sofa with a folded blanket, a low coffee table, a shelf and sideboard crowded with framed family photographs, a small potted plant on the windowsill, a soft warm table lamp giving a dim gentle glow, patterned curtains drawn. Homely, careful, quietly grieving, ordinary working-class comfort. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/casa_marta.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. Interior of a small empty apartment at night, the home of a missing woman: worn sofa, a cold cup of tea on the low table, an unmade bed seen through a doorway, one framed landscape on a shelf, scattered sheets of paper, rain on the window behind half-open blinds. Intimate, melancholic. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/centro.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A rain-soaked financial business district at night, towering glass skyscrapers, wet avenues reflecting city-light, sleek cold wealth. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/chatarreria.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A nighttime scrapyard and car junkyard on the city outskirts: towering mountains of rusted scrap metal and crushed cars stacked in leaning columns, a tall chain-link fence topped with barbed wire, one harsh mounted floodlight throwing a cone of white glare across the yard, oily puddles reflecting the light, a battered gantry crane and a claw grab silhouetted against the sky, twisted rebar and stripped engine blocks in the mud. Grimy, industrial, desolate, menacing. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/ciudad2.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The downtown of a colder, greyer city at night in heavy rain: wide empty avenue between massive plain brutalist concrete blocks with flat roofs and rows of dim windows, blue-grey mist, wet asphalt, a few street lamps, no shops. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 302,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/clinica.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A small clandestine clinical-trial room at night, a single examination bed, monitors, a fridge of vials, cheap fluorescent light, papers pinned up, unsettling and secret. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/clinica_clausurada.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An abandoned, shut-down clinic room at night: windows covered with bare wooden planks, peeling paint, intact water-stained ceiling, an overturned gurney and a toppled wheelchair, dust and fallen plaster on the floor, red and white tape across a doorway, pale light leaking between the planks. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 302,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/clinica_kessler.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The discreet private consulting room of an expensive doctor at night, unsettlingly clean and with no nameplate: a spotless examination couch with fresh paper, a locked glass cabinet of neatly aligned surgical instruments and vials, a sleek minimalist desk with a single monitor, crisp cold clinical light from a recessed panel, immaculate white surfaces with not a thing out of place. Sterile, costly, secretive, quietly sinister. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/comedor.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The dining hall of a charity soup kitchen at night, dry indoors: long folding tables and plastic chairs, a steel serving counter with steaming pots, worn linoleum floor, hanging lamps, cardboard boxes of food against the wall, a faded mural of open hands, dark windows. Humble, tired, humane. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 302,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/comisaria.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A small run-down neighbourhood police station room at night: a battered metal desk under a single bare hanging bulb, teetering stacks of case files and cardboard folders, an old typewriter, a corkboard with pinned notes and a red thread, a barred window with rain outside, a coat on a hook. Claustrophobic, weary, something being hidden. Keep the lower third slightly darker and uncluttered to leave room for a dialogue box. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/consejo.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An opulent boardroom at night, warm and dry indoors: a long polished mahogany table with twelve empty leather chairs, wood panelled walls and a plain coffered ceiling, one wide closed window with raindrops on the glass. Cold power and secrecy. The distant city is made of plain invented flat-roofed office blocks, without spires or famous towers. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/costa.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A small coastal fishing village at night in a storm, whitewashed houses, moored boats, a stone harbor and lighthouse, a lone modern clinic building on the cliff, dark sea and lightning. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/despacho.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The top-floor office of a powerful law firm at night, floor-to-ceiling windows overlooking a vast city-light city city, a huge dark executive desk, leather chairs, cold marble and glass, expensive minimal luxury radiating power. Cold, imposing, Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/despacho_abogado.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The elegant, cold office of a powerful lawyer at night: a huge lacquered dark-wood desk facing two austere chairs, floor-to-ceiling shelves of uniform plain leather volumes behind glass, a single sculptural lamp, tall windows with closed heavy curtains. Imposing, frosty, severe. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/despacho_concejal.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The office of a town councillor at night: a heavy old desk with a leather blotter and a pen stand, a plain dark red flag draped on a pole in the corner, a plain carved wooden shield on the wall, glass-fronted cabinets of bound volumes, a green-shaded lamp and a carafe of water. Formal, self-important, stuffy. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/despacho_consejero.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The austere top-floor office of a board director at night: severe minimalist luxury with a single vast empty glass desk, one expensive designer chair, a lone abstract sculpture on a plinth, bare polished stone walls, no clutter at all, and a full-height window wall overlooking the glittering city far below. Sparse, costly, powerful, chillingly restrained. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/despacho_rrpp.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The modern office of a communications executive at night: a wall of softly glowing screens showing smooth abstract colour gradients, a cork board with plain colour swatches and fabric samples, a sleek desk with coloured markers in a cup, designer lamps. Trendy, glossy, manipulative. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/despacho_secretario.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The antechamber and desk of a personal secretary at night: rows of grey metal filing cabinets along the wall, a tidy desk with an old computer terminal beside a mechanical typewriter, a leather-bound appointment diary open under a desk lamp, a row of stiff waiting chairs against the opposite wall, a closed inner office door with frosted glass. Orderly, formal, gatekeeping, quiet. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/gestoria.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The drab office of a grey bookkeeper and tax agent at night: tall shelves and stacks of bulging ring binders and thick ledger books, loose papers piled on every surface, a green-shaded desk lamp pooling light over a worn wooden desk, an old mechanical adding machine with a paper roll, a rotary phone and a filing tray overflowing with receipts. Dull, meticulous, airless, bureaucratic. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/hospital.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A dim old hospital ward at night, dry indoors with an intact plain white ceiling: two rows of empty iron beds with clean sheets, drip stands, a long window with raindrops on the glass and blurred town lights beyond, one night lamp. Sterile, lonely. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/iglesia_ext.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The exterior of an old parish church on a stormy night: stone façade, a tall bell tower, an arched wooden door, warm light glowing through stained-glass windows, wet steps and an atrium sheltered from the rain. Lightning in the distance, heavy rain, puddled reflections, a faint red glow behind the tower. Ominous, sacred, atmospheric. Keep the lower third slightly darker and uncluttered to leave room for a dialogue box. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/iglesia_int.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The interior nave of an old stone Catholic church at night: tall gothic pointed arches and massive stone columns receding toward a distant altar with a crucifix, a high ribbed vaulted ceiling far above, two long rows of dark wooden pews along a central aisle, tall stained-glass windows glowing with cold blue moonlight and rain outside, a few flickering votive candles near the altar casting warm pools of light on the stone floor. To one side, a worn stone spiral staircase climbs up into the shadows toward the bell tower. On the floor by the altar steps, faint drag marks and a small white handkerchief catching a shaft of moonlight (a clue). Solemn, hushed, noir, eerie, reverent emptiness. Keep the lower third slightly darker and uncluttered to leave room for a dialogue box. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/laboratorio.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A sleek pharmaceutical laboratory at night, a closed windowless indoor room with a low white ceiling and light panels: stainless steel benches, racks of softly glowing vials, glass cabinets, machines, cold white and teal light. Sterile menace. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/local_voluntario.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The small, plain sign-up office of a volunteer NGO at night: a folding trestle table strewn with registration forms and clipboards and a jar of pens,pinned blank sheets, stacked cardboard boxes of donated clothes and canned goods against the wall, a couple of mismatched chairs, a modest hanging light. Cramped, earnest, shoestring, cluttered; distinct from a soup kitchen or a grand foundation lobby. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/mansion.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The dry indoor hall of an old aristocratic mansion at night: dark wood panelling and ceiling, a few old portraits in gilded frames, a grand staircase, one chandelier, tall closed stained-glass windows glowing pale blue from a flash outside. Opulent, cold, menacing. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/mapa.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted illustrated map seen straight from above, from a mature 1990s animated film, old investigation map, fine ink line art, muted deep blues and greys with small warm amber lights, aged paper texture, unlabelled, blank. A small old European town district at night: winding cobbled streets, a central square, tightly packed tiled rooftops, a large church with a bell tower at the top center, a small park beside it, a canal along one edge, open plain areas between the blocks.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/mapa_centro.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted illustrated map seen straight from above, from a mature 1990s animated film, old investigation map, fine ink line art, muted deep blues and greys with small warm amber lights, aged paper texture, unlabelled, blank. The business district of a city at night: a tight regular grid of wide avenues and plain flat-roofed office blocks seen from above, one larger tower block in the middle, two paved plazas, an elevated ring road, open plain areas between the blocks.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/mapa_ciudad2.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted illustrated map seen straight from above, from a mature 1990s animated film, old investigation map, fine ink line art, muted deep blues and greys with small warm amber lights, aged paper texture, unlabelled, blank. A colder, larger city at night: long straight avenues, massive rectangular concrete blocks, a wide river with three bridges, a big railway station with its tracks, ring roads, open plain areas between the blocks.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/mapa_costa.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted illustrated map seen straight from above, from a mature 1990s animated film, old investigation map, fine ink line art, muted deep blues and greys with small warm amber lights, aged paper texture, unlabelled, blank. A rocky coast at night: dark sea with fine wave lines on the left, a fishing village around a small harbour, a lighthouse on a headland, a coastal road, cliffs, a large lone building by the sea, pine woods, open plain areas.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/mapa_montana.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted illustrated map seen straight from above, from a mature 1990s animated film, old investigation map, fine ink line art, muted deep blues and greys with small warm amber lights, aged paper texture, unlabelled, blank. A snowy mountain valley at night: a small village with a chapel, a winding road, pine forests, a large lone building higher up, a tiny cabin among the trees, ridges and peaks drawn with fine hatching, open plain snow areas.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/menu.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. Wide cinematic city city skyline at night seen from a rooftop, establishing shot, A sprawling rain-soaked megacity of towering skyscrapers with plain warm lamps and lit windows, flying-car light trails, dense fog and drizzle, a distant old gothic cathedral bell tower rising among the towers, deep teal and magenta city-light with warm amber window lights, wet reflective surfaces. Moody, ominous, atmospheric, painterly with subtle film grain. Keep the center and the lower third darker and uncluttered to leave room for the game title and menu buttons. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/montana.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A remote mountain village at night in the snow, stone houses with smoking chimneys, pine forest, an old isolated sanatorium looming on the peak, cold moonlight and mist. Noir, eerie. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/morgue.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A cold morgue at night, steel autopsy tables, a wall of steel drawers, harsh overhead light, tiled walls, clinical and grim. Noir, forensic. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/muelle.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An old rain-soaked cargo dock at night: dead cranes, stacks of plain rusty shipping containers without markings, amber lights reflected in oily puddles, an old boxy black delivery van from the 1970s seen from behind with its tail lights on, drizzle and mist. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "retoque": "rótulos o emblemas borrados",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/nave_industrial.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The raised mezzanine office of a factory floor manager overlooking a large industrial hall at night: a metal grated catwalk and railing above rows of heavy machinery, conveyor lines and steel gantries below, caged industrial lamps hanging from the roof trusses, ductwork and pipes overhead, a small glassed-in supervisor's booth with control panels. Vast, grimy, mechanical, imposing. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/oficina.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A vast open-plan office at night, indoors: rows of empty desks with glowing blank monitors, glass partitions, low ceiling with light panels, a long window, cold blue light. Sterile corporate power. The distant city is made of plain invented flat-roofed office blocks, without spires or famous towers. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/piso_diego.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A small messy apartment of an exhausted insomniac at night: unmade bed, pill bottles on the bedside table, one old television glowing blue, clothes on the floor, rain on the window, outside only tiled roofs and chimneys of an old town. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/piso_franco.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A bare safe-house hideout apartment at night: heavy curtains pulled tight over the windows, only a single weak lamp glowing in the gloom, a mattress on the floor with a rumpled blanket, a couple of packed suitcases and a duffel bag ready by the door, a chair wedged under the door handle, an ashtray and a half-eaten meal on a crate. Tense, temporary, watchful, claustrophobic. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/planta.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The hidden lower production floor of a pharma factory at night, industrial machinery and conveyor belts, rows of caged glass habitat cells with doors, oppressive red and teal light, a place of horror behind clean walls. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/plaza.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A small old-town square at rainy midnight: wet cobblestones with reflections, a single cast-iron street lamp glowing warm, closed wooden shutters, narrow façades, a church bell tower silhouetted in the misty distance. Heavy rain, puddles, faint red glow deep in an alley. Moody, atmospheric, high contrast, painterly with subtle film grain. Keep the lower third slightly darker and uncluttered to leave room for a dialogue box. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/puerto_pesca.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The small quay of a fishing village on a calm dark night: three wooden fishing boats moored along a stone jetty, heaps of nets and buoys, fish crates and coils of rope, a rusty capstan, a small white lighthouse with a lit lantern on the far headland, a single lamp on a post. Salt-worn, quiet, humble. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/puesto_policia.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The small local police post of a provincial town at night: a modest wooden reception counter with a bell and a logbook,pinned blank sheets, a couple of battered desks with an old radio set, a single holding cell with iron bars visible at the back, a coat rack and a wall clock. Humble, cramped, sleepy, provincial; much smaller than a big city precinct. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/redaccion.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A chaotic old newspaper newsroom at night: rows of cluttered wooden desks with typewriters and old blank monitors, stacks of paper, cigarette smoke haze, warm desk lamps, a big window with rain on the glass and only dark tiled roofs beyond. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/refugio.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The lobby of a charity foundation / women's shelter at night, suspiciously lavish: polished marble floor, warm lamps, leather chairs, a reception desk,pinned blank sheets. Clean, expensive, subtly sinister — too rich for a soup kitchen. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/ruta_clara.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The point of view of travelling inside a moving car on a rainy motorway at night: the windshield streaked with running raindrops and swept by wipers, the glowing green dashboard and a hand's-off steering wheel in silhouette, twin cones of headlights spearing into the dark ahead, blurred red tail-lights and streaking guardrail reflections, distant highway lamps smearing past. Wet, kinetic, lonely, in-transit. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/sala_ensayos.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A clinical trials ward at night: a row of identical hospital beds and gurneys separated by hanging privacy curtains, each station fitted with a vital-signs monitor on a stand and an IV drip pole with tubing, a wall of gas outlets and cables, cold sterile blue lighting, a mobile crash cart and a clipboard rack, a scrubbed reflective floor. Cold, regimented, experimental, dehumanising. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/salon_privado.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The private VIP viewing room of an exclusive auction house at night: deep velvet-upholstered chairs and heavy drapes, a small raised dais with a lectern and a spotlit easel, ornate crystal chandeliers dimmed low, glass display vitrines holding shrouded lots under fabric covers, a thick patterned carpet muffling the room. Opulent, hushed, secretive, expensive. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/sanatorio_costa.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An austere institutional sanatorium and rest home standing on a cliff by the sea at night: a stark rectangular building with rows of identical lit windows facing the water, a low perimeter wall, wind-bent pines, dark waves crashing and foaming against the rocks below, spray blown across the terrace, a lonely lamp over the entrance. Bleak, exposed, cold, forsaken. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/sanatorio_montana.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An isolated institutional mountain sanatorium at night: a stark austere building of grey stone and long shuttered window rows set among steep snow-covered peaks, drifting fog wreathing the slopes, dark pine forest crowding the walls, a single narrow road vanishing into the white, cold pale light glowing from a few upper windows. Remote, forbidding, frozen, forsaken. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/sede_regional.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The lobby of a regional administrative and corporate headquarters in another city at night: a broad polished stone floor,a softly lit blank panel, a bank of brushed-steel elevator doors, minimalist seating clusters, tall glass curtain walls showing the street lights outside, potted trees flanking the entrance. Sleek, corporate, cold, orderly. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/sotano.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. A grim vaulted stone cellar under a mansion, dim single bulb, an iron barred cell at the far end, damp walls, chains and old crates, a puddle reflecting the light. Oppressive, frightening, Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/splash.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An old parish church on a stormy midnight, seen across a rain-soaked plaza: a towering stone façade, a tall bell tower silhouetted against a bruised stormy sky, a large arched wooden door glowing warm golden at the center like a refuge, tall stained-glass windows lit from within, wet cobblestones with puddle reflections. Forked lightning behind the bell tower, heavy diagonal rain, drifting mist, a faint ominous red glow behind the spire. Sacred, ominous, cinematic title-screen mood. Composition centered on the church with the warm glowing door as focal point. Keep the lower third darker and uncluttered to leave room for the title. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/subasta.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. An opulent private auction salon at night, deep red velvet curtains, a crystal chandelier, a small raised stage with a podium and gavel, rows of empty plush chairs, gilded decadence with a sinister undertone. Elegant, decadent, menacing. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/tienda.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The interior of a small old corner grocery at night, seen from inside: a half-lowered metal shutter at the entrance, wooden shelves stacked with cans, bottles and boxes, a worn counter with an old scale and a cash register, a single warm hanging bulb, rain-streaked window reflecting the street lamp outside. Quiet, intimate, a little melancholic. Keep the lower third slightly darker and uncluttered to leave room for a dialogue box. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/tienda_dealer.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The shabby front room of a run-down corner shop at night: half-empty grimy wooden shelves with a few plain cardboard boxes and unlabelled dusty jars, a scratched wooden counter with an old mechanical till, a dirty fluorescent tube giving sickly yellow light, a bead curtain half-revealing a dark back room, stained walls, cracked floor. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/torre.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The interior of an old town-hall clock tower at midnight, enormous brass gears and cogs, the giant translucent clock face glowing from behind, ropes and a huge bell, wooden beams, storm lightning outside. Dramatic, climactic, vertiginous. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/backgrounds/trastienda.png": {
+  "ampliado": "Real-ESRGAN animevideov3 x3 (BSD-3-Clause)",
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted background from a mature 1990s animated film, noir detective story in an old European port city, cinematic wide shot, muted desaturated colors, warm amber light against stormy blue shadows, fine line art, painted detail. The cramped back storeroom of a small neighbourhood shop at night: narrow metal shelving crammed with cardboard boxes and stacked crates, a single bare hanging bulb casting a warm harsh circle of light, a couple of old mechanical cash registers gathering dust on a bench, an inventory clipboard on a nail, a mop bucket in the corner, tight and claustrophobic with barely room to walk. Cluttered, dusty, humble, private. Deserted place. Plain bare walls, unmarked surfaces. The lower third of the image is darker and calm.",
+  "semilla": 201,
+  "tamano": "1344x768"
+ },
+ "assets/objects/aranazos-en-la-reja.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. Extreme close-up of two thick rusty iron bars, the paint scraped away by many long parallel fingernail scratches showing bright bare metal, black darkness behind. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/cera-fresca.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A row of votive candles on an iron stand in a dark chapel, fresh wax dripping, one just blown out and smoking. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-acta-incompleta.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A sheet of paper on a desk with a large piece roughly torn out of its middle, ragged edges. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-acta-secreta.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A document folder with a black ribbon and a wax seal lying open on a polished boardroom table, blurred pages. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-albaran-interno.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A carbon-copy delivery slip on a clipboard, one line circled in red pencil, resting on a cardboard box. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-coche-sin-matricula.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A black luxury car from the 1970s seen from behind on a wet street at night, a smooth empty bumper, steam rising. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-codigo-del-proyecto.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A closed grey folder with a large smeared red ink stamp across its cover, closed with a metal clasp. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-consentimiento-falso.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A stack of forms on a desk with an ink signature scribble at the bottom, a fountain pen and a round rubber stamp. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-cuaderno-de-pujas.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A small worn pocket notebook half hidden under loose papers, next to a wooden auction gavel. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-cuadro-torcido.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. An old room wall with dark green wallpaper, one small framed landscape painting hanging strongly tilted to the left, next to it an empty bright rectangle of unfaded wallpaper with a bare nail. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-detalle-del-callejon.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. Extreme close-up of an old brick wall, a small simple snake emblem with head and tongue chiselled into one brick, wet with rain, side light. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-farmaco-somnia.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A small plain glass medicine vial with pale blue liquid and a smooth clean surface, beside a thin glass tube of dark red blood closed with a cork, on a steel tray. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-informe-corregido.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A typed report page with blurred lines, one line struck through in red ink and a handwritten scribble above it, on a steel counter. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-lacre-en-el-suelo.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. Close-up of a small round flat drop of hardened dark red sealing wax stuck on grey stone floor tiles, the first step of a stone staircase behind it, low side light. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-libro-de-envios.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A big old warehouse ledger lying open, ruled columns with faint pen strokes, a brass desk lamp and a coil of rope. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-lote-humano.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A guard's thick logbook open on a metal table, a torch and a bunch of keys lying on it. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-memorandum-interno.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A single white sheet of paper lying exactly in the middle of an empty black desk, a cold lamp above it. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-metodo-heredado.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A fresh round blob of red sealing wax pressed on a folded blank parchment, still glossy. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-mismo-cartel.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. Low angle view of a weathered stone building facade at night, a big round bronze emblem of a coiled snake fixed on the wall above a closed door, rain. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-panuelo.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A crumpled white cloth handkerchief with a small embroidered border, lying on wet stone steps. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-post-it-garabateado.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. One small yellow sticky note with a short pen scribble stuck on the edge of an old computer monitor. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-reflejo-en-el-charco.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. Looking down at a large rain puddle on a cobbled street at night, the water mirrors the upside-down blurred silhouette of a person in a long coat under a street lamp, raindrop ripples. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-registro-tachado.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. An open register book on a counter, several lines heavily crossed out with black ink. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-sanatorio-de-lo-alto.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. Wide distant view of one lonely old sanatorium on top of a bare hill at night, smoke rising from its tall chimney, a single lit window, dark sky with clouds. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-sello-de-la-casa.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. An elegant cream card in a black envelope closed with a golden wax seal, on dark velvet. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/el-soplo-anonimo.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A creased letter half out of a plain torn envelope on a dark table, under a desk lamp. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/ensayos-con-personas.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A tall stack of thick manila folders tied with string on a table, a stethoscope lying on top. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-agenda-de-misas.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. An old worn black prayer book lying open, a folded sheet of paper tucked between its pages, a rosary beside it. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-barca-de-mas.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. A small empty wooden rowing boat tied to a wooden dock on dark water at night, seen from above, new brown leather straps and a folded grey tarpaulin lying on its bottom boards. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-cita-sin-nombre.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. An open leather personal diary on a desk, both pages almost empty, one single short line of handwriting, a fountain pen beside it. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-escalera-a-la-azotea.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. Close view of dusty wooden stair steps going up, clear shoe footprints pressed in the thick grey dust on every step, a half-open door with night sky at the top. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-grabadora-oculta.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail, cold blue night shadows with a little warm light. View from below the underside of a polished wooden table, a tiny black voice recorder stuck there with two strips of silver tape, one tiny red light on, chair legs in the background. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-lista-de-clientes.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A single sheet of paper covered with rows of tiny dots and dashes like a cipher, under a magnifying glass. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-marca-del-gremio.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A heavy brass seal stamp lying on its side, its round face engraved with a simple balance scale, next to red wax. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-marca-nyxos.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A laboratory rack holding neat rows of identical glass ampoules with plain blue caps, glowing faintly. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-tarjeta-olvidada.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. One small flat rectangular ivory card with a thin gold edge lying flat on a wet wooden bar counter, an empty whisky glass next to it, dark blurred background. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-taza-a-medias.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A half-full white cup of cold black coffee on a saucer on a small side table, round coffee stains on the wood, blank papers around it. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/la-votacion-del-consejo.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A sheet with two columns of hand-drawn tick marks on a polished table, twelve small black voting balls in a wooden bowl. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/las-tres-campanas.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. Three old bronze church bells displayed on wooden stands like trophies in a dark room. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/los-blisters-vacios.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. An open wooden bedside drawer filled with many crumpled used silver foil blister packs, every bubble burst open and hollow, torn foil, not a single pill left. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 702,
+  "tamano": "768x768"
+ },
+ "assets/objects/los-desaparecidos-del-sur.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. An old thick town registry book lying open, yellowed pages with faint ruled lines, a dried flower between them. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/los-pagos.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. A long printed paper sheet with blurred columns, several lines marked with a yellow highlighter, a calculator beside it. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
+ "assets/objects/n-p-nyxos-pharma.png": {
+  "modelo": "FLUX.1 Schnell (Apache 2.0)",
+  "prompt": "Hand-painted still from a mature 1990s animated film, noir detective story, muted desaturated colors, fine line art, painted detail. Close-up of a police evidence item, centered, dark surroundings, warm amber lamp light with a cold blue rim light. Plain sealed cardboard boxes stacked in an abandoned clinic room, one open and showing rows of small glass vials. Nobody in the picture. Unmarked surfaces; any writing is only tiny blurred pen strokes.",
+  "semilla": 701,
+  "tamano": "768x768"
+ },
  "assets/portraits/adler.png": {
   "modelo": "FLUX.1 Schnell (Apache 2.0)",
   "prompt": "Still frame from a mature 1990s Japanese anime film, cinematic noir mood, muted desaturated colors, thin delicate line art, soft two-tone cel shading. Waist-up portrait with headroom, one single person facing the viewer, mouth closed. Shoulders-up close portrait of a 60 year old woman, elegant old lady scientist, feminine face with fine wrinkles, lipstick, chin-length smooth silver bob haircut, pearl earrings, white lab coat over a black high-collar blouse, cold superior smile, ruthless intelligent grey eyes. Even soft frontal light, plain flat dark slate blue background, no text, no lettering.",

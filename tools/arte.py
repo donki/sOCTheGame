@@ -116,5 +116,38 @@ def genera(modo, salida, semilla, tam, prompt, ref=None, peso=0.7):
         json.dump(d, open(reg, "w", encoding="utf8"), ensure_ascii=False, indent=1, sort_keys=True)
 
 
+def genera_lote(trabajos, tam, al_guardar=None):
+    """trabajos: [(salida, semilla, prompt)], con FLUX. Muestrea todas con el modelo cargado una sola vez y después las decodifica:
+    de una en una, cada imagen perdía 5 minutos recargando FLUX para 20 segundos de trabajo (2027-01-01)."""
+    w, h = map(int, tam.split("x"))
+    textos([p for _, _, p in trabajos])
+    g = {"m": n("UnetLoaderGGUF", unet_name="flux1-schnell-Q4_K_S.gguf"), "q": n("CargaTexto", clave=clave("")),
+         "l": n("EmptyLatentImage", width=w, height=h, batch_size=1)}
+    for i, (_, semilla, prompt) in enumerate(trabajos):
+        g[f"p{i}"] = n("CargaTexto", clave=clave(prompt))
+        g[f"k{i}"] = n("KSampler", model=["m", 0], seed=int(semilla), steps=4, cfg=1.0, sampler_name="euler", scheduler="simple",
+                       positive=[f"p{i}", 0], negative=["q", 0], latent_image=["l", 0], denoise=1.0)
+        g[f"s{i}"] = n("SaveLatent", samples=[f"k{i}", 0], filename_prefix="neonlote")
+    t = time.time()
+    hechas = espera(pide("/prompt", {"prompt": g})["prompt_id"])["outputs"]
+    print(f"{len(trabajos)} pintadas  {time.time() - t:.0f} s", flush=True)
+    g = {"v": n("VAELoader", vae_name="ae.safetensors")}
+    for i in range(len(trabajos)):
+        f = hechas[f"s{i}"]["latents"][0]
+        shutil.move(f"{COMFY}/output/{f['subfolder']}/{f['filename']}", f"{COMFY}/input/neonlote_{i}.latent")
+        g[f"c{i}"] = n("LoadLatent", latent=f"neonlote_{i}.latent")
+        g[f"d{i}"] = n("VAEDecodeTiled", samples=[f"c{i}", 0], vae=["v", 0], tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8)
+        g[f"s{i}"] = n("SaveImage", images=[f"d{i}", 0], filename_prefix="neon")
+    fin = espera(pide("/prompt", {"prompt": g})["prompt_id"])["outputs"]
+    for i, (salida, semilla, prompt) in enumerate(trabajos):
+        f = fin[f"s{i}"]["images"][0]
+        os.makedirs(os.path.dirname(os.path.abspath(salida)), exist_ok=True)
+        shutil.move(f"{COMFY}/output/{f['subfolder']}/{f['filename']}", salida)
+        os.remove(f"{COMFY}/input/neonlote_{i}.latent")
+        if al_guardar:
+            al_guardar(salida, semilla, prompt)
+    print(f"{len(trabajos)} guardadas  {time.time() - t:.0f} s", flush=True)
+
+
 if __name__ == "__main__":
     genera(*sys.argv[1:])

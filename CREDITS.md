@@ -1,45 +1,15 @@
-# Créditos y licencias de assets
+# Créditos y licencias
 
-## Arte de la novela visual (generado por IA)
-- **Retratos de personajes** (`assets/portraits/*.png`) y **fondos de escena**
-  (`assets/backgrounds/plaza|casa_emilio|iglesia_ext|iglesia_int|tienda|casa_carmen|comisaria.png`)
-  y **mapa** (`assets/backgrounds/mapa.png`) — generados con **Pollinations**
-  (modelo tipo **Flux**, servicio gratuito sin API key) a partir de los prompts de
-  `prompts/`. Retratos recortados a fondo transparente con **rembg** (U²-Net).
-  Reproducibles con `tools/gen_assets.py` (semilla por personaje).
-  *(Verificar términos de uso del modelo/servicio antes de distribución comercial;
-  alternativa: regenerar con Gem/Imagen en paid tier — backend `--backend gemini`.)*
+Todo lo que lleva el juego permite el uso comercial. El detalle de la revisión está en [licenses/auditoria.md](licenses/auditoria.md).
 
-## Gráficos (splash cinemático)
-- **Ilustración de la iglesia** (`assets/church2.png`) — aportada por el usuario.
-  Fondo del splash cinemático. *(Confirmar licencia/origen antes de publicar.)*
-- **Character pack — personas** (`assets/people/*_back_*.png`) — aportado por el
-  usuario. La gente que corre a refugiarse en la iglesia durante el splash.
-  *(Confirmar licencia/origen antes de publicar.)*
-
-> Nota: al reorientar el juego a novela visual (2026-07-08) se eliminaron los
-> assets del prototipo cenital que ya no se usan (tiles urbanos, hojas de
-> personajes/NPCs, City Pack, edificios recortados, frames de la detective). El
-> arte del juego es ahora el de la sección superior (retratos/fondos por IA).
-
-## Tipografía
-- **Kenney Fonts** (Kenney) — Licencia **CC0 1.0**. `assets/fonts/`.
-  Cuerpo: *Kenney Future*; títulos: *Kenney Future Narrow*; frases atmosféricas:
-  *Kenney High*.
-
-## Audio
-- **Interface Sounds** — Kenney. Licencia **CC0 1.0**.
-  `assets/audio/kenney_interface-sounds/` (clics de menú, confirmaciones…).
-- **RPG Audio** — Kenney. Licencia **CC0 1.0**.
-  `assets/audio/kenney_rpg-audio/` (pasos, puertas, libros…).
-
-## Procedural (hecho en el proyecto)
-- Splash cinemático y su **audio sintetizado** (campanas, viento, truenos, lluvia):
-  generados por código en `scenes/SplashIntro.gd` y `scenes/MainMenu.gd`.
-- **Mapa procedural de respaldo** de la ciudad (`CityMap.MapCanvas`) y
-  **retratos-silueta** de respaldo (`DialogueScene`) si faltara algún PNG.
-
----
-CC0 no exige atribución, pero la mantenemos por transparencia. Al añadir nuevos
-assets, anota aquí su origen y licencia (evitar cualquier asset sin licencia
-clara para poder publicar en Play Store / distribuir el ejecutable).
+| Recurso | Origen | Licencia |
+|---|---|---|
+| Retratos, fondos, mapas y fotos de pistas | Generados en local con FLUX.1 Schnell; modelo, semilla y prompt de cada imagen en [licenses/arte.json](licenses/arte.json) | Modelo Apache 2.0 |
+| Voces | Generadas en local con Kokoro; reparto en [licenses/voces.md](licenses/voces.md) | Modelo Apache 2.0 |
+| Ambientes | Síntesis propia (`tools/gen_ambience.py`), con efectos de Kenney y voces del propio juego | MIT, CC0 1.0 y Apache 2.0 |
+| Música, campanas, lluvia y truenos | Código propio | MIT |
+| Efectos: Interface Sounds y RPG Audio | [Kenney](https://kenney.nl) | CC0 1.0 |
+| Tipografías Audiowide, Orbitron y Play | Google Fonts; textos en [licenses/tipografias](licenses/tipografias) | SIL OFL 1.1 |
+| Iconos, marco y banderas | Dibujados para el proyecto | MIT |
+| Traducción al inglés | Generada en local con OPUS-MT es-en | Modelo Apache 2.0 |
+| Motor | [Godot Engine](https://godotengine.org/license) 4.7, © Godot Engine contributors, Juan Linietsky y Ariel Manzur | MIT |

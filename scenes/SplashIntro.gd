@@ -36,7 +36,7 @@ var _end_thunder_done := false   # trueno final antes del fundido
 
 # Umbral de la puerta iluminada en assets/backgrounds/splash.png (coord. pantalla,
 # imagen 16:9 que cubre 1152x648 sin recorte): la puerta calida esta centrada.
-const DOOR := Vector2(576, 384)
+const DOOR := Vector2(576, 458)
 
 # Audio procedural
 var _audio: AudioStreamPlayer
@@ -112,14 +112,15 @@ func _process(delta: float) -> void:
 # ---------------------------------------------------------------------------
 func _cover_scale() -> float:
 	var tex := _church.texture
-	return maxf(DESIGN.x / tex.get_width(), DESIGN.y / tex.get_height())
+	var v := get_viewport_rect().size      # el real: en 20:9 es más ancho que DESIGN y quedaba una franja negra
+	return maxf(v.x / tex.get_width(), v.y / tex.get_height())
 
 
 func _build_church() -> void:
 	_church = Sprite2D.new()
 	_church.texture = load("res://assets/backgrounds/splash.png")
 	_church.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	_church.position = DESIGN * 0.5
+	_church.position = get_viewport_rect().size * 0.5
 	_church.scale = Vector2.ONE * _cover_scale()
 	add_child(_church)
 
@@ -131,9 +132,9 @@ func _build_rain() -> void:
 	_rain.texture = ImageTexture.create_from_image(img)
 	_rain.amount = 300
 	_rain.lifetime = 1.4
-	_rain.position = Vector2(DESIGN.x * 0.5, -30)
+	_rain.position = Vector2(get_viewport_rect().size.x * 0.5, -30)
 	_rain.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	_rain.emission_rect_extents = Vector2(DESIGN.x * 0.7, 8)
+	_rain.emission_rect_extents = Vector2(get_viewport_rect().size.x * 0.7, 8)
 	_rain.direction = Vector2(0.22, 1)
 	_rain.spread = 6.0
 	_rain.gravity = Vector2(140, 1500)
@@ -226,7 +227,8 @@ func _build_door_light() -> void:
 	# Glow radial ADITIVO (no PointLight2D: en gl_compatibility pintaba un recuadro).
 	_door_light = Sprite2D.new()
 	_door_light.texture = _radial(420)
-	_door_light.position = DOOR
+	var v := get_viewport_rect().size
+	_door_light.position = v * 0.5 + (DOOR - DESIGN * 0.5) * maxf(v.x / DESIGN.x, v.y / DESIGN.y)
 	_door_light.modulate = Color(1.0, 0.78, 0.42, 0.0)   # calido; alpha animado
 	_door_light.z_index = 4
 	var mat := CanvasItemMaterial.new()
