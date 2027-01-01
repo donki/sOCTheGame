@@ -10,7 +10,7 @@ la cara mejor que SDXL + IP-Adapter, que inventaba marcas en la piel e ignoraba 
 flux: FLUX.1 Schnell (Apache 2.0). sdxl: SDXL 1.0 (OpenRAIL++-M) + IP-Adapter Plus (Apache 2.0).
 Nunca FLUX Dev ni FaceID. Prompt, semilla y modelo de cada imagen quedan en licenses/arte.json.
 """
-import json, os, shutil, sys, time, urllib.request
+import hashlib, json, os, shutil, sys, time, urllib.request
 sys.stdout.reconfigure(encoding="utf8")
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMFY = os.environ.get("COMFY", "D:/dev/comfyui")
@@ -26,9 +26,8 @@ def n(cls, **inputs):
 def grafo(modo, semilla, w, h, prompt, ref=None, peso=0.7):
     if modo == "flux":
         g = {"m": n("UnetLoaderGGUF", unet_name="flux1-schnell-Q4_K_S.gguf"),
-             "c": n("DualCLIPLoaderGGUF", clip_name1="clip_l.safetensors", clip_name2="t5-v1_1-xxl-encoder-Q4_K_M.gguf", type="flux"),
              "v": n("VAELoader", vae_name="ae.safetensors"),
-             "p": n("CLIPTextEncode", clip=["c", 0], text=prompt), "q": n("CLIPTextEncode", clip=["c", 0], text="")}
+             "p": n("CargaTexto", clave=clave(prompt)), "q": n("CargaTexto", clave=clave(""))}
         modelo, vae, pasos, cfg, sampler, sch = ["m", 0], ["v", 0], 4, 1.0, "euler", "simple"
         if ref:
             shutil.copy(ref, f"{COMFY}/input/ref_neon.png")
@@ -57,22 +56,52 @@ def grafo(modo, semilla, w, h, prompt, ref=None, peso=0.7):
     return g
 
 
+def clave(texto):
+    return hashlib.sha1(texto.encode("utf8")).hexdigest()[:16]
+
+
+def textos(prompts):
+    """Codifica de una vez los textos que falten (nodo propio tools/comfyui/textos_neon, copiado en custom_nodes):
+    con 16 GB no caben T5 y FLUX a la vez, y cambiar de modelo en cada imagen triplicaba el tiempo."""
+    faltan = [p for p in dict.fromkeys([""] + list(prompts)) if not os.path.exists(f"{COMFY}/textos/{clave(p)}.pt")]
+    if faltan:
+        g = {"c": n("DualCLIPLoaderGGUF", clip_name1="clip_l.safetensors", clip_name2="t5-v1_1-xxl-encoder-Q4_K_M.gguf", type="flux")}
+        for i, p in enumerate(faltan):
+            g[f"t{i}"] = n("CLIPTextEncode", clip=["c", 0], text=p)
+            g[f"g{i}"] = n("GuardaTexto", texto=[f"t{i}", 0], clave=clave(p))
+        t = time.time()
+        espera(pide("/prompt", {"prompt": g})["prompt_id"])
+        print(f"{len(faltan)} textos  {time.time() - t:.0f} s", flush=True)
+
+
+def espera(pid):
+    while True:
+        h = pide("/history/" + pid).get(pid)
+        if h and h["status"]["completed"]:
+            return h
+        if h and h["status"]["status_str"] == "error":
+            sys.exit(str(h["status"]["messages"][-1])[:1500])
+        time.sleep(2)
+
+
 def pide(ruta, datos=None):
     r = urllib.request.Request(URL + ruta, json.dumps(datos).encode() if datos else None, {"Content-Type": "application/json"})
-    return json.load(urllib.request.urlopen(r, timeout=30))
+    for intento in range(10):            # con poca memoria el servidor tarda en contestar; un encargo no se repite
+        try:
+            return json.load(urllib.request.urlopen(r, timeout=180 if datos else 60))
+        except (TimeoutError, OSError):
+            if datos or intento == 9:
+                raise
+            time.sleep(5)
 
 
 def genera(modo, salida, semilla, tam, prompt, ref=None, peso=0.7):
     w, h = map(int, tam.split("x"))
+    if modo == "flux":
+        textos([prompt])
     t = time.time()
     pid = pide("/prompt", {"prompt": grafo(modo, int(semilla), w, h, prompt, ref, float(peso))})["prompt_id"]
-    while True:
-        h_ = pide("/history/" + pid).get(pid)
-        if h_ and h_["status"]["completed"]:
-            break
-        if h_ and h_["status"]["status_str"] == "error":
-            sys.exit(str(h_["status"]["messages"][-1])[:1500])
-        time.sleep(2)
+    h_ = espera(pid)
     img = h_["outputs"]["s"]["images"][0]
     os.makedirs(os.path.dirname(os.path.abspath(salida)), exist_ok=True)
     shutil.move(f"{COMFY}/output/{img['subfolder']}/{img['filename']}", salida)

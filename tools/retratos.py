@@ -13,6 +13,21 @@ import arte
 ESTILO = ("Still frame from a mature 1990s Japanese anime film, cinematic noir mood, muted desaturated colors, thin delicate "
           "line art, soft two-tone cel shading. Waist-up portrait with headroom, one single person facing the viewer, mouth closed. ")
 CIERRE = " Even soft frontal light, plain flat dark slate blue background, no text, no lettering."
+# Lucía: el mismo texto de su hoja (assets/referencias/lucia.png) con la expresión y el encuadre cambiados
+LUCIA = ("Still frame from a mature 1990s Japanese anime film, cinematic noir mood, muted desaturated colors, thin delicate line art, "
+         "soft two-tone cel shading. Waist-up portrait with headroom, one woman facing the viewer, %s. Lucía Vega, tall elegant modern "
+         "detective aged 35, mature face, slender nose. Golden blonde %s, calm green eyes, strong eyebrows, almost no makeup, matte muted "
+         "brown-rose lips. Fitted long midnight-blue trench coat, thin glowing cyan neon piping along the edge of the collar, fine black "
+         "turtleneck sweater, tiny silver stud earrings. Even neutral frontal light, plain flat dark slate blue background, symmetrical face.")
+SUELTO = "shoulder-length loose hair with soft waves"
+COLETA = "hair tied up in a high ponytail, a few loose strands"
+POSES = {
+    "detective": LUCIA % ("closed lips and a calm, dry look, arms relaxed at her sides", SUELTO),
+    "detective_ceja": LUCIA % ("closed lips, disbelieving look, one eyebrow arched high and the other eyebrow low", SUELTO),
+    "detective_sonrisa": LUCIA % ("closed lips, smirking, amused confident smile with one corner of the lips raised, relaxed eyebrows", SUELTO),
+    "detective_brazos": LUCIA % ("closed lips, arms firmly crossed over her chest, listening with a calm serious look", SUELTO),
+    "detective_coleta": LUCIA % ("closed lips and an alert determined look", COLETA),
+}
 REPARTO = {
     "emilio": "A 75 year old man, slightly hunched, white moustache, round glasses, dark wool beret, worn brown overcoat and knitted grey scarf, warm but frightened uneasy eyes.",
     "rosa": "A 68 year old working-class woman, honest deeply lined face, grey hair pulled back in a bun, green dress under a knitted cardigan, headscarf resting over her shoulders, watchful and sincere.",
@@ -51,7 +66,9 @@ REPARTO = {
 if __name__ == "__main__":
     pedidas = sys.argv[1:]
     semilla = int(os.environ.get("SEMILLA", "201"))
-    for k in pedidas or REPARTO:
+    todos = {**POSES, **{k: ESTILO + v + CIERRE for k, v in REPARTO.items()}}
+    arte.textos(todos[k] for k in pedidas or todos)
+    for k in pedidas or todos:
         f = f"{arte.RAIZ}/build/arte/reparto/{k}{'' if semilla == 201 else '_%d' % semilla}.png"
         if pedidas or not os.path.exists(f):
-            arte.genera("flux", f, semilla, "896x1152", ESTILO + REPARTO[k] + CIERRE)
+            arte.genera("flux", f, semilla, "896x1152", todos[k])

@@ -35,7 +35,10 @@ if __name__ == "__main__":
     ver = "--ver" in a
     a = [x for x in a if x != "--ver"]
     semilla = int(os.environ.get("SEMILLA", "201"))
-    for k in a or sorted(os.path.basename(f)[:-3] for f in glob.glob(f"{arte.RAIZ}/prompts/backgrounds/*.md")):
+    a_hacer = a or sorted(os.path.basename(f)[:-3] for f in glob.glob(f"{arte.RAIZ}/prompts/backgrounds/*.md"))
+    if not ver:
+        arte.textos(prompt(k) for k in a_hacer)
+    for k in a_hacer:
         f = f"{arte.RAIZ}/build/arte/fondos/{k}{'' if semilla == 201 else '_%d' % semilla}.png"
         if ver:
             print(k, "|", prompt(k)[len(ESTILO):-len(CIERRE)])
