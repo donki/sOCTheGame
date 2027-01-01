@@ -181,7 +181,7 @@ sOCTheGame/
 | ADR-030 | **Pistas falsas (red herrings)** en cada capítulo para romper la linealidad: localización marcada `red_herring`, con `clue.false=true`; se anota aparte ("Pistas descartadas") y no cuenta para la puerta. | Aceptada |
 | ADR-031 | **Temporada 2 (Caps. 4-6)**: el heredero, la subasta y la cúspide (Vaultier). Retratos a 4K (2400×3200). | Aceptada |
 | ADR-032 | **Temporada 3 (Caps. 7-20)** dirigida por DATOS: diccionario `S3` en `Story.gd` + `_ch_data_dialogue` (evita 84 funciones). Un solo caso que escala hasta **Nyxos Pharma**. | Aceptada |
-| ADR-033 | **Reparto personal de Nora** recurrente (Diego, Sonia, Clara, Rubén, Marco): dan fondo al personaje, revelan pistas y ayudan en interrogatorios. | Aceptada |
+| ADR-033 | **Reparto personal de Lucía** recurrente (Diego, Sonia, Clara, Rubén, Marco): dan fondo al personaje, revelan pistas y ayudan en interrogatorios. | Aceptada |
 | ADR-034 | **Escenarios variados**: además del Barrio, centro de negocios, barrio alto, otra ciudad, pueblo de costa y de montaña, hospital, laboratorio, etc. | Aceptada |
 | ADR-035 | **5 pistas falsas por capítulo** (diálogo admite lista `clues`); libreta con "Pistas descartadas". | Aceptada |
 | ADR-036 | **Mapas por región** (`Story.chapter_map()` + `map` por capítulo); CityMap recarga el mapa al cambiar de caso. | Aceptada |
@@ -199,7 +199,7 @@ sOCTheGame/
 | ADR-048 | **i18n a es/en, español por defecto**: se **retira el chino** por completo (fuera detección `zh` y fallback CJK) y **se deja de autodetectar el idioma del dispositivo** (el contenido narrativo solo existe en español; el inglés cubre la interfaz). Enmienda ADR-038/ADR-039. | Aceptada |
 | ADR-049 | **App renombrada a `sOC`** (icono: lupa sobre skyline nocturno con ojo de cerradura, clave noir); **panel de apoyo Ko-fi** al cerrar cada capítulo; **Acerca de** con Privacidad, Licencia (MIT) y Aviso legal. | Aceptada |
 | ADR-050 | **Tablero de pruebas a 3 bandas** (triángulo pista–persona–zona con mapa del barrio y pines de zona; fotos izquierda / mapa centro / notas derecha); **tipografías Google Fonts** (Audiowide, Orbitron, Play; OFL) sustituyen a las de Kenney. | Aceptada |
-| ADR-051 | **Audio local por ficheros** (generado, no en tiempo real): camas de ambiente por localización con **stable-audio-open-1.0** (`tools/gen_ambience.py`, 46 ambientes). Se **empaquetan a `assets/ambient/*.wav`** (mono 22 kHz 16-bit, `tools/pack_ambientes.py`; ~39 MB — OGG descartado porque `libsndfile` crashea al codificar Vorbis en este equipo) y se reproducen con el autoload **`Ambience`** (crossfade, en bucle, **por debajo** del motor generativo `Music.gd` de ADR-043, que se mantiene). Mapeo bg→arquetipo en `Ambience.PLACE` (los 67 fondos cubiertos). Voces de Nora (XTTS/Kokoro, `tools/gen_nora_*.py`): pipeline listo pero **solo se generó una muestra**; sin integrar (**decisión 2026-07-24: voces fuera por ahora**). | Aceptada (ambiente integrado) |
+| ADR-051 | **Audio local por ficheros** (generado, no en tiempo real): camas de ambiente por localización con **stable-audio-open-1.0** (`tools/gen_ambience.py`, 46 ambientes). Se **empaquetan a `assets/ambient/*.wav`** (mono 22 kHz 16-bit, `tools/pack_ambientes.py`; ~39 MB — OGG descartado porque `libsndfile` crashea al codificar Vorbis en este equipo) y se reproducen con el autoload **`Ambience`** (crossfade, en bucle, **por debajo** del motor generativo `Music.gd` de ADR-043, que se mantiene). Mapeo bg→arquetipo en `Ambience.PLACE` (los 67 fondos cubiertos). Voces de Lucía (XTTS/Kokoro, `tools/gen_nora_*.py`): pipeline listo pero **solo se generó una muestra**; sin integrar (**decisión 2026-07-24: voces fuera por ahora**). | Aceptada (ambiente integrado) |
 | ADR-052 | **Tipografía MSDF selectiva**: el **cuerpo** (Play) se importa con MSDF (nítido al escalar en mapa/tablero); los **títulos** (Audiowide, Orbitron) en rasterizado (MSDF+contorno se veía "lavado"). Logo **`sOC` unificado** con `Global.style_soc_logo` (misma letra, color, contorno y sombra en portada y menú). | Aceptada |
 | ADR-053 | **Herramientas de autor dentro del juego**: (a) **editor de líneas** ✎ en `DialogueScene` (reescribe la línea y la guarda en `user://dialogue_edits.json`, aplicándola en vivo); (b) **bloc de notas** 📝 global (autoload `Notes`) que auto-guarda en `user://notes.json` etiquetando la pantalla (contexto en `Global.screen_context`); (c) **Exportar todo** → `user://sOC_export.json` (notas + ediciones) con opción de **enviar por email** (`mailto:` a jsoladelarosa@gmail.com). Overrides de diálogo en `Global.dialogue_edit`. | Aceptada |
 | ADR-054 | **Ambiente en TODAS las vistas** (mini-escenas de búsqueda/examinar/puzzle/presentar/deducir y tablero, además de mapa y diálogo); **hilo del tablero como cuerda real** (comba, sombra, grosor cónico, brillo de fibra); nuevo mood generativo **`intriga`** en el mapa de los caps. 1–6. | Aceptada |
@@ -236,7 +236,7 @@ sOCTheGame/
   banda sonora por localización, ajustes completos, localización de textos.
   ✅ **Audio de localización (ambiente)**: integrado — las 46 camas de stable-audio-open
   se empaquetan a `assets/ambient/*.wav` y las reproduce el autoload `Ambience` por lugar,
-  en bucle y bajo `Music.gd` (ADR-051). ⏳ **Voces** de Nora (XTTS/Kokoro): pendientes
+  en bucle y bajo `Music.gd` (ADR-051). ⏳ **Voces** de Lucía (XTTS/Kokoro): pendientes
   (solo hay una muestra generada; el set completo no se ha renderizado ni cableado).
 - **Fase 6 — Pulido y publicación.** Arte final, audio, exportes firmados
   (APK/AAB y ejecutable Windows), rendimiento.
@@ -283,7 +283,7 @@ ya NO el ARPG de movimiento que describen los puntos "Histórico" de más abajo:
   (ADR-025) vía `tools/build.ps1`.
 - 🎧 **Audio**: motor generativo en tiempo real `Music.gd` (ADR-043) **+** capa de **paisaje
   sonoro por localización** (autoload `Ambience`, 46 camas en `assets/ambient/`, ADR-051)
-  integrada y en bucle bajo la música. Voces de Nora (XTTS/Kokoro): solo una muestra; sin integrar.
+  integrada y en bucle bajo la música. Voces de Lucía (XTTS/Kokoro): solo una muestra; sin integrar.
 - ⏳ **Pendiente**: generar/integrar las voces locales; **bug preexistente** en los enlaces del
   tablero (test_cap1 con 158 FAIL desde la conversión a tripletas del 20-jul, ver bitácora);
   jugar de verdad las parejas del tablero de los caps. 2–20; APK **release**/AAB firmados.
@@ -316,9 +316,9 @@ ya NO el ARPG de movimiento que describen los puntos "Histórico" de más abajo:
 Decisiones del usuario a respetar en todos los capítulos (no volver a preguntar):
 
 **Identidad / narrativa**
-- Protagonista: **Nora** (así se muestra en la placa de nombre; es la Detective Nora Vega).
+- Protagonista: **Lucía** (así se muestra en la placa de nombre; es la Detective Lucía Vega).
 - La iglesia del barrio es **San José** (no San Roque).
-- Frase de Nora al arrancar un caso: *"El barrio es mío esta noche"* (no "el mapa es mío").
+- Frase de Lucía al arrancar un caso: *"El barrio es mío esta noche"* (no "el mapa es mío").
 - El caso al cerrarse se rotula **"Caso uno completado"** (ordinal en palabra, "completado").
 
 **Estructura de localizaciones**
@@ -361,7 +361,7 @@ Decisiones del usuario a respetar en todos los capítulos (no volver a preguntar
   22 kHz) con `tools/pack_ambientes.py`. Se disparan por **clave de fondo** desde
   `DialogueScene._apply_bg` (`Ambience.play_place(bg)`) y por **región** en `CityMap`
   (`Ambience.play_map(...)`); el mapeo bg→arquetipo vive en `Ambience.PLACE` (67 fondos → 46
-  camas). Rutas de las tools **relativas al repo** (override por env `OUT`). **Voces** de Nora
+  camas). Rutas de las tools **relativas al repo** (override por env `OUT`). **Voces** de Lucía
   (XTTS/Kokoro): pipeline listo pero solo hay una muestra; sin integrar.
 
 **Arte (cyberpunk-noir, 2K)**
@@ -388,7 +388,7 @@ al cerrar un caso, la bandera `end_flag` avanza `Global.chapter` y `CityMap` rec
 el mapa.
 
 - **Cap. 1 · "Desaparición en la iglesia"** — Marta Soler se esfuma durante la misa en
-  **San José**. Nora descubre que la sacaron por el **campanario**: no fue milagro, fue
+  **San José**. Lucía descubre que la sacaron por el **campanario**: no fue milagro, fue
   secuestro. Núñez revela que es la **tercera** de una serie. Cadena: Plaza → Casa de
   Marta → Emilio → Rosa → Tomás → Carmen → Iglesia → Comisaría. `end_flag: done_comisaria`.
 - **Cap. 2 · "Las campanas que faltan"** — La serie. Las tres víctimas pasaron por la
@@ -397,7 +397,7 @@ el mapa.
   Cadena: Comisaría → Archivo → Laura → Fundación → Capilla → Muelle → Comisaría.
   `end_flag: done_cierre2`.
 - **Cap. 3 · "El coleccionista"** — El blasón (tres campanas) es de los **Bru**; el
-  villano es el **comisario Bru**. Nora rescata a las cautivas, el párroco chantajeado
+  villano es el **comisario Bru**. Lucía rescata a las cautivas, el párroco chantajeado
   confiesa, y detiene a Bru en la **torre del reloj** a medianoche. Fin de temporada.
   Cadena: Comisaría → Mansión → Sótano → Iglesia (padre) → Torre → Comisaría.
   `end_flag: done_cierre3` (último capítulo).
@@ -409,10 +409,10 @@ Reparto añadido en Cap. 2-3: **Laura** (hermana), **Padre Ismael**, **Sr. Vidal
 - **Cap. 4 · "El heredero"** — Bru sigue preso pero el método continúa: no era un loco,
   era un **negocio** (el "Cónclave del Bronce") con sello, corredor y contabilidad.
   Cadena: Comisaría → Iglesia de la Merced → Chivato → Redacción (Vera Lang) → Almacén.
-- **Cap. 5 · "La subasta"** — Nora se infiltra en la **subasta** donde el gremio "vende"
+- **Cap. 5 · "La subasta"** — Lucía se infiltra en la **subasta** donde el gremio "vende"
   a las víctimas; cae el Corredor jefe y delata a la cima (A.V.). Cadena: Comisaría →
   Muelle → Salón (Madame Ourense) → Trastienda → Subasta.
-- **Cap. 6 · "La cúspide"** — el magnate intocable **Aristide Vaultier**. Nora rompe su
+- **Cap. 6 · "La cúspide"** — el magnate intocable **Aristide Vaultier**. Lucía rompe su
   coartada siguiendo el dinero y lo detiene en su **azotea** bajo la tormenta. Fin de
   temporada. Cadena: Comisaría → Bufete → Contable → Mansión → Azotea.
 
@@ -426,13 +426,13 @@ Corredor**, **Madame Ourense**, **Aristide Vaultier**, chivato/contable (silueta
 Guion dirigido por datos (`S3` en `Story.gd`). Hilo único que escala: las desapariciones
 alimentaban ensayos ilegales de un fármaco (**Somnia**) de la corporación **Nyxos Pharma**;
 Bru y Vaultier eran proveedores/fachada. Cada capítulo destapa una capa con **un sospechoso
-que parece el jefe** (pero es un peón) y **≥1 pista falsa**. En el **Cap. 20** Nora lo une
+que parece el jefe** (pero es un peón) y **≥1 pista falsa**. En el **Cap. 20** Lucía lo une
 todo: el culpable no es una persona, es la **corporación entera** (consejo + accionistas).
 
 - Caps: 7 La receta · 8 El hermano · 9 La clínica fantasma · 10 El laboratorio · 11 El barrio
   alto · 12 La filtración · 13 El expediente · 14 El pueblo de la costa · 15 El pueblo de
   montaña · 16 La otra ciudad · 17 La compra · 18 El consejo · 19 La directora · 20 Nyxos.
-- **Reparto personal de Nora** (ADR-033), intercalado, con fondo y ayuda real: **Diego**
+- **Reparto personal de Lucía** (ADR-033), intercalado, con fondo y ayuda real: **Diego**
   (hermano, cobaya de Somnia), **Sonia** (forense), **Clara** (ex, abogada), **Rubén**
   (mentor), **Marco** (excompañero en seguridad de Nyxos que acaba ayudando). Villana visible:
   **Dra. Adler** (ejecutora, no dueña). Superviviente clave: **Irene**.
@@ -483,7 +483,7 @@ todo: el culpable no es una persona, es la **corporación entera** (consejo + ac
 
 ```gdscript
 # Reparto: clave -> ficha. La clave se usa en los beats ("who") y en met_chars.
-const CHARS := { "detective": {"name":"Nora Vega","color":Color(...),"portrait":"res://assets/portraits/detective.png"}, ... }
+const CHARS := { "detective": {"name":"Lucía Vega","color":Color(...),"portrait":"res://assets/portraits/detective.png"}, ... }
 #   "narrador" y "detective" son especiales (narrador = sin placa; detective = lado derecho por defecto).
 
 # Fondos: clave -> ruta PNG. La clave se usa en los diálogos ("bg") y en INTERACT.
@@ -2082,3 +2082,11 @@ se desconectó a mitad de sesión). Revisar con el usuario si el crédito de SFX
 ---
 *Fin del documento. Recordatorio: actualizar secciones 5–7 y añadir entrada en la
 Bitácora en cada avance.*
+
+### 2027-01-01 — Lucía Vega, identificador y duración
+
+- La protagonista, que hasta ahora se llamaba Nora, **se renombró a Lucía Vega el 1 de enero de 2027 por
+  decisión de Josep**. El texto vigente ya lo dice; las entradas anteriores de esta bitácora se dejan como estaban.
+- Identificador de Android: `com.socratic.socneonyceniza` (antes `com.socratic.socthegame`, nunca publicado).
+- Duración mínima por caso: **10 minutos**; la historia completa, de 4 a 5 horas y media. Los casos 4 y 5 se
+  amplían con una escena cada uno.
