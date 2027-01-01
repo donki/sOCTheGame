@@ -1,0 +1,81 @@
+# -*- coding: utf-8 -*-
+"""Genera el arte con ComfyUI en local (127.0.0.1:8188), sin servicios externos.
+
+  python tools/arte.py flux  <salida.png> <semilla> <ancho>x<alto> "<prompt>"
+  python tools/arte.py sdxl  <salida.png> <semilla> <ancho>x<alto> "<prompt>" [referencia.png] [peso]
+
+flux: FLUX.1 Schnell (Apache 2.0). sdxl: SDXL 1.0 (OpenRAIL++-M) + IP-Adapter Plus (Apache 2.0).
+Nunca FLUX Dev ni FaceID. Prompt, semilla y modelo de cada imagen quedan en licenses/arte.json.
+"""
+import json, os, shutil, sys, time, urllib.request
+sys.stdout.reconfigure(encoding="utf8")
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+COMFY = os.environ.get("COMFY", "D:/dev/comfyui")
+URL = "http://127.0.0.1:8188"
+NEG = ("photo, photorealistic, 3d render, text, letters, watermark, signature, logo, extra fingers, deformed hands, "
+       "crossed eyes, asymmetric eyes, cleavage, lowres, blurry, multiple people, duplicate")
+
+
+def n(cls, **inputs):
+    return {"class_type": cls, "inputs": inputs}
+
+
+def grafo(modo, semilla, w, h, prompt, ref=None, peso=0.7):
+    if modo == "flux":
+        g = {"m": n("UnetLoaderGGUF", unet_name="flux1-schnell-Q4_K_S.gguf"),
+             "c": n("DualCLIPLoaderGGUF", clip_name1="clip_l.safetensors", clip_name2="t5-v1_1-xxl-encoder-Q4_K_M.gguf", type="flux"),
+             "v": n("VAELoader", vae_name="ae.safetensors"),
+             "p": n("CLIPTextEncode", clip=["c", 0], text=prompt), "q": n("CLIPTextEncode", clip=["c", 0], text="")}
+        modelo, vae, pasos, cfg, sampler, sch = ["m", 0], ["v", 0], 4, 1.0, "euler", "simple"
+    else:
+        g = {"m": n("CheckpointLoaderSimple", ckpt_name="sd_xl_base_1.0.safetensors"),
+             "p": n("CLIPTextEncode", clip=["m", 1], text=prompt), "q": n("CLIPTextEncode", clip=["m", 1], text=NEG)}
+        modelo, vae, pasos, cfg, sampler, sch = ["m", 0], ["m", 2], 30, 6.0, "dpmpp_2m", "karras"
+        if ref:
+            shutil.copy(ref, f"{COMFY}/input/ref_neon.png")
+            g["r"] = n("LoadImage", image="ref_neon.png")
+            g["i"] = n("IPAdapterModelLoader", ipadapter_file="ip-adapter-plus_sdxl_vit-h.safetensors")
+            g["cv"] = n("CLIPVisionLoader", clip_name="CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors")
+            g["a"] = n("IPAdapterAdvanced", model=modelo, ipadapter=["i", 0], image=["r", 0], clip_vision=["cv", 0],
+                       weight=peso, weight_type="linear", combine_embeds="concat", start_at=0.0, end_at=1.0, embeds_scaling="V only")
+            modelo = ["a", 0]
+    g["l"] = n("EmptyLatentImage", width=w, height=h, batch_size=1)
+    g["k"] = n("KSampler", model=modelo, seed=semilla, steps=pasos, cfg=cfg, sampler_name=sampler, scheduler=sch,
+               positive=["p", 0], negative=["q", 0], latent_image=["l", 0], denoise=1.0)
+    g["d"] = n("VAEDecodeTiled", samples=["k", 0], vae=vae, tile_size=512, overlap=64, temporal_size=64, temporal_overlap=8)
+    g["s"] = n("SaveImage", images=["d", 0], filename_prefix="neon")
+    return g
+
+
+def pide(ruta, datos=None):
+    r = urllib.request.Request(URL + ruta, json.dumps(datos).encode() if datos else None, {"Content-Type": "application/json"})
+    return json.load(urllib.request.urlopen(r, timeout=30))
+
+
+def genera(modo, salida, semilla, tam, prompt, ref=None, peso=0.7):
+    w, h = map(int, tam.split("x"))
+    t = time.time()
+    pid = pide("/prompt", {"prompt": grafo(modo, int(semilla), w, h, prompt, ref, float(peso))})["prompt_id"]
+    while True:
+        h_ = pide("/history/" + pid).get(pid)
+        if h_ and h_["status"]["completed"]:
+            break
+        if h_ and h_["status"]["status_str"] == "error":
+            sys.exit(str(h_["status"]["messages"][-1])[:1500])
+        time.sleep(2)
+    img = h_["outputs"]["s"]["images"][0]
+    os.makedirs(os.path.dirname(os.path.abspath(salida)), exist_ok=True)
+    shutil.move(f"{COMFY}/output/{img['subfolder']}/{img['filename']}", salida)
+    print(f"{salida}  {time.time() - t:.0f} s", flush=True)
+    rel = os.path.relpath(os.path.abspath(salida), RAIZ).replace("\\", "/")
+    if rel.startswith("assets/"):        # los descartes de build/ no se registran
+        reg = f"{RAIZ}/licenses/arte.json"
+        d = json.load(open(reg, encoding="utf8")) if os.path.exists(reg) else {}
+        d[rel] = {"modelo": "FLUX.1 Schnell (Apache 2.0)" if modo == "flux" else "SDXL 1.0 (OpenRAIL++-M)" + (" + IP-Adapter Plus (Apache 2.0)" if ref else ""),
+                  "semilla": int(semilla), "tamano": tam, "prompt": prompt,
+                  **({"referencia": os.path.relpath(ref, RAIZ).replace("\\", "/"), "peso": float(peso)} if ref else {})}
+        json.dump(d, open(reg, "w", encoding="utf8"), ensure_ascii=False, indent=1, sort_keys=True)
+
+
+if __name__ == "__main__":
+    genera(*sys.argv[1:])
